@@ -3,15 +3,11 @@
 #include <array>
 #include <atomic>
 #include <cstddef>
-#include <new>
 
 namespace geocausal {
 
-#ifdef __cpp_lib_hardware_interference_size
-inline constexpr std::size_t kCacheLineSize = std::hardware_destructive_interference_size;
-#else
+// Fixed 64-byte cache-line constant avoids compiler/flag-dependent ABI skew (-Winterference-size).
 inline constexpr std::size_t kCacheLineSize = 64;
-#endif
 
 /**
  * Wait-free Single-Producer Single-Consumer (SPSC) ring buffer.
