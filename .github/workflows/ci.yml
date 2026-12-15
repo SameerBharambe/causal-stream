@@ -56,8 +56,20 @@ jobs:
           cmake -S cpp_engine -B build-asan -DENABLE_SANITIZERS=ON
           cmake --build build-asan -j
           ./build-asan/bench_ring
-      - name: Build Release (-O3) & measure nanosecond latency
+      - name: Build Release (-O3), verify C++/Python bridge & measure contention
         run: |
           cmake -S cpp_engine -B build-rel -DCMAKE_BUILD_TYPE=Release
           cmake --build build-rel -j
           ./build-rel/bench_ring
+          python3 -c "
+          import os, sys
+          sys.path.insert(0, 'src')
+          from geo_causal_engine.native_ring import NativeEvent, NativeSpscQueueBridge
+          b = NativeSpscQueueBridge()
+          assert b.using_native_cpp, 'Expected compiled libgeo_ring_c.so'
+          assert b.try_push(NativeEvent(7, 999, 0.9, 0.3))
+          out = b.try_pop()
+          assert out is not None and out.cell_id == 7
+          b.close()
+          print('C++20 ctypes shared library verified OK')
+          "

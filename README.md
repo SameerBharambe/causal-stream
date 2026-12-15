@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/SameerBharambe/geo-causal-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/SameerBharambe/geo-causal-engine/actions/workflows/ci.yml)
 [![Interactive Architecture](https://img.shields.io/badge/GitDiagram-Interactive_Map-10B981.svg)](https://gitdiagram.com/SameerBharambe/geo-causal-engine)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: Evaluation Only](https://img.shields.io/badge/License-All_Rights_Reserved_(Eval_Only)-red.svg)](LICENSE)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20%20Lock--Free-orange.svg)](cpp_engine/)
-[![Tests](https://img.shields.io/badge/pytest-5%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-6%20passed-brightgreen.svg)](tests/)
 [![Security: Bandit](https://img.shields.io/badge/security-bandit%200%20issues-brightgreen.svg)](.github/workflows/ci.yml)
 
 **Time-safe marketplace forecasting, causal uplift estimation, calibrated PyTorch recommendation ranking, and sub-microsecond C++20 event ingestion.** Cuts out-of-time error by 68.8% by blocking future-data leakage, lifts ranking quality +58% (`NDCG@10`), and trims confidence calibration error by 64.9%.
@@ -63,8 +63,8 @@ flowchart LR
 | **Time-Safe Feature Store** | [`lakehouse.py`](src/geo_causal_engine/lakehouse.py) | `PointInTimeFeatureStore` | Thread-safe `RLock` history index; `get_as_of` blocks future reads |
 | **Conformal Forecasting** | [`forecasting.py`](src/geo_causal_engine/forecasting.py) | `walk_forward_evaluate`, `split_conformal_interval` | 7 expanding chronological folds + distribution-free $\hat{q}$ intervals |
 | **Causal DML & Refutations** | [`causal_dml.py`](src/geo_causal_engine/causal_dml.py) | `estimate_dml_cate`, `uplift_auuc` | Cross-fitted CATE gated by Placebo, Random Common Cause, 80% Subset |
-| **PyTorch DCN-MMoE & OPE** | [`neural_ranker.py`](src/geo_causal_engine/neural_ranker.py), [`recsys_ranker.py`](src/geo_causal_engine/recsys_ranker.py) | `TwoTowerMMoERanker`, `doubly_robust_policy_value` | DCNv2 residual cross + 3-expert MMoE + full-corpus `IDCG` (`NDCG@10`) |
-| **Wait-Free C++20 Ring** | [`cpp_engine/`](cpp_engine/) | `LockFreeSPSCQueue`, `bench_ring.cpp` | Disjoint `alignas(64)` cache lines (`kCacheLineSize = 64`), zero heap allocs |
+| **PyTorch DCN-MMoE & OPE** | [`neural_ranker.py`](src/geo_causal_engine/neural_ranker.py), [`recsys_ranker.py`](src/geo_causal_engine/recsys_ranker.py) | `TwoTowerMMoERanker`, `doubly_robust_policy_value` | DCNv2 + 3-expert MMoE + full-corpus `IDCG`; `DR-OPE` cuts Zipfian IPS std by **`-51.1%`** (`0.2123 -> 0.1039`) |
+| **Wait-Free C++20 & Python Bridge** | [`cpp_engine/`](cpp_engine/), [`native_ring.py`](src/geo_causal_engine/native_ring.py) | `LockFreeSpscRing`, `NativeSpscQueueBridge` | Disjoint `alignas(64)` cache lines, Mutex-vs-SPSC contention benchmark + C ABI `ctypes` `.so` bridge |
 
 ---
 

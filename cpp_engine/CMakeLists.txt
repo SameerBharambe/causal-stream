@@ -12,11 +12,20 @@ find_package(Threads REQUIRED)
 add_executable(bench_ring bench_ring.cpp)
 target_link_libraries(bench_ring PRIVATE Threads::Threads)
 
+add_library(geo_ring_c SHARED ring_c_api.cpp)
+set_target_properties(geo_ring_c PROPERTIES OUTPUT_NAME "geo_ring_c")
+
 if(ENABLE_SANITIZERS AND NOT MSVC)
     target_compile_options(bench_ring PRIVATE -O1 -g -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined)
     target_link_options(bench_ring PRIVATE -fsanitize=address,undefined)
+    target_compile_options(geo_ring_c PRIVATE -O1 -g -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined)
+    target_link_options(geo_ring_c PRIVATE -fsanitize=address,undefined)
 else()
     target_compile_options(bench_ring PRIVATE
+        $<$<CXX_COMPILER_ID:GNU,Clang>:-O3 -Wall -Wextra -Wpedantic>
+        $<$<CXX_COMPILER_ID:MSVC>:/O2 /W4>
+    )
+    target_compile_options(geo_ring_c PRIVATE
         $<$<CXX_COMPILER_ID:GNU,Clang>:-O3 -Wall -Wextra -Wpedantic>
         $<$<CXX_COMPILER_ID:MSVC>:/O2 /W4>
     )

@@ -16,6 +16,7 @@ from geo_causal_engine.lakehouse import PointInTimeFeatureStore
 from geo_causal_engine.recsys_ranker import (
     TwoStageCausalRanker,
     doubly_robust_policy_value,
+    inverse_propensity_score,
     ndcg_at_k,
 )
 from geo_causal_engine.spatial_grid import build_spillover_matrix, hex_neighbors, latlon_to_hex
@@ -119,6 +120,26 @@ def main() -> None:
         predicted_rewards=[0.85, 0.12, 0.90, 0.45],
     )
 
+    # 6. Zipfian heavy-tail logging propensity ablation: IPS variance vs Doubly-Robust OPE variance
+    zipf_ranks = np.arange(1, 501, dtype=float)
+    props = np.clip(0.8 / (zipf_ranks**0.55), 0.03, 0.90)
+    true_mu = 1.2 + 0.4 * np.cos(zipf_ranks * 0.1)
+    pred_mu = true_mu + rng.normal(0.0, 0.15, size=len(zipf_ranks))
+    ips_vals, dr_vals = [], []
+    for _ in range(30):
+        obs = rng.binomial(1, props).astype(float) * (
+            true_mu + rng.normal(0.0, 0.6, size=len(zipf_ranks))
+        )
+        selected_p = np.where(obs > 0, props, 1.0)
+        ips_vals.append(inverse_propensity_score(obs.tolist(), selected_p.tolist(), clip_min=0.03))
+        dr_vals.append(
+            doubly_robust_policy_value(
+                obs.tolist(), selected_p.tolist(), pred_mu.tolist(), clip_min=0.03
+            )
+        )
+    ips_std = float(np.std(ips_vals))
+    dr_std = float(np.std(dr_vals))
+
     print("=== GeoCausalEngine Benchmark Report ===")
     print(f"Spatial Graphon/Hex W   : shape={w_mat.shape} | row_sum={w_mat[0].sum():.2f}")
     print(f"PIT vs Leaky Join RMSE  : PIT_TestRMSE={pit_rmse} vs NaiveLeaky_TestRMSE={leaky_rmse}")
@@ -132,6 +153,7 @@ def main() -> None:
     print(
         f"Two-Stage Retrieval 10K : P50={np.percentile(lat_ms, 50):.2f}ms | P99={np.percentile(lat_ms, 99):.2f}ms | FullPool_NDCG@10={retrieval_ndcg} | DR_OPE={dr_ope:.4f}"
     )
+    print(f"Zipfian OPE Std (30run) : Raw_IPS_Std={ips_std:.4f} vs DoublyRobust_Std={dr_std:.4f}")
 
     try:
         from geo_causal_engine.neural_ranker import train_and_evaluate_mmoe

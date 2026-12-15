@@ -93,3 +93,14 @@ def test_pytorch_two_tower_mmoe_ranker() -> None:
     res = train_and_evaluate_mmoe(epochs=35, seed=42)
     assert res.ndcg_10 > res.baseline_cosine_ndcg_10 + 0.10
     assert res.auuc > 0.2 and res.ece <= res.ece_uncalibrated and res.ece < 0.15
+
+
+def test_native_spsc_queue_bridge() -> None:
+    from geo_causal_engine.native_ring import NativeEvent, NativeSpscQueueBridge
+
+    bridge = NativeSpscQueueBridge()
+    ev = NativeEvent(cell_id=42, timestamp_ns=123456789, signal_score=0.85, uplift_weight=0.22)
+    assert bridge.try_push(ev) is True
+    popped = bridge.try_pop()
+    assert popped is not None and popped.cell_id == 42 and abs(popped.signal_score - 0.85) < 1e-4
+    bridge.close()

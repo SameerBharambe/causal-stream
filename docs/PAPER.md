@@ -1,7 +1,7 @@
 # GeoCausalEngine: Leakage-Free Spatial Feature Joins, Split Conformal Forecasting, Causal DML, and Calibrated DCN-MMoE Ranking
 
 **Author:** Sameer Satish Bharambe  
-**License:** MIT  
+**License:** All Rights Reserved (Source-Available Evaluation Only)  
 **Source & Benchmarks:** [`src/geo_causal_engine/`](../src/geo_causal_engine/) · [`cpp_engine/`](../cpp_engine/) · [`benchmarks/`](../benchmarks/) · [`LaTeX Source (paper.tex)`](paper.tex)
 
 ---
