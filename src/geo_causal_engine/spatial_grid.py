@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 import math
-from typing import Dict, Iterable, List, Tuple
+from collections.abc import Iterable
 
 import numpy as np
-
 
 try:
     import h3 as _h3  # type: ignore
@@ -39,7 +38,7 @@ def _axial_round_key(q: float, r: float, resolution: int) -> str:
     return f"hex{resolution}:{rq}:{rr}"
 
 
-def hex_neighbors(cell_id: str, k: int = 1) -> List[str]:
+def hex_neighbors(cell_id: str, k: int = 1) -> list[str]:
     """Returns k-ring neighbors excluding self."""
     if _h3 is not None and not cell_id.startswith("hex"):
         return [str(c) for c in _h3.grid_disk(cell_id, k) if str(c) != cell_id]
@@ -48,7 +47,7 @@ def hex_neighbors(cell_id: str, k: int = 1) -> List[str]:
     if len(parts) != 3:
         return []
     prefix, cq, cr = parts[0], int(parts[1]), int(parts[2])
-    out: List[str] = []
+    out: list[str] = []
     for dq in range(-k, k + 1):
         for dr in range(max(-k, -dq - k), min(k, -dq + k) + 1):
             if dq == 0 and dr == 0:
@@ -57,10 +56,12 @@ def hex_neighbors(cell_id: str, k: int = 1) -> List[str]:
     return out
 
 
-def build_spillover_matrix(cell_ids: Iterable[str], k_ring: int = 1) -> Tuple[List[str], np.ndarray]:
+def build_spillover_matrix(
+    cell_ids: Iterable[str], k_ring: int = 1
+) -> tuple[list[str], np.ndarray]:
     """Constructs row-normalized spatial adjacency matrix W for network interference/graphon smoothing."""
     ordered = list(dict.fromkeys(cell_ids))
-    idx_map: Dict[str, int] = {cid: i for i, cid in enumerate(ordered)}
+    idx_map: dict[str, int] = {cid: i for i, cid in enumerate(ordered)}
     n = len(ordered)
     mat = np.zeros((n, n), dtype=float)
 

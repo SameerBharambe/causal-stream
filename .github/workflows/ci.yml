@@ -1,14 +1,61 @@
-name: GeoCausalEngine CI
+name: GeoCausalEngine CI & C++20 Verification
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  verify:
+  lint-and-sast:
+    name: Lint, Format & SAST
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v4
-      - run: uv python install 3.12 && uv venv --python 3.12 && uv pip install -e ".[dev]"
-      - run: uv run pytest -v
-      - run: uv run bandit -r src/ -ll
-      - run: cmake -S cpp_engine -B build && cmake --build build && ./build/bench_ring
+      - run: uv python install 3.12
+      - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
+      - name: Ruff lint check
+        run: uv run ruff check src tests benchmarks
+      - name: Ruff format check
+        run: uv run ruff format --check src tests benchmarks
+      - name: Shift-left SAST (Bandit)
+        run: uv run bandit -r src/ -ll
+
+  python-tests-and-bench:
+    name: Python Tests & Decision Benchmarks
+    needs: lint-and-sast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv python install 3.12
+      - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
+      - name: Pytest suite with coverage
+        run: uv run pytest -v --cov=geo_causal_engine --cov-report=term-missing
+      - name: Run spatiotemporal causal & 10K RecSys benchmark
+        run: uv run python benchmarks/run_bench.py
+
+  cpp20-sanitizers-and-bench:
+    name: C++20 Lock-Free Ring (ASan/UBSan + Release Bench)
+    needs: lint-and-sast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & verify under ASan + UBSan
+        run: |
+          cmake -S cpp_engine -B build-asan -DENABLE_SANITIZERS=ON
+          cmake --build build-asan -j
+          ./build-asan/bench_ring
+      - name: Build Release (-O3) & measure nanosecond latency
+        run: |
+          cmake -S cpp_engine -B build-rel -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-rel -j
+          ./build-rel/bench_ring

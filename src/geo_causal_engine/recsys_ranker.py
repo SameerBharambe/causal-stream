@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import List, Sequence, Tuple
 
 import numpy as np
 
@@ -24,9 +24,7 @@ class TwoStageCausalRanker:
         norms = np.linalg.norm(item_embeddings, axis=1, keepdims=True)
         self.item_embs = item_embeddings / np.maximum(1e-8, norms)
         dim = item_embeddings.shape[1]
-        self.ctr_weights = (
-            ctr_weights if ctr_weights is not None else np.linspace(0.2, 0.8, dim)
-        )
+        self.ctr_weights = ctr_weights if ctr_weights is not None else np.linspace(0.2, 0.8, dim)
 
     def rank(
         self,
@@ -36,7 +34,7 @@ class TwoStageCausalRanker:
         top_n_final: int = 10,
         uplift_lambda: float = 0.35,
         mmr_diversity: float = 0.15,
-    ) -> List[RankedItem]:
+    ) -> list[RankedItem]:
         u = user_emb / max(1e-8, float(np.linalg.norm(user_emb)))
         sims = self.item_embs @ u
         cand_idx = np.argsort(-sims)[:top_k_retrieve]
@@ -47,7 +45,7 @@ class TwoStageCausalRanker:
         base_scores = (1.0 - uplift_lambda) * ctrs + uplift_lambda * uplifts
 
         # Stage-3 Maximal Marginal Relevance (MMR) diversity re-ranking.
-        selected: List[int] = []
+        selected: list[int] = []
         remaining = list(range(len(cand_idx)))
         while remaining and len(selected) < top_n_final:
             best_pos = remaining[0]
@@ -87,7 +85,9 @@ def ndcg_at_k(relevances: Sequence[float], k: int = 10) -> float:
     return round(dcg / idcg, 4) if idcg > 0 else 0.0
 
 
-def expected_calibration_error(probs: Sequence[float], labels: Sequence[int], n_bins: int = 10) -> float:
+def expected_calibration_error(
+    probs: Sequence[float], labels: Sequence[int], n_bins: int = 10
+) -> float:
     p = np.asarray(probs, dtype=float)
     y = np.asarray(labels, dtype=float)
     bins = np.linspace(0.0, 1.0, n_bins + 1)
@@ -96,7 +96,9 @@ def expected_calibration_error(probs: Sequence[float], labels: Sequence[int], n_
     for i in range(n_bins):
         mask = (p >= bins[i]) & (p < bins[i + 1] if i < n_bins - 1 else p <= bins[i + 1])
         if np.any(mask):
-            ece += (float(np.sum(mask)) / n) * abs(float(np.mean(y[mask])) - float(np.mean(p[mask])))
+            ece += (float(np.sum(mask)) / n) * abs(
+                float(np.mean(y[mask])) - float(np.mean(p[mask]))
+            )
     return round(ece, 4)
 
 

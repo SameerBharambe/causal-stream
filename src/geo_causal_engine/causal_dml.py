@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict
 
 import numpy as np
 
 
-def _ridge_fit_predict(x_train: np.ndarray, y_train: np.ndarray, x_eval: np.ndarray, l2: float = 1.0) -> np.ndarray:
+def _ridge_fit_predict(
+    x_train: np.ndarray, y_train: np.ndarray, x_eval: np.ndarray, l2: float = 1.0
+) -> np.ndarray:
     x_tr = np.hstack([x_train, np.ones((x_train.shape[0], 1))])
     x_ev = np.hstack([x_eval, np.ones((x_eval.shape[0], 1))])
     eye = np.eye(x_tr.shape[1]) * l2
@@ -80,8 +81,7 @@ def estimate_dml_cate(
     # Refutation 3: 80% random subset stability.
     sub_idx = rng.choice(n, size=int(0.8 * n), replace=False)
     sub_ate = float(
-        np.dot(t_res[sub_idx], y_res[sub_idx])
-        / max(1e-9, np.dot(t_res[sub_idx], t_res[sub_idx]))
+        np.dot(t_res[sub_idx], y_res[sub_idx]) / max(1e-9, np.dot(t_res[sub_idx], t_res[sub_idx]))
     )
 
     refuted_ok = (

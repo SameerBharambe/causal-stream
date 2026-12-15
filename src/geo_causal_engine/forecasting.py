@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Protocol, Tuple
+from typing import Protocol
 
 import numpy as np
 
 
 class TimeSeriesForecaster(Protocol):
-    def forecast(self, history: np.ndarray, horizon: int) -> np.ndarray:
-        ...
+    def forecast(self, history: np.ndarray, horizon: int) -> np.ndarray: ...
 
 
 class RidgeAutoregressiveForecaster:
@@ -21,7 +20,7 @@ class RidgeAutoregressiveForecaster:
         self.l2 = l2
         self._weights: np.ndarray | None = None
 
-    def fit(self, series: np.ndarray) -> "RidgeAutoregressiveForecaster":
+    def fit(self, series: np.ndarray) -> RidgeAutoregressiveForecaster:
         if len(series) <= self.lags:
             raise ValueError("Series must be longer than lags")
         rows = [series[i - self.lags : i][::-1] for i in range(self.lags, len(series))]
@@ -37,7 +36,7 @@ class RidgeAutoregressiveForecaster:
         if self._weights is None:
             self.fit(history)
         buf = list(history[-self.lags :])
-        preds: List[float] = []
+        preds: list[float] = []
         for _ in range(horizon):
             feats = np.asarray(buf[-self.lags :][::-1] + [1.0], dtype=float)
             val = float(feats @ self._weights)  # type: ignore[operator]
@@ -87,18 +86,20 @@ def walk_forward_evaluate(
     step: int = 7,
 ) -> WalkForwardMetrics:
     """Strictly causal expanding-window walk-forward evaluation (zero future leakage)."""
-    sm_errs: List[float] = []
-    tsfm_errs: List[float] = []
-    sm_apes: List[float] = []
-    tsfm_apes: List[float] = []
+    sm_errs: list[float] = []
+    tsfm_errs: list[float] = []
+    sm_apes: list[float] = []
+    tsfm_apes: list[float] = []
     folds = 0
 
     for split in range(min_train, len(series) - horizon + 1, step):
         train = series[:split]
         actual = series[split : split + horizon]
 
-        sm_pred = RidgeAutoregressiveForecaster(lags=min(6, len(train) // 3)).fit(train).forecast(
-            train, horizon
+        sm_pred = (
+            RidgeAutoregressiveForecaster(lags=min(6, len(train) // 3))
+            .fit(train)
+            .forecast(train, horizon)
         )
         tsfm_pred = SeasonalTSFMAdapter(season_period=7).forecast(train, horizon)
 

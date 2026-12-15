@@ -44,7 +44,13 @@ def test_walk_forward_forecasting_and_dml_causal_refutations() -> None:
     treat = rng.binomial(1, prop).astype(float)
     spill = rng.uniform(0.0, 0.4, size=n)
     true_cate = 2.0 + 1.2 * x[:, 0]
-    y = 1.5 * x[:, 0] - 0.8 * x[:, 1] + 0.5 * spill + true_cate * treat + rng.normal(0.0, 0.3, size=n)
+    y = (
+        1.5 * x[:, 0]
+        - 0.8 * x[:, 1]
+        + 0.5 * spill
+        + true_cate * treat
+        + rng.normal(0.0, 0.3, size=n)
+    )
 
     est = estimate_dml_cate(x, treat, y, spillover_treatment=spill)
     assert 1.5 < est.ate < 2.5

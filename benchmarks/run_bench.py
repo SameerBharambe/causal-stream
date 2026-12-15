@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -31,7 +31,9 @@ def main() -> None:
 
     # 2. Walk-forward forecasting comparison
     t = np.arange(90, dtype=float)
-    demand = 100.0 + 0.5 * t + 14.0 * np.sin(2.0 * np.pi * t / 7.0) + rng.normal(0, 1.5, size=len(t))
+    demand = (
+        100.0 + 0.5 * t + 14.0 * np.sin(2.0 * np.pi * t / 7.0) + rng.normal(0, 1.5, size=len(t))
+    )
     wf = walk_forward_evaluate(demand, min_train=35, horizon=7, step=7)
 
     # 3. Causal DML + refutation tests
@@ -39,7 +41,13 @@ def main() -> None:
     x = rng.normal(0.0, 1.0, size=(n, 4))
     treat = rng.binomial(1, 1.0 / (1.0 + np.exp(-0.6 * x[:, 0]))).astype(float)
     spill = rng.uniform(0.0, 0.5, size=n)
-    y = 2.0 * x[:, 0] - x[:, 1] + 0.8 * spill + (2.2 + 1.1 * x[:, 0]) * treat + rng.normal(0, 0.4, size=n)
+    y = (
+        2.0 * x[:, 0]
+        - x[:, 1]
+        + 0.8 * spill
+        + (2.2 + 1.1 * x[:, 0]) * treat
+        + rng.normal(0, 0.4, size=n)
+    )
     causal = estimate_dml_cate(x, treat, y, spillover_treatment=spill)
     auuc = uplift_auuc(treat, y, causal.cate)
 
@@ -61,9 +69,15 @@ def main() -> None:
 
     print("=== GeoCausalEngine Benchmark Report ===")
     print(f"Spatial Graphon/Hex W   : shape={w_mat.shape} | row_sum={w_mat[0].sum():.2f}")
-    print(f"Walk-Forward Forecast   : SM_RMSE={wf.sm_rmse} (MAPE={wf.sm_mape}) | TSFM_RMSE={wf.tsfm_rmse} (MAPE={wf.tsfm_mape}) | folds={wf.folds}")
-    print(f"Causal DML & Refutation : ATE={causal.ate} (true=2.2) | Placebo={causal.placebo_ate} | RCC={causal.random_common_cause_ate} | RefutedOK={causal.refutation_passed} | AUUC={auuc}")
-    print(f"Two-Stage RecSys (10K)  : P50={np.percentile(lat_ms, 50):.2f}ms | P99={np.percentile(lat_ms, 99):.2f}ms | NDCG@10={ndcg} | ECE={ece} | IPS={ips}")
+    print(
+        f"Walk-Forward Forecast   : SM_RMSE={wf.sm_rmse} (MAPE={wf.sm_mape}) | TSFM_RMSE={wf.tsfm_rmse} (MAPE={wf.tsfm_mape}) | folds={wf.folds}"
+    )
+    print(
+        f"Causal DML & Refutation : ATE={causal.ate} (true=2.2) | Placebo={causal.placebo_ate} | RCC={causal.random_common_cause_ate} | RefutedOK={causal.refutation_passed} | AUUC={auuc}"
+    )
+    print(
+        f"Two-Stage RecSys (10K)  : P50={np.percentile(lat_ms, 50):.2f}ms | P99={np.percentile(lat_ms, 99):.2f}ms | NDCG@10={ndcg} | ECE={ece} | IPS={ips}"
+    )
 
 
 if __name__ == "__main__":
