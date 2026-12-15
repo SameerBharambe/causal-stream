@@ -75,12 +75,13 @@ class TwoStageCausalRanker:
 
 
 def ndcg_at_k(relevances: Sequence[float], k: int = 10) -> float:
-    rel = np.asarray(relevances[:k], dtype=float)
-    if len(rel) == 0:
+    all_rel = np.asarray(relevances, dtype=float)
+    if len(all_rel) == 0:
         return 0.0
+    rel = all_rel[:k]
     discounts = np.log2(np.arange(2, len(rel) + 2))
     dcg = float(np.sum(rel / discounts))
-    ideal = np.sort(rel)[::-1]
+    ideal = np.sort(all_rel)[::-1][: len(rel)]
     idcg = float(np.sum(ideal / discounts))
     return round(dcg / idcg, 4) if idcg > 0 else 0.0
 
@@ -108,3 +109,23 @@ def inverse_propensity_score(
     r = np.asarray(rewards, dtype=float)
     p = np.clip(np.asarray(propensities, dtype=float), clip_min, 1.0)
     return round(float(np.mean(r / p)), 4)
+
+
+def doubly_robust_policy_value(
+    rewards: Sequence[float],
+    propensities: Sequence[float],
+    predicted_rewards: Sequence[float],
+    action_match: Sequence[float] | None = None,
+    clip_min: float = 0.05,
+) -> float:
+    """Doubly-Robust Off-Policy Estimator (DR-OPE) combining DM baseline + clipped IPS residual."""
+    r = np.asarray(rewards, dtype=float)
+    r_hat = np.asarray(predicted_rewards, dtype=float)
+    p = np.clip(np.asarray(propensities, dtype=float), clip_min, 1.0)
+    indicator = (
+        np.ones_like(r, dtype=float)
+        if action_match is None
+        else np.asarray(action_match, dtype=float)
+    )
+    dr = r_hat + (indicator / p) * (r - r_hat)
+    return round(float(np.mean(dr)), 4)

@@ -1,10 +1,12 @@
 import numpy as np
+import pytest
 
 from geo_causal_engine.causal_dml import estimate_dml_cate, uplift_auuc
-from geo_causal_engine.forecasting import walk_forward_evaluate
+from geo_causal_engine.forecasting import split_conformal_interval, walk_forward_evaluate
 from geo_causal_engine.lakehouse import PointInTimeFeatureStore
 from geo_causal_engine.recsys_ranker import (
     TwoStageCausalRanker,
+    doubly_robust_policy_value,
     expected_calibration_error,
     inverse_propensity_score,
     ndcg_at_k,
@@ -68,3 +70,26 @@ def test_two_stage_recsys_and_eval_metrics() -> None:
     assert ndcg_at_k([3, 2, 1, 0, 1], k=5) > 0.8
     assert expected_calibration_error([0.9, 0.8, 0.1, 0.2], [1, 1, 0, 0]) < 0.2
     assert inverse_propensity_score([1.0, 0.0, 1.0], [0.5, 0.5, 0.5]) > 1.0
+    dr_val = doubly_robust_policy_value(
+        rewards=[1.0, 0.0, 1.0, 0.5],
+        propensities=[0.5, 0.5, 0.5, 0.5],
+        predicted_rewards=[0.8, 0.1, 0.9, 0.4],
+    )
+    assert dr_val > 0.5
+
+    lo, hi, q = split_conformal_interval(
+        calib_preds=np.zeros(50),
+        calib_actuals=np.linspace(-1.0, 1.0, 50),
+        test_preds=np.array([10.0, 20.0]),
+        alpha=0.10,
+    )
+    assert q >= 0.8 and np.all(hi > lo)
+
+
+def test_pytorch_two_tower_mmoe_ranker() -> None:
+    pytest.importorskip("torch")
+    from geo_causal_engine.neural_ranker import train_and_evaluate_mmoe
+
+    res = train_and_evaluate_mmoe(epochs=35, seed=42)
+    assert res.ndcg_10 > res.baseline_cosine_ndcg_10 + 0.10
+    assert res.auuc > 0.2 and res.ece <= res.ece_uncalibrated and res.ece < 0.15

@@ -18,8 +18,8 @@ jobs:
     name: Lint, Format & SAST
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v4
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
       - run: uv python install 3.12
       - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
       - name: Ruff lint check
@@ -34,10 +34,12 @@ jobs:
     needs: lint-and-sast
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v4
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
       - run: uv python install 3.12
       - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
+      - name: Install CPU PyTorch for Two-Tower MMoE verification
+        run: uv pip install --index-url https://download.pytorch.org/whl/cpu torch
       - name: Pytest suite with coverage
         run: uv run pytest -v --cov=geo_causal_engine --cov-report=term-missing
       - name: Run spatiotemporal causal & 10K RecSys benchmark
@@ -48,7 +50,7 @@ jobs:
     needs: lint-and-sast
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Build & verify under ASan + UBSan
         run: |
           cmake -S cpp_engine -B build-asan -DENABLE_SANITIZERS=ON

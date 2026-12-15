@@ -117,3 +117,18 @@ def walk_forward_evaluate(
         tsfm_mape=round(float(np.mean(tsfm_apes)), 4),
         folds=folds,
     )
+
+
+def split_conformal_interval(
+    calib_preds: np.ndarray,
+    calib_actuals: np.ndarray,
+    test_preds: np.ndarray,
+    alpha: float = 0.10,
+) -> tuple[np.ndarray, np.ndarray, float]:
+    """Computes distribution-free split-conformal prediction intervals (finite-sample coverage)."""
+    resid = np.abs(np.asarray(calib_actuals, dtype=float) - np.asarray(calib_preds, dtype=float))
+    n = len(resid)
+    q_level = min(1.0, float(np.ceil((n + 1) * (1.0 - alpha))) / max(1, n))
+    q_hat = float(np.quantile(resid, q_level, method="higher"))
+    preds = np.asarray(test_preds, dtype=float)
+    return preds - q_hat, preds + q_hat, round(q_hat, 4)
