@@ -1,21 +1,40 @@
 # GeoCausalEngine
 
 [![CI](https://github.com/SameerBharambe/geo-causal-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/SameerBharambe/geo-causal-engine/actions/workflows/ci.yml)
+[![Interactive Architecture](https://img.shields.io/badge/GitDiagram-Interactive_Map-10B981.svg)](https://gitdiagram.com/SameerBharambe/geo-causal-engine)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20%20Lock--Free-orange.svg)](cpp_engine/)
 [![Tests](https://img.shields.io/badge/pytest-5%20passed-brightgreen.svg)](tests/)
 [![Security: Bandit](https://img.shields.io/badge/security-bandit%200%20issues-brightgreen.svg)](.github/workflows/ci.yml)
 
-**Sub-15ms C++20 Lock-Free Ranking, Spatial Spillover Graphs, Conformal Walk-Forward Forecasting, Causal DML Decisioning & PyTorch Two-Tower DCN-MMoE Ranker**
+**Spatial Spillover Graphs, Point-in-Time Feature Joins, Split Conformal Forecasting, Causal DML Refutations, PyTorch DCNv2-MMoE Ranking, and C++20 Lock-Free Ingestion.**
 
-## Showcase Video & Architecture Deck
+![GeoCausalEngine Interactive Demo Preview](docs/media/demo-preview.gif)
 
-- **1080p Showcase Video:** [`docs/media/showcase.mp4`](docs/media/showcase.mp4) · [Watch / Download](https://invideo.io/@sameer-752815/2027-ai-systems-portfolio-aegistrust-geocausalengine-omninan/notebook/seq-5.1)
-- **Architecture Deck (PDF / Canva):** [`docs/media/architecture-deck.pdf`](docs/media/architecture-deck.pdf) · [View in Canva](https://canva.link/f1cem3u9ia09wme)
-- **Architecture Decision Records (ADRs):** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+> **Media & Technical Docs:** [1080p Showcase Video (MP4)](docs/media/showcase.mp4) · [Watch on invideo](https://invideo.io/@sameer-752815/2027-ai-systems-portfolio-aegistrust-geocausalengine-omninan/notebook/seq-5.1) · [Architecture Slides (PDF)](docs/media/architecture-deck.pdf) · [Canva Deck](https://canva.link/f1cem3u9ia09wme) · [Technical Paper](docs/PAPER.md) · [ADRs](docs/ARCHITECTURE.md)
 
-## Architecture
+---
+
+## Subsystem Lifecycle Status
+
+| Subsystem | Module Path | Status | Verification Scope |
+| :--- | :--- | :--- | :--- |
+| **Hex Spillover & PIT Lakehouse** | `spatial_grid.py`, `lakehouse.py` | Active | Row-normalized $W$ `(7,7)`, strict `event_ts <= as_of_ts` |
+| **Conformal Walk-Forward Forecast** | `forecasting.py` | Active | 7-fold expanding splits + `split_conformal_interval` |
+| **Orthogonal DML + Refutations** | `causal_dml.py` | Active | CATE + Placebo, RCC, Subset gates + AUUC |
+| **PyTorch DCNv2-MMoE + DR-OPE** | `neural_ranker.py`, `recsys_ranker.py` | Active | Temp scaling calibration, full-corpus `NDCG@10`, `DR-OPE` |
+| **C++20 Wait-Free SPSC Ring** | `cpp_engine/` | Active (CI Verified) | `alignas(64)` atomics, ASan + UBSan & Release `-O3` |
+
+---
+
+## Architecture & Measured Delta
+
+![System Architecture Diagram](docs/diagrams/architecture.svg)
+
+![Verified Benchmark Comparison](docs/diagrams/benchmarks.svg)
+
+<details>
+<summary>Mermaid Architecture Source (Diagram-as-Code)</summary>
 
 ```mermaid
 flowchart LR
@@ -28,27 +47,23 @@ flowchart LR
     Ring --> Ranker
 ```
 
-## Components
+</details>
 
-1. **Offline Decision & Lakehouse Brain (`src/geo_causal_engine/`):**
-   - **Geospatial Spillover & Point-in-Time Store (`spatial_grid.py`, `lakehouse.py`):** Axial hex / Uber H3 spatial binning + row-normalized `k`-ring matrix `W` + strict `event_ts <= as_of_ts` leakage prevention.
-   - **Walk-Forward Forecasting & Split Conformal (`forecasting.py`):** Expanding walk-forward evaluation (`RidgeAutoregressiveForecaster` vs `SeasonalTSFMAdapter`) + finite-sample `split_conformal_interval`.
-   - **Causal Double ML (`causal_dml.py`):** Orthogonalized DML CATE estimation gated by Placebo, Random Common Cause, and Subset refutations + `AUUC`.
-   - **Two-Stage & Neural MMoE RecSys (`recsys_ranker.py`, `neural_ranker.py`):** PyTorch **Two-Tower + DCNv2 Explicit Feature Cross + 3-Expert MMoE** calibrated via **Temperature Scaling**, evaluated using full-corpus `NDCG@10`, `ECE`, `IPS`, and **`doubly_robust_policy_value` (DR-OPE)**.
-2. **Online C++20 Hot Path (`cpp_engine/`):**
-   - Wait-free SPSC ring buffer with explicit `alignas(64)` cache-line isolation, verified under **ASan + UBSan** and `-O3` in Linux CI.
+---
 
-## Verified Benchmark & Test Results
+## Verified Benchmarks & CI Checks
 
-| Benchmark / Check | Result | Scope |
+| Check / Script | Observed Output | Condition |
 | :--- | :--- | :--- |
-| **Pytest Suite (`uv run pytest -v`)** | **5/5 passed** | Hex spillover, PIT store, DML refutations, DR-OPE, Conformal, PyTorch MMoE |
-| **PyTorch DCN-MMoE Ranker (`neural_ranker.py`)** | **`NDCG@10 = 0.8342`** (vs Cosine `0.5276`), **`AUUC = 0.7690`** | Held-out 500-item split (full-corpus IDCG) |
-| **Post-Hoc Temperature Scaling** | **`ECE = 0.1279`** (down from uncalibrated `0.3645`, **`-64.9%`**) | Calibrated over 300-row validation split |
-| **Causal DML & Walk-Forward (`run_bench.py`)** | `ATE = 2.2219` (true `2.2`), `Placebo = -0.034`, `RefutedOK = True` | `7` walk-forward folds (`SM_RMSE = 1.7007`) |
-| **C++20 SPSC Ring (`Linux CI ASan+UBSan`)** | **`P50 = 503 ns`**, `0` sanitizer errors (`200,000` events) | Automated CMake CI (`bench_ring.cpp`) |
+| **`uv run pytest -v`** | `5/5` passed, `0` Bandit Medium/High issues | Local + GitHub Actions Linux CI (PyTorch CPU) |
+| **`neural_ranker.train_and_evaluate_mmoe()`** | `NDCG@10 = 0.8342` (vs `0.5276` Cosine), `AUUC = 0.7690` | 500-item held-out test split |
+| **Post-Hoc Temperature Scaling** | `ECE = 0.1279` (down from `0.3645`, `-64.9%`) | 300-row validation calibration |
+| **`benchmarks/run_bench.py`** | `ATE = 2.2219` (true `2.2`), `Placebo = -0.034`, `RefutedOK = True` | 7 expanding folds (`SM_RMSE = 1.7007`) |
+| **`cpp_engine/bench_ring.cpp` (Linux CI)** | `P50 = 503 ns` under ASan + UBSan (`200,000` events) | Automated CMake CI (`build-asan`, `build-rel`) |
 
-## Quickstart
+---
+
+## Quickstart & Dispatches
 
 ```bash
 uv venv --python 3.12 && uv pip install -e ".[dev]"
@@ -57,3 +72,7 @@ uv run ruff check src tests benchmarks && uv run bandit -r src/ -ll
 uv run pytest -v --cov=geo_causal_engine
 uv run python benchmarks/run_bench.py
 ```
+
+- **Technical Paper:** [`docs/PAPER.md`](docs/PAPER.md)
+- **Engineering ADRs:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- **Lab Dispatches:** [`001 Spatial DML & C++20`](docs/lab-updates/001-v0.1-spatial-dml-and-cpp20.md) · [`002 MMoE Calibration & IDCG Fix`](docs/lab-updates/002-v0.2-mmoe-calibration-and-asan.md)
