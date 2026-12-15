@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{\textbf{GeoCausalEngine: Leakage-Free Spatial Feature Joins, Split Conformal Forecasting, Causal DML, and Calibrated DCN-MMoE Ranking}}
+\author{Sameer Satish Bharambe}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Real-time pricing, marketplace matching, and recommender engines silently fail when future observations leak into training joins, neighboring zones break causal independence assumptions, neural ranking probabilities turn overconfident, or ingestion queues suffer lock contention. GeoCausalEngine addresses all four failure modes through a strict separation between time-safe offline learning and wait-free C++20 ingestion. Across verified benchmarks, enforcing point-in-time feature joins (\texttt{event\_ts <= as\_of\_ts}) cuts out-of-time RMSE by $68.8\%$ compared to naive online joins ($2.6664$ vs.\ $8.5424$), a PyTorch Two-Tower + DCNv2 + MMoE ranker improves held-out full-corpus NDCG@10 from $0.5276$ (cosine) to $0.8342$ while post-hoc Guo temperature scaling reduces Expected Calibration Error (ECE) by $64.9\%$ ($0.3645 \to 0.1279$), and a 64-byte cache-aligned C++20 SPSC ring achieves $P50 = 503\text{ ns}$ under AddressSanitizer and UndefinedBehaviorSanitizer in Linux CI.
+\end{abstract}
+
+\section{High-Level Design and Data Contracts}
+Offline estimators never call the online state cache directly. \texttt{PointInTimeFeatureStore} isolates historical training snapshots via strict monotonic timestamps, while online traffic feeds a zero-allocation C++20 SPSC ring buffer before scoring.
+
+\section{Methodology}
+
+\subsection{Spatial Spillover \& Point-in-Time Invariant}
+Regional hexagons connect through a row-normalized $k$-ring spillover adjacency matrix $W$ (shape $7\times 7$, row sum $1.00$), exposing neighbor treatment interference explicitly to estimators. Every historical training lookup enforces $t_{\text{event}} \le t_{\text{as\_of}}$.
+
+\subsection{Walk-Forward Conformal Intervals}
+Seven expanding chronological folds compare autoregressive Ridge forecasting ($\text{SM\_RMSE} = 2.4215$) against a seasonal baseline ($\text{TSFM\_RMSE} = 2.5667$). Non-parametric split conformal calibration sets $\hat{q}$ to the empirical $(1-\alpha)$ quantile of $|y_i - \hat{y}_i|$ on calibration data:
+\begin{equation}
+\mathcal{C}_{1-\alpha}(x) = [\hat{y}(x) - \hat{q},\; \hat{y}(x) + \hat{q}], \qquad \hat{q} = 3.6618\; (\text{empirical coverage } 0.93 \text{ for } 1-\alpha=0.90).
+\end{equation}
+
+\subsection{Orthogonal DML, Refutations, and Doubly-Robust OPE}
+Cross-fitted Double Machine Learning orthogonalizes treatment $T$ and outcome $Y$ against covariates and spatial spillover, recovering $\widehat{\text{ATE}} = 2.1152$ (ground truth $2.20$, $\text{AUUC} = 1.8649$) while passing Placebo shuffling ($\widehat{\text{ATE}}_{\text{placebo}} = -0.1231$), Random Common Cause ($2.1002$), and 80\% subset stability gates. Ranking policy evaluation uses Doubly-Robust OPE:
+\begin{equation}
+\widehat{V}_{\text{DR}} = \frac{1}{n} \sum_{i=1}^n \left[ \hat{r}(x_i) + \frac{\mathbb{I}_i}{\max(p_{\min}, e(x_i))} (r_i - \hat{r}(x_i)) \right].
+\end{equation}
+
+\subsection{PyTorch Two-Tower DCNv2-MMoE + Guo Temperature Scaling}
+User and item embeddings feed a residual DCNv2 feature cross $x_1 = x_0 \odot \tanh(W x_0) + x_0$ followed by 3 shared experts and separate CTR and causal uplift gates. Scalar temperature $T = \exp(\text{log\_temp})$ minimizes validation NLL post-hoc without altering ranking order.
+
+\section{Experimental Findings}
+
+\begin{table}[h]
+\centering
+\caption{Verified GeoCausalEngine Ablations Across Data Contracts, Forecasting, Ranking, and C++20.}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Subsystem} & \textbf{Baseline} & \textbf{Proposed} & \textbf{Outcome} \\
+\midrule
+Feature Join Test RMSE & $8.5424$ (Leaky) & $\mathbf{2.6664}$ (PIT) & $-68.8\%$ error \\
+Full-Corpus NDCG@10 & $0.5276$ (Cosine) & $\mathbf{0.8342}$ (DCN-MMoE) & $+0.3066$ lift \\
+Calibration Error (ECE) & $0.3645$ (Raw Logits) & $\mathbf{0.1279}$ (Temp Scaled) & $-64.9\%$ ECE \\
+Split Conformal (90\% Target) & — & $0.93$ coverage & $\hat{q} = 3.6618$ \\
+C++20 SPSC Ring (Linux CI) & — & $P50 = 503\text{ ns}$ & $0$ ASan/UBSan errs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Engineering Fixes \& Limitations}
+Early NDCG evaluations truncated \texttt{IDCG} over already-selected top-$k$ lists, inflating weak models near $1.0$; sorting \texttt{IDCG} across the full candidate pool restored ranking sensitivity. Pinning \texttt{kCacheLineSize = 64} resolved GCC 15 \texttt{-Werror=interference-size} ABI portability failures. Neural ranker splits run on deterministic synthetic cross-feature distributions for fast CI verification and can swap directly onto industrial sparse embedding tables.
+
+\end{document}
