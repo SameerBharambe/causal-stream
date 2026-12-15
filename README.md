@@ -32,7 +32,8 @@ In real-world delivery, pricing, and feed-ranking teams, models rarely fail beca
 | **Probability Calibration (`ECE`)** | Raw Neural Logits (`0.3645`) | Guo Temperature Scaling | **`0.1279` (`-64.9%`)** | 300-row validation slice |
 | **Uncertainty Bands** | Point predictions only | Split Conformal (`alpha = 0.10`) | **`0.93` empirical coverage** (`q_hat = 3.6618`) | 100-item calibration |
 | **Causal Uplift Verification** | Raw correlation | Double ML + 3 Refutation Gates | **`ATE = 2.1152`** (true `2.2`, `Placebo = -0.1231`) | `RefutedOK = True` |
-| **Ingestion Speed (`C++20`)** | Lock-based queue | Lock-free SPSC `alignas(64)` | **`P50 = 503 ns`** (`0` ASan/UBSan errors) | 200K events (Linux CI) |
+| **Ingestion Speed (`C++20`)** | `std::mutex` Deque (`3.66 Mops/s`, `15.77 ms` P50) | Lock-free `alignas(64)` SPSC + `ctypes` | **`23.54 Mops/s` (`6.4x` faster), `37.1 us` P50** | 200K events (Linux CI `-O3`) |
+| **Long-Tail Logging Stability** | Raw IPS Estimator (`std = 0.2123`) | Doubly-Robust OPE (`DR-OPE`) | **`std = 0.1039` (`-51.1%` variance)** | 30 runs, Zipfian skew |
 
 ---
 

@@ -11,8 +11,8 @@
   </defs>
   <rect width="1200" height="430" rx="16" fill="#071310"/>
   <rect x="0" y="0" width="1200" height="5" fill="#10B981"/>
-  <text x="48" y="46" class="sub" font-size="12">MEASURED BENCHMARKS  //  GEOCAUSALENGINE</text>
-  <text x="48" y="76" class="title" font-size="22">Measured Impact: Data Leakage Defense, Ranking Lift &amp; Calibration</text>
+  <text x="48" y="46" class="sub" font-size="12">MEASURED BENCHMARKS  |  GEOCAUSALENGINE</text>
+  <text x="48" y="76" class="title" font-size="22">Measured Impact: Leakage Defense, Ranking Lift, Calibration &amp; C++20</text>
   <rect x="48" y="100" width="261" height="115" rx="12" fill="#0E221D" stroke="#10B981" stroke-width="1.8"/>
   <text x="68" y="148" class="metric-val" fill="#10B981">-68.8%</text>
   <text x="68" y="176" class="metric-lbl">Out-of-Time RMSE</text>
@@ -22,22 +22,22 @@
   <text x="349" y="176" class="metric-lbl">DCN-MMoE NDCG@10</text>
   <text x="349" y="198" class="mono-sm">vs 0.5276 Cosine (+0.307)</text>
   <rect x="610" y="100" width="261" height="115" rx="12" fill="#0E221D" stroke="#F59E0B" stroke-width="1.8"/>
-  <text x="630" y="148" class="metric-val" fill="#F59E0B">-64.9%</text>
-  <text x="630" y="176" class="metric-lbl">Calibration Error (ECE)</text>
-  <text x="630" y="198" class="mono-sm">0.3645 -&gt; 0.1279 (Guo Scaling)</text>
+  <text x="630" y="148" class="metric-val" fill="#F59E0B">-51.1%</text>
+  <text x="630" y="176" class="metric-lbl">Zipfian OPE Std</text>
+  <text x="630" y="198" class="mono-sm">DR 0.1039 vs IPS 0.2123</text>
   <rect x="891" y="100" width="261" height="115" rx="12" fill="#0E221D" stroke="#A78BFA" stroke-width="1.8"/>
-  <text x="911" y="148" class="metric-val" fill="#A78BFA">503 ns</text>
-  <text x="911" y="176" class="metric-lbl">C++20 SPSC Ring P50</text>
-  <text x="911" y="198" class="mono-sm">ASan+UBSan 0 errors (200K)</text>
+  <text x="911" y="148" class="metric-val" fill="#A78BFA">6.4x</text>
+  <text x="911" y="176" class="metric-lbl">C++20 SPSC Speedup</text>
+  <text x="911" y="198" class="mono-sm">23.54 vs 3.66 Mops/s Mutex</text>
   <rect x="48" y="242" width="1104" height="168" rx="12" fill="#0E221D" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="70" y="280" class="card-title" font-size="14">Test RMSE: Future-Leakage vs PIT Store (Lower better)</text>
-  <rect x="420" y="266" width="500.0" height="14" rx="4" fill="#475569"/>
-  <text x="930.0" y="278" class="mono-sm">Naive Leaky Join: 8.54 RMSE</text>
-  <rect x="420" y="290" width="156.1" height="14" rx="4" fill="#10B981"/>
-  <text x="586.1" y="302" class="sub" font-size="12">Point-in-Time Join: 2.67 (-68.8%)</text>
-  <text x="70" y="358" class="card-title" font-size="14">Ranking Quality NDCG@10 (Higher better)</text>
-  <rect x="420" y="344" width="263.8" height="14" rx="4" fill="#475569"/>
-  <text x="693.8" y="356" class="mono-sm">Linear Cosine: 0.5276</text>
-  <rect x="420" y="368" width="417.1" height="14" rx="4" fill="#10B981"/>
-  <text x="847.1" y="380" class="sub" font-size="12">PyTorch DCN-MMoE: 0.8342 (+58%)</text>
+  <text x="70" y="280" class="card-title" font-size="14">Out-of-Time RMSE: Leaky vs PIT Store (Lower better)</text>
+  <rect x="440" y="266" width="480.0" height="14" rx="4" fill="#475569"/>
+  <text x="930.0" y="278" class="mono-sm">Naive Leaky Join: 8.54</text>
+  <rect x="440" y="290" width="149.8" height="14" rx="4" fill="#10B981"/>
+  <text x="599.8" y="302" class="sub" font-size="12">Point-in-Time Join: 2.67 (-68.8%)</text>
+  <text x="70" y="358" class="card-title" font-size="14">C++20 Queue Throughput Mops/s (Higher better)</text>
+  <rect x="440" y="344" width="74.7" height="14" rx="4" fill="#475569"/>
+  <text x="524.7" y="356" class="mono-sm">std::mutex Deque: 3.66 Mops/s</text>
+  <rect x="440" y="368" width="480.0" height="14" rx="4" fill="#10B981"/>
+  <text x="930.0" y="380" class="sub" font-size="12">Lock-Free SPSC: 23.54 Mops/s (6.4x)</text>
 </svg>

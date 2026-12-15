@@ -13,34 +13,34 @@
   </defs>
   <rect width="1200" height="390" rx="16" fill="#071310"/>
   <rect x="0" y="0" width="1200" height="5" fill="#10B981"/>
-  <text x="48" y="46" class="sub" font-size="12">HIGH-LEVEL DESIGN  //  GEOCAUSALENGINE</text>
-  <text x="48" y="78" class="title" font-size="22">HLD: Leakage-Free Spatial Store, Causal DML &amp; C++20 Engine</text>
+  <text x="48" y="46" class="sub" font-size="12">HIGH-LEVEL DESIGN  |  GEOCAUSALENGINE</text>
+  <text x="48" y="78" class="title" font-size="22">High-Level Design: Time-Safe Feature Store, Causal DML &amp; C++20 Engine</text>
   <rect x="48" y="112" width="255" height="205" rx="14" fill="#0E221D" stroke="#10B981" stroke-width="2"/>
   <text x="66" y="144" class="sub" font-size="11" fill="#10B981">01 TIME-SAFE</text>
-  <text x="66" y="174" class="card-title">Spatial + PIT Store</text>
+  <text x="66" y="174" class="card-title">Spatial + PIT</text>
   <line x1="66" y1="190" x2="285" y2="190" stroke="#1E293B" stroke-width="1"/>
-  <text x="66" y="224" class="card-body">Hex k-ring spillover W</text>
-  <text x="66" y="252" class="card-body">Time join: ts &lt;= as_of_ts</text>
+  <text x="66" y="224" class="card-body">Hex spillover matrix W</text>
+  <text x="66" y="252" class="card-body">Join rule: ts &lt;= as_of_ts</text>
   <line x1="307" y1="214.5" x2="327" y2="214.5" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrow)"/>
   <rect x="331" y="112" width="255" height="205" rx="14" fill="#0E221D" stroke="#38BDF8" stroke-width="2"/>
   <text x="349" y="144" class="sub" font-size="11" fill="#38BDF8">02 FORECAST</text>
-  <text x="349" y="174" class="card-title">Conformal Forecast</text>
+  <text x="349" y="174" class="card-title">Conformal Split</text>
   <line x1="349" y1="190" x2="568" y2="190" stroke="#1E293B" stroke-width="1"/>
   <text x="349" y="224" class="card-body">7-fold expanding splits</text>
-  <text x="349" y="252" class="card-body">93% coverage (target 90%)</text>
+  <text x="349" y="252" class="card-body">93% coverage (90% target)</text>
   <line x1="590" y1="214.5" x2="610" y2="214.5" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrow)"/>
   <rect x="614" y="112" width="255" height="205" rx="14" fill="#0E221D" stroke="#10B981" stroke-width="2"/>
   <text x="632" y="144" class="sub" font-size="11" fill="#10B981">03 CAUSAL</text>
-  <text x="632" y="174" class="card-title">DML + DR Off-Policy</text>
+  <text x="632" y="174" class="card-title">DML &amp; DR-OPE</text>
   <line x1="632" y1="190" x2="851" y2="190" stroke="#1E293B" stroke-width="1"/>
   <text x="632" y="224" class="card-body">ATE=2.12 vs Placebo=-0.12</text>
-  <text x="632" y="252" class="card-body">Doubly-Robust OPE (0.74)</text>
+  <text x="632" y="252" class="card-body">Zipfian OPE std -51.1%</text>
   <line x1="873" y1="214.5" x2="893" y2="214.5" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrow)"/>
   <rect x="897" y="112" width="255" height="205" rx="14" fill="#0E221D" stroke="#38BDF8" stroke-width="2"/>
   <text x="915" y="144" class="sub" font-size="11" fill="#38BDF8">04 RANK/CPP</text>
-  <text x="915" y="174" class="card-title">DCN-MMoE + C++20</text>
+  <text x="915" y="174" class="card-title">MMoE + C++20</text>
   <line x1="915" y1="190" x2="1134" y2="190" stroke="#1E293B" stroke-width="1"/>
-  <text x="915" y="224" class="card-body">Temp-scaled ECE (-64.9%)</text>
-  <text x="915" y="252" class="card-body">alignas(64) wait-free SPSC</text>
-  <text x="48" y="362" class="mono-sm">Verified: 5/5 pytest | 0 Bandit SAST | Linux CI C++20 ASan+UBSan P50=503ns (200K events)</text>
+  <text x="915" y="224" class="card-body">NDCG@10=0.8342, ECE -64.9%</text>
+  <text x="915" y="252" class="card-body">23.54 Mops/s ctypes Ring</text>
+  <text x="48" y="362" class="mono-sm">Verified: 6/6 pytest | Linux CI C++20: 23.54 Mops/s (6.4x vs Mutex) + ctypes .so verified</text>
 </svg>

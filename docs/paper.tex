@@ -51,7 +51,8 @@ Feature Join Test RMSE & $8.5424$ (Leaky) & $\mathbf{2.6664}$ (PIT) & $-68.8\%$ 
 Full-Corpus NDCG@10 & $0.5276$ (Cosine) & $\mathbf{0.8342}$ (DCN-MMoE) & $+0.3066$ lift \\
 Calibration Error (ECE) & $0.3645$ (Raw Logits) & $\mathbf{0.1279}$ (Temp Scaled) & $-64.9\%$ ECE \\
 Split Conformal (90\% Target) & — & $0.93$ coverage & $\hat{q} = 3.6618$ \\
-C++20 SPSC Ring (Linux CI) & — & $P50 = 503\text{ ns}$ & $0$ ASan/UBSan errs \\
+Zipfian Off-Policy Std & $0.2123$ (Raw IPS) & $\mathbf{0.1039}$ (DR-OPE) & $-51.1\%$ variance \\
+C++20 Queue vs \texttt{std::mutex} (\texttt{-O3}) & $3.66\text{ Mops/s}$ ($15.77\text{ ms}$) & $\mathbf{23.54\text{ Mops/s}}$ ($37.1\;\mu\text{s}$) & $6.4\times$ faster + \texttt{ctypes} CI \\
 \bottomrule
 \end{tabular}
 \end{table}

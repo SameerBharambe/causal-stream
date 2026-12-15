@@ -59,7 +59,8 @@ Producer (`head_`, `cached_tail_`) and consumer (`tail_`, `cached_head_`) atomic
 | Causal Uplift (`AUUC`) | — | **`0.7690`** | Joint MMoE uplift head |
 | Causal DML + Refutations | — | `ATE = 2.1152` (true `2.20`) | `Placebo = -0.1231`, `RefutedOK = True` |
 | Two-Stage 10K Retrieval + DR-OPE | — | `P50 = 13.78 ms`, `NDCG@10 = 0.9292` | `DR_OPE = 0.7388` |
-| C++20 SPSC Ring (`ASan+UBSan` CI) | — | **`P50 = 503 ns`**, `0` errors | 200,000 events (`bench_ring.cpp`) |
+| Zipfian Off-Policy Variance | `0.2123` std (Raw IPS) | **`0.1039` std** (`DR-OPE`) | `-51.1%` variance (30 runs) |
+| C++20 SPSC Ring vs `std::mutex` (`Release -O3`) | `3.66 Mops/s` (`15.77 ms` P50) | **`23.54 Mops/s` (`37.1 us` P50)** | **`6.4x` throughput**, `ctypes` `.so` CI OK |
 
 **Key Engineering Defects Resolved:**
 1. **Truncated `IDCG` in `ndcg_at_k`:** Earlier evaluation sorted `relevances[:k]`, compressing weak rankings near `1.0`; sorting `IDCG` over the full candidate pool restored metric discrimination.
