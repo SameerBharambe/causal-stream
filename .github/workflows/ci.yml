@@ -1,0 +1,14 @@
+name: GeoCausalEngine CI
+
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv python install 3.12 && uv venv --python 3.12 && uv pip install -e ".[dev]"
+      - run: uv run pytest -v
+      - run: uv run bandit -r src/ -ll
+      - run: cmake -S cpp_engine -B build && cmake --build build && ./build/bench_ring
