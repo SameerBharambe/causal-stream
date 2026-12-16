@@ -20,35 +20,35 @@ class NativeEvent:
 def _load_shared_lib() -> ctypes.CDLL | None:
     repo_root = Path(__file__).resolve().parents[2]
     candidates = [
-        repo_root / "build-rel" / "libgeo_ring_c.so",
-        repo_root / "build-rel" / "libgeo_ring_c.dylib",
-        repo_root / "build-rel" / "Release" / "geo_ring_c.dll",
-        repo_root / "build-rel" / "geo_ring_c.dll",
+        repo_root / "build-rel" / "libcausal_ring_c.so",
+        repo_root / "build-rel" / "libcausal_ring_c.dylib",
+        repo_root / "build-rel" / "Release" / "causal_ring_c.dll",
+        repo_root / "build-rel" / "causal_ring_c.dll",
     ]
-    env_path = os.environ.get("GEO_RING_LIB_PATH", "").strip()
+    env_path = os.environ.get("CAUSAL_RING_LIB_PATH", "").strip()
     if env_path:
         candidates.insert(0, Path(env_path))
     for path in candidates:
         if path.exists():
             lib = ctypes.CDLL(str(path))
-            lib.geo_ring_create.restype = ctypes.c_void_p
-            lib.geo_ring_destroy.argtypes = [ctypes.c_void_p]
-            lib.geo_ring_push.argtypes = [
+            lib.causal_ring_create.restype = ctypes.c_void_p
+            lib.causal_ring_destroy.argtypes = [ctypes.c_void_p]
+            lib.causal_ring_push.argtypes = [
                 ctypes.c_void_p,
                 ctypes.c_uint64,
                 ctypes.c_uint64,
                 ctypes.c_float,
                 ctypes.c_float,
             ]
-            lib.geo_ring_push.restype = ctypes.c_int
-            lib.geo_ring_pop.argtypes = [
+            lib.causal_ring_push.restype = ctypes.c_int
+            lib.causal_ring_pop.argtypes = [
                 ctypes.c_void_p,
                 ctypes.POINTER(ctypes.c_uint64),
                 ctypes.POINTER(ctypes.c_uint64),
                 ctypes.POINTER(ctypes.c_float),
                 ctypes.POINTER(ctypes.c_float),
             ]
-            lib.geo_ring_pop.restype = ctypes.c_int
+            lib.causal_ring_pop.restype = ctypes.c_int
             return lib
     return None
 
@@ -58,7 +58,7 @@ class NativeSpscQueueBridge:
 
     def __init__(self) -> None:
         self._lib = _load_shared_lib()
-        self._handle = self._lib.geo_ring_create() if self._lib is not None else None
+        self._handle = self._lib.causal_ring_create() if self._lib is not None else None
         self._fallback: deque[NativeEvent] = deque(maxlen=4095)
 
     @property
@@ -68,7 +68,7 @@ class NativeSpscQueueBridge:
     def try_push(self, ev: NativeEvent) -> bool:
         if self._lib is not None and self._handle is not None:
             return bool(
-                self._lib.geo_ring_push(
+                self._lib.causal_ring_push(
                     self._handle, ev.cell_id, ev.timestamp_ns, ev.signal_score, ev.uplift_weight
                 )
             )
@@ -83,7 +83,7 @@ class NativeSpscQueueBridge:
             ts = ctypes.c_uint64()
             sig = ctypes.c_float()
             up = ctypes.c_float()
-            ok = self._lib.geo_ring_pop(
+            ok = self._lib.causal_ring_pop(
                 self._handle,
                 ctypes.byref(cid),
                 ctypes.byref(ts),
@@ -99,5 +99,5 @@ class NativeSpscQueueBridge:
 
     def close(self) -> None:
         if self._lib is not None and self._handle is not None:
-            self._lib.geo_ring_destroy(self._handle)
+            self._lib.causal_ring_destroy(self._handle)
             self._handle = None

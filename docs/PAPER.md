@@ -1,20 +1,20 @@
-# GeoCausalEngine: Leakage-Free Spatial Feature Joins, Split Conformal Forecasting, Causal DML, and Calibrated DCN-MMoE Ranking
+# CausalStream: Leakage-Free Point-in-Time Streaming, Doubly-Robust Off-Policy Evaluation, Conformal Forecasting, and Calibrated DCNv2-MMoE Ranking
 
 **Author:** Sameer Satish Bharambe  
 **License:** All Rights Reserved (Source-Available Evaluation Only)  
-**Source & Benchmarks:** [`src/geo_causal_engine/`](../src/geo_causal_engine/) · [`cpp_engine/`](../cpp_engine/) · [`benchmarks/`](../benchmarks/) · [`LaTeX Source (paper.tex)`](paper.tex)
+**Source & Benchmarks:** [`src/causal_stream/`](../src/causal_stream/) · [`cpp_engine/`](../cpp_engine/) · [`benchmarks/`](../benchmarks/) · [`LaTeX Source (paper.tex)`](paper.tex)
 
 ---
 
 ## Abstract
 
-Marketplace pricing, spatial forecasting, and recommender systems fail silently when future realizations leak into training features, neighboring geographic units violate independence assumptions, binary neural logits turn overconfident, or ingestion queues suffer lock contention. **GeoCausalEngine** encodes temporal, causal, and hardware invariants directly into tested Python and C++20 primitives. Enforcing point-in-time feature joins (`event_ts <= as_of_ts`) cuts out-of-time RMSE by `68.8%` relative to naive future-leaked lookups (`2.6664` vs `8.5424`). A PyTorch Two-Tower + DCNv2 + 3-expert MMoE ranker achieves `NDCG@10 = 0.8342` (vs `0.5276` linear cosine) while post-hoc Guo temperature scaling reduces Expected Calibration Error (`ECE`) by `64.9%` (`0.3645 -> 0.1279`) with causal uplift `AUUC = 0.7690`. Split conformal bands achieve `0.93` empirical coverage against a `0.90` target, and the C++20 wait-free SPSC ring runs at `P50 = 503 ns` across 200,000 events with zero ASan/UBSan errors in Linux CI.
+Real-time AI ranking, off-policy experimentation, and forecasting systems fail silently when future realizations leak into training features, neighboring entities violate causal independence assumptions, binary neural logits turn overconfident, or ingestion queues suffer lock contention. **CausalStream** encodes temporal, causal, and hardware invariants directly into tested Python and C++20 primitives. Enforcing point-in-time feature joins (`event_ts <= as_of_ts`) cuts out-of-time RMSE by `68.8%` relative to naive future-leaked lookups (`2.6664` vs `8.5424`). A PyTorch Two-Tower + DCNv2 + 3-expert MMoE ranker achieves `NDCG@10 = 0.8342` (`3-seed mean: 0.8494+/-0.0749` vs `0.5276` linear cosine) while post-hoc Guo temperature scaling reduces Expected Calibration Error (`ECE`) by `64.9%` (`0.3645 -> 0.1279`) with causal uplift `AUUC = 0.7690`, and `DR-OPE` cuts Zipfian IPS variance by `51.1%`. Split conformal bands achieve `0.93` empirical coverage against a `0.90` target, and the C++20 lock-free SPSC (`22.14 Mops/s`) & 4P/4C Vyukov MPMC (`14.40 Mops/s` vs `6.36 Mops/s` Mutex) rings pass zero-error ASan/UBSan + `ctypes` ABI checks in Linux CI.
 
 ---
 
 ## 1. Plain-English Overview & System Design
 
-Decision platforms fail far more often from broken data contracts than from weak model backbones. GeoCausalEngine separates **Offline Historical Estimation** (strictly bounded by `as_of_ts`) from **Online Low-Latency Serving** (64-byte cache-aligned C++20 queue), ensuring neither side silently corrupts the other.
+Decision platforms fail far more often from broken data contracts than from weak model backbones. CausalStream separates **Offline Time-Safe Estimation** (strictly bounded by `as_of_ts`) from **Online Low-Latency Streaming** (64-byte cache-aligned C++20 queues), ensuring neither side silently corrupts the other.
 
 ---
 
@@ -51,7 +51,7 @@ Producer (`head_`, `cached_tail_`) and consumer (`tail_`, `cached_head_`) atomic
 
 ## 3. Experimental Findings & Engineering Fixes
 
-| Experiment / Check | Baseline | GeoCausalEngine | Verified Scope |
+| Experiment / Check | Baseline | CausalStream | Verified Scope |
 | :--- | :---: | :---: | :--- |
 | Feature Join Out-of-Time RMSE | `8.5424` (Leaky) | **`2.6664`** (PIT) | `-68.8%` test RMSE |
 | Full-Corpus `NDCG@10` | `0.5276` (Cosine) | **`0.8342`** (DCN-MMoE) | 500-item held-out split |
@@ -60,7 +60,7 @@ Producer (`head_`, `cached_tail_`) and consumer (`tail_`, `cached_head_`) atomic
 | Causal DML + Refutations | — | `ATE = 2.1152` (true `2.20`) | `Placebo = -0.1231`, `RefutedOK = True` |
 | Two-Stage 10K Retrieval + DR-OPE | — | `P50 = 13.78 ms`, `NDCG@10 = 0.9292` | `DR_OPE = 0.7388` |
 | Zipfian Off-Policy Variance | `0.2123` std (Raw IPS) | **`0.1039` std** (`DR-OPE`) | `-51.1%` variance (30 runs) |
-| C++20 SPSC Ring vs `std::mutex` (`Release -O3`) | `3.66 Mops/s` (`15.77 ms` P50) | **`23.54 Mops/s` (`37.1 us` P50)** | **`6.4x` throughput**, `ctypes` `.so` CI OK |
+| C++20 Lock-Free (`Release -O3` Linux CI) | `std::mutex` (`3.20` SPSC / `6.36` MPMC) | **`22.14` SPSC / `14.40` MPMC `Mops/s`** | `ctypes` `.so` + ASan/UBSan CI OK |
 
 **Key Engineering Defects Resolved:**
 1. **Truncated `IDCG` in `ndcg_at_k`:** Earlier evaluation sorted `relevances[:k]`, compressing weak rankings near `1.0`; sorting `IDCG` over the full candidate pool restored metric discrimination.

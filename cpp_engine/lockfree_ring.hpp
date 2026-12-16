@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <memory>
 
-namespace geocausal {
+namespace causalstream {
 
 // Fixed 64-byte cache-line constant avoids compiler/flag-dependent ABI skew (-Winterference-size).
 inline constexpr std::size_t kCacheLineSize = 64;
@@ -132,4 +132,4 @@ private:
     alignas(kCacheLineSize) std::atomic<std::size_t> dequeue_pos_{0};
 };
 
-}  // namespace geocausal
+}  // namespace causalstream

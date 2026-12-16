@@ -23,7 +23,7 @@ struct BenchStats {
 };
 
 static BenchStats run_lockfree_spsc(std::size_t count) {
-    geocausal::LockFreeSpscRing<FeatureEvent, 65536> ring;
+    causalstream::LockFreeSpscRing<FeatureEvent, 65536> ring;
     std::vector<double> latencies_ns;
     latencies_ns.reserve(count);
 
@@ -115,7 +115,7 @@ static BenchStats run_mutex_deque(std::size_t count) {
 }
 
 static double run_mpmc_lockfree(std::size_t producers, std::size_t consumers, std::size_t per_prod) {
-    geocausal::LockFreeMpmcRing<FeatureEvent, 65536> ring;
+    causalstream::LockFreeMpmcRing<FeatureEvent, 65536> ring;
     const std::size_t total = producers * per_prod;
     std::atomic<std::size_t> popped{0};
     const auto t_start = std::chrono::steady_clock::now();

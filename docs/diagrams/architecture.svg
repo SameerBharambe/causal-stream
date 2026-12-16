@@ -13,13 +13,13 @@
   </defs>
   <rect width="1200" height="390" rx="16" fill="#071310"/>
   <rect x="0" y="0" width="1200" height="5" fill="#10B981"/>
-  <text x="48" y="46" class="sub" font-size="12">HIGH-LEVEL DESIGN  |  GEOCAUSALENGINE</text>
-  <text x="48" y="78" class="title" font-size="22">HLD: Time-Safe Feature Store, Causal DML &amp; C++20 Engine</text>
+  <text x="48" y="46" class="sub" font-size="12">HIGH-LEVEL DESIGN  |  CAUSALSTREAM</text>
+  <text x="48" y="78" class="title" font-size="22">HLD: C++20 Feature Streaming, Time-Safe PIT Store &amp; Causal Ranking</text>
   <rect x="48" y="112" width="255" height="205" rx="14" fill="#0E221D" stroke="#10B981" stroke-width="2"/>
-  <text x="66" y="144" class="sub" font-size="11" fill="#10B981">01 TIME-SAFE</text>
-  <text x="66" y="174" class="card-title">Spatial + PIT</text>
+  <text x="66" y="144" class="sub" font-size="11" fill="#10B981">01 STREAM</text>
+  <text x="66" y="174" class="card-title">C++20 + PIT</text>
   <line x1="66" y1="190" x2="285" y2="190" stroke="#1E293B" stroke-width="1"/>
-  <text x="66" y="224" class="card-body">Hex spillover matrix W</text>
+  <text x="66" y="224" class="card-body">22.14 SPSC / 14.4 MPMC</text>
   <text x="66" y="252" class="card-body">Join rule: ts &lt;= as_of_ts</text>
   <line x1="307" y1="214.5" x2="327" y2="214.5" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrow)"/>
   <rect x="331" y="112" width="255" height="205" rx="14" fill="#0E221D" stroke="#38BDF8" stroke-width="2"/>
@@ -37,10 +37,10 @@
   <text x="632" y="252" class="card-body">Zipfian OPE std -51.1%</text>
   <line x1="873" y1="214.5" x2="893" y2="214.5" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrow)"/>
   <rect x="897" y="112" width="255" height="205" rx="14" fill="#0E221D" stroke="#38BDF8" stroke-width="2"/>
-  <text x="915" y="144" class="sub" font-size="11" fill="#38BDF8">04 RANK/CPP</text>
-  <text x="915" y="174" class="card-title">MMoE + C++20</text>
+  <text x="915" y="144" class="sub" font-size="11" fill="#38BDF8">04 RANK</text>
+  <text x="915" y="174" class="card-title">DCNv2-MMoE</text>
   <line x1="915" y1="190" x2="1134" y2="190" stroke="#1E293B" stroke-width="1"/>
   <text x="915" y="224" class="card-body">3-seed NDCG 0.849+/-0.075</text>
-  <text x="915" y="252" class="card-body">14.4 Mops/s 4P/4C MPMC</text>
+  <text x="915" y="252" class="card-body">Guo Temp Scaling -64.9% ECE</text>
   <text x="48" y="362" class="mono-sm">Verified: 6/6 pytest | Linux CI C++20: 22.14 SPSC / 14.40 MPMC Mops/s + Evaluation-Only License</text>
 </svg>

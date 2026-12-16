@@ -4,7 +4,7 @@
 \usepackage{booktabs}
 \usepackage{hyperref}
 
-\title{\textbf{GeoCausalEngine: Leakage-Free Spatial Feature Joins, Split Conformal Forecasting, Causal DML, and Calibrated DCN-MMoE Ranking}}
+\title{\textbf{CausalStream: Leakage-Free Feature Streaming, Doubly-Robust Off-Policy Evaluation, Conformal Forecasting, and Calibrated DCNv2-MMoE Ranking}}
 \author{Sameer Satish Bharambe}
 \date{December 2026}
 
@@ -12,7 +12,7 @@
 \maketitle
 
 \begin{abstract}
-Real-time pricing, marketplace matching, and recommender engines silently fail when future observations leak into training joins, neighboring zones break causal independence assumptions, neural ranking probabilities turn overconfident, or ingestion queues suffer lock contention. GeoCausalEngine addresses all four failure modes through a strict separation between time-safe offline learning and wait-free C++20 ingestion. Across verified benchmarks, enforcing point-in-time feature joins (\texttt{event\_ts <= as\_of\_ts}) cuts out-of-time RMSE by $68.8\%$ compared to naive online joins ($2.6664$ vs.\ $8.5424$), a PyTorch Two-Tower + DCNv2 + MMoE ranker improves held-out full-corpus NDCG@10 from $0.5276$ (cosine) to $0.8342$ while post-hoc Guo temperature scaling reduces Expected Calibration Error (ECE) by $64.9\%$ ($0.3645 \to 0.1279$), and a 64-byte cache-aligned C++20 SPSC ring achieves $P50 = 503\text{ ns}$ under AddressSanitizer and UndefinedBehaviorSanitizer in Linux CI.
+Real-time ranking, off-policy experimentation, and ML forecasting engines silently fail when future observations leak into training joins, neighboring entities break causal independence assumptions, neural ranking probabilities turn overconfident, or ingestion queues suffer lock contention. CausalStream addresses all four failure modes through a strict separation between time-safe offline learning and lock-free C++20 streaming. Across verified benchmarks, enforcing point-in-time feature joins (\texttt{event\_ts <= as\_of\_ts}) cuts out-of-time RMSE by $68.8\%$ compared to naive online joins ($2.6664$ vs.\ $8.5424$), a PyTorch Two-Tower + DCNv2 + MMoE ranker achieves full-corpus NDCG@10 of $0.8342$ ($3$-seed $0.8494\pm0.0749$ vs.\ $0.5276$ cosine) while post-hoc Guo temperature scaling reduces Expected Calibration Error (ECE) by $64.9\%$ ($0.3645 \to 0.1279$), Doubly-Robust OPE cuts Zipfian variance by $51.1\%$, and C++20 lock-free SPSC ($22.14\text{ Mops/s}$) and 4P/4C Vyukov MPMC ($14.40\text{ Mops/s}$ vs.\ $6.36\text{ Mops/s}$ mutex) queues pass AddressSanitizer and UndefinedBehaviorSanitizer checks in Linux CI.
 \end{abstract}
 
 \section{High-Level Design and Data Contracts}
@@ -42,7 +42,7 @@ User and item embeddings feed a residual DCNv2 feature cross $x_1 = x_0 \odot \t
 
 \begin{table}[h]
 \centering
-\caption{Verified GeoCausalEngine Ablations Across Data Contracts, Forecasting, Ranking, and C++20.}
+\caption{Verified CausalStream Ablations Across Data Contracts, Forecasting, OPE/Ranking, and C++20.}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 \textbf{Subsystem} & \textbf{Baseline} & \textbf{Proposed} & \textbf{Outcome} \\
@@ -52,7 +52,7 @@ Full-Corpus NDCG@10 & $0.5276$ (Cosine) & $\mathbf{0.8342}$ (DCN-MMoE) & $+0.306
 Calibration Error (ECE) & $0.3645$ (Raw Logits) & $\mathbf{0.1279}$ (Temp Scaled) & $-64.9\%$ ECE \\
 Split Conformal (90\% Target) & — & $0.93$ coverage & $\hat{q} = 3.6618$ \\
 Zipfian Off-Policy Std & $0.2123$ (Raw IPS) & $\mathbf{0.1039}$ (DR-OPE) & $-51.1\%$ variance \\
-C++20 Queue vs \texttt{std::mutex} (\texttt{-O3}) & $3.66\text{ Mops/s}$ ($15.77\text{ ms}$) & $\mathbf{23.54\text{ Mops/s}}$ ($37.1\;\mu\text{s}$) & $6.4\times$ faster + \texttt{ctypes} CI \\
+C++20 Lock-Free (\texttt{-O3} Linux CI) & $3.20$ SPSC / $6.36$ MPMC & $\mathbf{22.14}$ SPSC / $\mathbf{14.40}$ MPMC $\text{Mops/s}$ & + \texttt{ctypes} `.so` CI \\
 \bottomrule
 \end{tabular}
 \end{table}

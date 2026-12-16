@@ -1,17 +1,17 @@
 import numpy as np
 import pytest
 
-from geo_causal_engine.causal_dml import estimate_dml_cate, uplift_auuc
-from geo_causal_engine.forecasting import split_conformal_interval, walk_forward_evaluate
-from geo_causal_engine.lakehouse import PointInTimeFeatureStore
-from geo_causal_engine.recsys_ranker import (
+from causal_stream.causal_dml import estimate_dml_cate, uplift_auuc
+from causal_stream.forecasting import split_conformal_interval, walk_forward_evaluate
+from causal_stream.lakehouse import PointInTimeFeatureStore
+from causal_stream.recsys_ranker import (
     TwoStageCausalRanker,
     doubly_robust_policy_value,
     expected_calibration_error,
     inverse_propensity_score,
     ndcg_at_k,
 )
-from geo_causal_engine.spatial_grid import build_spillover_matrix, hex_neighbors, latlon_to_hex
+from causal_stream.spatial_grid import build_spillover_matrix, hex_neighbors, latlon_to_hex
 
 
 def test_spatial_hex_and_spillover_matrix() -> None:
@@ -88,7 +88,7 @@ def test_two_stage_recsys_and_eval_metrics() -> None:
 
 def test_pytorch_two_tower_mmoe_ranker() -> None:
     pytest.importorskip("torch")
-    from geo_causal_engine.neural_ranker import train_and_evaluate_mmoe
+    from causal_stream.neural_ranker import train_and_evaluate_mmoe
 
     res = train_and_evaluate_mmoe(epochs=35, seed=42)
     assert res.ndcg_10 > res.baseline_cosine_ndcg_10 + 0.10
@@ -96,7 +96,7 @@ def test_pytorch_two_tower_mmoe_ranker() -> None:
 
 
 def test_native_spsc_queue_bridge() -> None:
-    from geo_causal_engine.native_ring import NativeEvent, NativeSpscQueueBridge
+    from causal_stream.native_ring import NativeEvent, NativeSpscQueueBridge
 
     bridge = NativeSpscQueueBridge()
     ev = NativeEvent(cell_id=42, timestamp_ns=123456789, signal_score=0.85, uplift_weight=0.22)

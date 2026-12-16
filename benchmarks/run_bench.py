@@ -1,4 +1,4 @@
-"""End-to-end GeoCausalEngine benchmark: H3 spillover, PIT leakage ablation, conformal forecast, DML & PyTorch DCN-MMoE."""
+"""End-to-end CausalStream benchmark: C++20 ingestion, PIT leakage ablation, conformal forecast, DML/DR-OPE & PyTorch DCNv2-MMoE."""
 
 from __future__ import annotations
 
@@ -10,16 +10,16 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from geo_causal_engine.causal_dml import estimate_dml_cate, uplift_auuc
-from geo_causal_engine.forecasting import split_conformal_interval, walk_forward_evaluate
-from geo_causal_engine.lakehouse import PointInTimeFeatureStore
-from geo_causal_engine.recsys_ranker import (
+from causal_stream.causal_dml import estimate_dml_cate, uplift_auuc
+from causal_stream.forecasting import split_conformal_interval, walk_forward_evaluate
+from causal_stream.lakehouse import PointInTimeFeatureStore
+from causal_stream.recsys_ranker import (
     TwoStageCausalRanker,
     doubly_robust_policy_value,
     inverse_propensity_score,
     ndcg_at_k,
 )
-from geo_causal_engine.spatial_grid import build_spillover_matrix, hex_neighbors, latlon_to_hex
+from causal_stream.spatial_grid import build_spillover_matrix, hex_neighbors, latlon_to_hex
 
 
 def _run_pit_leakage_ablation(rng: np.random.Generator) -> tuple[float, float]:
@@ -140,7 +140,7 @@ def main() -> None:
     ips_std = float(np.std(ips_vals))
     dr_std = float(np.std(dr_vals))
 
-    print("=== GeoCausalEngine Benchmark Report ===")
+    print("=== CausalStream Benchmark Report ===")
     print(f"Spatial Graphon/Hex W   : shape={w_mat.shape} | row_sum={w_mat[0].sum():.2f}")
     print(f"PIT vs Leaky Join RMSE  : PIT_TestRMSE={pit_rmse} vs NaiveLeaky_TestRMSE={leaky_rmse}")
     print(
@@ -156,7 +156,7 @@ def main() -> None:
     print(f"Zipfian OPE Std (30run) : Raw_IPS_Std={ips_std:.4f} vs DoublyRobust_Std={dr_std:.4f}")
 
     try:
-        from geo_causal_engine.neural_ranker import train_and_evaluate_mmoe
+        from causal_stream.neural_ranker import train_and_evaluate_mmoe
 
         runs = [train_and_evaluate_mmoe(epochs=35, seed=s) for s in (7, 21, 42)]
         mmoe = runs[-1]

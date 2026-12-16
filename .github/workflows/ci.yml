@@ -1,4 +1,4 @@
-name: GeoCausalEngine CI & C++20 Verification
+name: CausalStream CI & C++20 Verification
 
 on:
   push:
@@ -41,8 +41,8 @@ jobs:
       - name: Install CPU PyTorch for Two-Tower MMoE verification
         run: uv pip install --index-url https://download.pytorch.org/whl/cpu torch
       - name: Pytest suite with coverage
-        run: uv run pytest -v --cov=geo_causal_engine --cov-report=term-missing
-      - name: Run spatiotemporal causal & 10K RecSys benchmark
+        run: uv run pytest -v --cov=causal_stream --cov-report=term-missing
+      - name: Run streaming causal, OPE & 10K RecSys benchmark
         run: uv run python benchmarks/run_bench.py
 
   cpp20-sanitizers-and-bench:
@@ -64,9 +64,9 @@ jobs:
           python3 -c "
           import os, sys
           sys.path.insert(0, 'src')
-          from geo_causal_engine.native_ring import NativeEvent, NativeSpscQueueBridge
+          from causal_stream.native_ring import NativeEvent, NativeSpscQueueBridge
           b = NativeSpscQueueBridge()
-          assert b.using_native_cpp, 'Expected compiled libgeo_ring_c.so'
+          assert b.using_native_cpp, 'Expected compiled libcausal_ring_c.so'
           assert b.try_push(NativeEvent(7, 999, 0.9, 0.3))
           out = b.try_pop()
           assert out is not None and out.cell_id == 7

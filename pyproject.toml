@@ -1,7 +1,7 @@
 [project]
-name = "geo-causal-engine"
+name = "causal-stream"
 version = "0.1.0"
-description = "Zero-Alloc C++20 Lock-Free Ranking Engine, H3 Spatial Spillover, Hybrid SM/TSFM Forecasting, Causal DML & Two-Stage RecSys"
+description = "Lock-Free C++20 Feature Streaming, Point-in-Time Store, Conformal Forecasting, Causal DML/DR-OPE & Calibrated PyTorch DCNv2-MMoE Ranking"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -44,4 +44,4 @@ select = ["E", "F", "I", "UP", "B", "SIM", "PLW"]
 ignore = ["E501"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["geo_causal_engine"]
+known-first-party = ["causal_stream"]

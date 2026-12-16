@@ -9,23 +9,25 @@ struct CFeatureEvent {
     float uplift_weight;
 };
 
-using RingHandle = geocausal::LockFreeSpscRing<CFeatureEvent, 4096>;
+using RingHandle = causalstream::LockFreeSpscRing<CFeatureEvent, 4096>;
 
 extern "C" {
-void* geo_ring_create() {
+void* causal_ring_create() {
     return new RingHandle();
 }
 
-void geo_ring_destroy(void* ptr) {
+void causal_ring_destroy(void* ptr) {
     delete static_cast<RingHandle*>(ptr);
 }
 
-int geo_ring_push(void* ptr, std::uint64_t cell_id, std::uint64_t ts_ns, float signal, float uplift) {
+int causal_ring_push(
+    void* ptr, std::uint64_t cell_id, std::uint64_t ts_ns, float signal, float uplift
+) {
     auto* ring = static_cast<RingHandle*>(ptr);
     return ring->try_push(CFeatureEvent{cell_id, ts_ns, signal, uplift}) ? 1 : 0;
 }
 
-int geo_ring_pop(
+int causal_ring_pop(
     void* ptr, std::uint64_t* cell_id, std::uint64_t* ts_ns, float* signal, float* uplift
 ) {
     auto* ring = static_cast<RingHandle*>(ptr);
