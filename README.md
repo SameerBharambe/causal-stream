@@ -9,9 +9,14 @@
 
 **Real-time C++20 lock-free feature streaming, zero-leakage Point-in-Time ML data contracts, Doubly-Robust Off-Policy Evaluation (`DR-OPE`), calibrated PyTorch DCNv2-MMoE ranking, and conformal forecasting.** Cuts out-of-time error by 68.8% by blocking future-data leakage, lifts ranking quality (`NDCG@10 = 0.8342`), slashes calibration error by 64.9%, and halves long-tail off-policy evaluation variance (`-51.1%`).
 
+> **Connected AI Systems Portfolio:** [`OmniNano-X`](https://github.com/SameerBharambe/omni-nano-x) *(Train, Distill & Kernels)* $\to$ [`AegisTrust`](https://github.com/SameerBharambe/aegis-trust) *(Serve, Guard, RAG & Align)* $\to$ **`CausalStream`** *(C++20 Stream, Causal OPE & Rank)*
+
+| Subsystem Status | `C++20 SPSC: 22.14 Mops/s` · `4P/4C MPMC: 14.40 Mops/s` · `ASan/UBSan: 0 Errors` · `DR-OPE: -51.1% Std` · `Pytest: 6/6` |
+| :--- | :--- |
+
 ![CausalStream Product Walkthrough](docs/media/demo-preview.gif)
 
-> **Media & Deep Dives:** [Product Video (1080p MP4)](docs/media/showcase.mp4) · [Slides (PDF)](docs/media/architecture-deck.pdf) · [Research Paper (Markdown)](docs/PAPER.md) · [LaTeX Manuscript (`paper.tex`)](docs/paper.tex) · [Architecture & ADRs](docs/ARCHITECTURE.md)
+> **Interactive Assets & Deep Dives:** [Product Video (1080p MP4)](docs/media/showcase.mp4) · [5-Slide Architecture Deck (PDF)](docs/media/architecture-deck.pdf) · [Interactive Repo Map](https://gitdiagram.com/SameerBharambe/causal-stream) · [Research Paper](docs/PAPER.md) · [`paper.tex`](docs/paper.tex) · [ADRs](docs/ARCHITECTURE.md)
 
 ---
 
@@ -43,20 +48,19 @@ CausalStream enforces a strict boundary between **Time-Safe Offline Training & P
 
 ![High-Level Architecture](docs/diagrams/architecture.svg)
 
+<details>
+<summary><b>Click to Expand: Interactive System Flow (Mermaid) & Low-Level Module Contracts (LLD)</b></summary>
+
 ```mermaid
 flowchart LR
-    E["City / User Event Stream"] --> H["1. Hex Spatial Grid + Neighbor Matrix W"]
+    E["Real-Time Event Stream"] --> H["1. Neighbor Spillover Matrix W"]
     H --> P["2. PointInTimeFeatureStore (event_ts <= as_of_ts)"]
     P --> F["3. 7-Fold Walk-Forward + Split Conformal"]
     F --> D["4. Causal DML + Placebo/RCC/Subset Gates"]
     D --> M["5. PyTorch DCNv2-MMoE + Temp Scaling"]
-    E --> C["6. C++20 Wait-Free SPSC Ring (alignas 64)"]
+    E --> C["6. C++20 Lock-Free SPSC / MPMC Rings (alignas 64)"]
     C --> M
 ```
-
----
-
-## Low-Level Design (LLD)
 
 | Subsystem | Module Path | Key Classes / Functions | Core Engineering Invariants |
 | :--- | :--- | :--- | :--- |
@@ -67,17 +71,34 @@ flowchart LR
 | **PyTorch DCN-MMoE & OPE** | [`neural_ranker.py`](src/causal_stream/neural_ranker.py), [`recsys_ranker.py`](src/causal_stream/recsys_ranker.py) | `TwoTowerMMoERanker`, `doubly_robust_policy_value` | DCNv2 + 3-expert MMoE + full-corpus `IDCG`; `DR-OPE` cuts Zipfian IPS std by **`-51.1%`** (`0.2123 -> 0.1039`) |
 | **Wait-Free C++20 & Python Bridge** | [`cpp_engine/`](cpp_engine/), [`native_ring.py`](src/causal_stream/native_ring.py) | `LockFreeSpscRing`, `LockFreeMpmcRing`, `NativeSpscQueueBridge` | Disjoint `alignas(64)` cache lines, Mutex-vs-SPSC/MPMC bench + C ABI `ctypes` `.so` bridge |
 
+</details>
+
 ---
 
-## ML System Design
+## ML System Design & Measured Results
+
+![Verified Benchmark Comparison](docs/diagrams/benchmarks.svg)
+
+<details>
+<summary><b>Click to Expand: Trade-offs, Off-Policy Safety & Verified Benchmark Log</b></summary>
 
 - **Offline-vs-Online Leakage Prevention:** `get_as_of(entity_id, as_of_ts)` guarantees training labels never peek at future covariates (`PIT_TestRMSE = 2.6664` vs `8.5424` for naive online joins).
-- **Spatial Interference Modeling:** Modeling neighborhood spillover explicitly via row-normalized $W$ prevents neighbor promotions from biasing treatment estimates.
+- **Graph / Neighbor Interference Modeling:** Modeling neighborhood spillover explicitly via row-normalized $W$ prevents neighbor promotions from biasing treatment estimates.
 - **Full-Corpus Metric Hygiene & Calibration:** Sorting `IDCG` across all candidate items prevents truncated `IDCG@k` distortion; post-hoc Guo temperature scaling (`log_temp` NLL minimization) drops ECE `-64.9%` without permuting top-$k$ rank order.
 - **Off-Policy Safety (`DR-OPE`):** Pairs causal uplift with clipped Doubly-Robust Off-Policy Evaluation (`DR_OPE = 0.7388`), remaining unbiased if either the direct reward model or propensity model is accurate.
 - **Honest Scope:** Neural ranker ablations train deterministically on synthetic cross-feature distributions so CI executes fast on CPU; real user/item sparse ID tables plug cleanly into `TwoTowerMMoERanker`.
 
-![Verified Benchmark Comparison](docs/diagrams/benchmarks.svg)
+```text
+PIT vs Leaky Join RMSE  : PIT_TestRMSE=2.6664 vs NaiveLeaky_TestRMSE=8.5424
+Walk-Forward Forecast   : SM_RMSE=2.4215 (MAPE=0.0141) | TSFM_RMSE=2.5667 | folds=7
+Split Conformal (90%)   : q_hat=3.6618 | EmpiricalCoverage=0.93
+Causal DML & Refutation : ATE=2.1152 (true=2.2) | Placebo=-0.1231 | RCC=2.1002 | RefutedOK=True
+Zipfian OPE Std (30run) : Raw_IPS_Std=0.2123 vs DoublyRobust_Std=0.1039 (-51.1%)
+PyTorch DCN-MMoE Ranker : NDCG@10=0.8342 (3-seed 0.8494+/-0.0749, Cos 0.5276) | ECE 0.3645 -> 0.1279
+C++20 CI (-O3 Linux)    : SPSC=22.14 vs 3.20 Mutex | 4P/4C MPMC=14.40 vs 6.36 Mutex | ctypes OK
+```
+
+</details>
 
 ---
 
