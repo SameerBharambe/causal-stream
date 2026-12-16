@@ -158,9 +158,13 @@ def main() -> None:
     try:
         from geo_causal_engine.neural_ranker import train_and_evaluate_mmoe
 
-        mmoe = train_and_evaluate_mmoe(epochs=35, seed=42)
+        runs = [train_and_evaluate_mmoe(epochs=35, seed=s) for s in (7, 21, 42)]
+        mmoe = runs[-1]
+        ndcg_mean = float(np.mean([r.ndcg_10 for r in runs]))
+        ndcg_std = float(np.std([r.ndcg_10 for r in runs]))
+        ece_mean = float(np.mean([r.ece for r in runs]))
         print(
-            f"PyTorch DCN-MMoE Ranker : NDCG@10={mmoe.ndcg_10} (vs Cosine {mmoe.baseline_cosine_ndcg_10}) | ECE {mmoe.ece_uncalibrated} -> {mmoe.ece} | AUUC={mmoe.auuc}"
+            f"PyTorch DCN-MMoE Ranker : NDCG@10={mmoe.ndcg_10} (3-seed {ndcg_mean:.4f}+/-{ndcg_std:.4f}, Cos {mmoe.baseline_cosine_ndcg_10}) | ECE {mmoe.ece_uncalibrated} -> {mmoe.ece} (mean {ece_mean:.4f}) | AUUC={mmoe.auuc}"
         )
     except ImportError:
         print("PyTorch DCN-MMoE Ranker : skipped (torch not installed)")
