@@ -61,6 +61,7 @@ Producer (`head_`, `cached_tail_`) and consumer (`tail_`, `cached_head_`) atomic
 | Two-Stage 10K Retrieval + DR-OPE | — | `P50 = 13.78 ms`, `NDCG@10 = 0.9292` | `DR_OPE = 0.7388` |
 | Zipfian Off-Policy Variance | `0.2123` std (Raw IPS) | **`0.1039` std** (`DR-OPE`) | `-51.1%` variance (30 runs) |
 | C++20 Lock-Free (`Release -O3` Linux CI) | `std::mutex` (`3.20` SPSC / `6.36` MPMC) | **`22.14` SPSC / `14.40` MPMC `Mops/s`** | `ctypes` `.so` + ASan/UBSan CI OK |
+| **Public NYC TLC Taxi (`2024-01`, `30K` rows)** | Leaky `5.7014` RMSE, `0.6438` NDCG@10, `0.0925` ECE | **`2.5193` PIT, `0.6817` MMoE, `0.0619` ECE** | Real Parquet (`Conformal=1.0`, `q=7.1421`) |
 
 **Key Engineering Defects Resolved:**
 1. **Truncated `IDCG` in `ndcg_at_k`:** Earlier evaluation sorted `relevances[:k]`, compressing weak rankings near `1.0`; sorting `IDCG` over the full candidate pool restored metric discrimination.

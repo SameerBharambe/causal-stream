@@ -39,6 +39,7 @@ In real-world AI ranking, experimentation, and real-time decision systems, model
 | **Causal Uplift Verification** | Raw correlation | Double ML + 3 Refutation Gates | **`ATE = 2.1152`** (true `2.2`, `Placebo = -0.1231`) | `RefutedOK = True` |
 | **Ingestion Speed (`C++20`)** | `std::mutex` (`3.20` SPSC / `6.36` MPMC) | Lock-Free SPSC & 4P/4C MPMC + `ctypes` | **`22.14` SPSC / `14.40` MPMC `Mops/s`** | 200K events (Linux CI `-O3`) |
 | **Long-Tail Logging Stability** | Raw IPS Estimator (`std = 0.2123`) | Doubly-Robust OPE (`DR-OPE`) | **`std = 0.1039` (`-51.1%` variance)** | 30 runs, Zipfian skew |
+| **Public NYC TLC Taxi (`30K` rows)** | Leaky `5.7014`, Fare Bas `0.6438`, ECE `0.0925` | PIT + DCN-MMoE + Temp Scaling | **PIT `2.5193`, NDCG `0.6817`, ECE `0.0619`** | Real `2024-01` Parquet + Conformal `1.0` |
 
 ---
 
@@ -96,6 +97,8 @@ Causal DML & Refutation : ATE=2.1152 (true=2.2) | Placebo=-0.1231 | RCC=2.1002 |
 Zipfian OPE Std (30run) : Raw_IPS_Std=0.2123 vs DoublyRobust_Std=0.1039 (-51.1%)
 PyTorch DCN-MMoE Ranker : NDCG@10=0.8342 (3-seed 0.8494+/-0.0749, Cos 0.5276) | ECE 0.3645 -> 0.1279
 C++20 CI (-O3 Linux)    : SPSC=22.14 vs 3.20 Mutex | 4P/4C MPMC=14.40 vs 6.36 Mutex | ctypes OK
+NYC TLC 2024-01 (30K)   : PIT RMSE=2.5193 vs Leaky=5.7014 (-55.8%) | ConformalCov=1.0 (q=7.1421)
+NYC TLC MMoE Ranker     : NDCG@10=0.6817 vs FareBaseline=0.6438 | ECE 0.0925 -> 0.0619 (-33.1%)
 ```
 
 </details>
@@ -110,6 +113,7 @@ uv pip install --index-url https://download.pytorch.org/whl/cpu torch
 uv run ruff check src tests benchmarks && uv run bandit -r src/ -ll
 uv run pytest -v --cov=causal_stream
 uv run python benchmarks/run_bench.py
+uv run python benchmarks/run_public_eval.py --max-rows 30000
 ```
 
 ---
