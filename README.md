@@ -28,11 +28,11 @@ In real-world delivery, pricing, and feed-ranking teams, models rarely fail beca
 | What Improved | Baseline | GeoCausalEngine | Verified Result | Scope |
 | :--- | :--- | :--- | :--- | :--- |
 | **Leakage Defense (`RMSE`)** | Naive `SELECT latest` (`8.5424`) | Point-in-Time Join (`ts <= as_of_ts`) | **`2.6664` (`-68.8%` test error)** | Out-of-time split |
-| **Ranking Lift (`NDCG@10`)** | Linear Cosine (`0.5276`) | PyTorch DCNv2 + 3-Expert MMoE | **`0.8342` (`+0.3066`)** | Held-out 500-item split |
+| **Ranking Lift (`NDCG@10`)** | Linear Cosine (`0.5276`) | PyTorch DCNv2 + 3-Expert MMoE | **`0.8342` (`3-seed: 0.8494+/-0.0749`)** | Held-out 500-item split |
 | **Probability Calibration (`ECE`)** | Raw Neural Logits (`0.3645`) | Guo Temperature Scaling | **`0.1279` (`-64.9%`)** | 300-row validation slice |
 | **Uncertainty Bands** | Point predictions only | Split Conformal (`alpha = 0.10`) | **`0.93` empirical coverage** (`q_hat = 3.6618`) | 100-item calibration |
 | **Causal Uplift Verification** | Raw correlation | Double ML + 3 Refutation Gates | **`ATE = 2.1152`** (true `2.2`, `Placebo = -0.1231`) | `RefutedOK = True` |
-| **Ingestion Speed (`C++20`)** | `std::mutex` Deque (`3.66 Mops/s`, `15.77 ms` P50) | Lock-free `alignas(64)` SPSC + `ctypes` | **`23.54 Mops/s` (`6.4x` faster), `37.1 us` P50** | 200K events (Linux CI `-O3`) |
+| **Ingestion Speed (`C++20`)** | `std::mutex` (`3.20` SPSC / `6.36` MPMC) | Lock-Free SPSC & 4P/4C MPMC + `ctypes` | **`22.14` SPSC / `14.40` MPMC `Mops/s`** | 200K events (Linux CI `-O3`) |
 | **Long-Tail Logging Stability** | Raw IPS Estimator (`std = 0.2123`) | Doubly-Robust OPE (`DR-OPE`) | **`std = 0.1039` (`-51.1%` variance)** | 30 runs, Zipfian skew |
 
 ---

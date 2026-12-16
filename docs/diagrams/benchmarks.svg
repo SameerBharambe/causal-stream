@@ -20,24 +20,24 @@
   <rect x="329" y="100" width="261" height="115" rx="12" fill="#0E221D" stroke="#38BDF8" stroke-width="1.8"/>
   <text x="349" y="148" class="metric-val" fill="#38BDF8">0.8342</text>
   <text x="349" y="176" class="metric-lbl">DCN-MMoE NDCG@10</text>
-  <text x="349" y="198" class="mono-sm">vs 0.5276 Cosine (+0.307)</text>
+  <text x="349" y="198" class="mono-sm">3-seed 0.8494 vs Cos 0.5276</text>
   <rect x="610" y="100" width="261" height="115" rx="12" fill="#0E221D" stroke="#F59E0B" stroke-width="1.8"/>
   <text x="630" y="148" class="metric-val" fill="#F59E0B">-51.1%</text>
   <text x="630" y="176" class="metric-lbl">Zipfian OPE Std</text>
   <text x="630" y="198" class="mono-sm">DR 0.1039 vs IPS 0.2123</text>
   <rect x="891" y="100" width="261" height="115" rx="12" fill="#0E221D" stroke="#A78BFA" stroke-width="1.8"/>
-  <text x="911" y="148" class="metric-val" fill="#A78BFA">6.4x</text>
-  <text x="911" y="176" class="metric-lbl">C++20 SPSC Speedup</text>
-  <text x="911" y="198" class="mono-sm">23.54 vs 3.66 Mops/s Mutex</text>
+  <text x="911" y="148" class="metric-val" fill="#A78BFA">14.4 M/s</text>
+  <text x="911" y="176" class="metric-lbl">C++20 4P/4C MPMC</text>
+  <text x="911" y="198" class="mono-sm">vs 6.36 Mutex (SPSC 22.14)</text>
   <rect x="48" y="242" width="1104" height="168" rx="12" fill="#0E221D" stroke="#1E293B" stroke-width="1.5"/>
   <text x="70" y="280" class="card-title" font-size="14">Out-of-Time RMSE: Leaky vs PIT Store (Lower better)</text>
   <rect x="440" y="266" width="480.0" height="14" rx="4" fill="#475569"/>
   <text x="930.0" y="278" class="mono-sm">Naive Leaky Join: 8.54</text>
   <rect x="440" y="290" width="149.8" height="14" rx="4" fill="#10B981"/>
   <text x="599.8" y="302" class="sub" font-size="12">Point-in-Time Join: 2.67 (-68.8%)</text>
-  <text x="70" y="358" class="card-title" font-size="14">C++20 Queue Throughput Mops/s (Higher better)</text>
-  <rect x="440" y="344" width="74.7" height="14" rx="4" fill="#475569"/>
-  <text x="524.7" y="356" class="mono-sm">std::mutex Deque: 3.66 Mops/s</text>
+  <text x="70" y="358" class="card-title" font-size="14">C++20 4P/4C MPMC Queue Throughput (Higher better)</text>
+  <rect x="440" y="344" width="212.0" height="14" rx="4" fill="#475569"/>
+  <text x="662.0" y="356" class="mono-sm">std::mutex Queue: 6.36 Mops/s</text>
   <rect x="440" y="368" width="480.0" height="14" rx="4" fill="#10B981"/>
-  <text x="930.0" y="380" class="sub" font-size="12">Lock-Free SPSC: 23.54 Mops/s (6.4x)</text>
+  <text x="930.0" y="380" class="sub" font-size="12">Vyukov Lock-Free MPMC: 14.40 Mops/s (2.3x)</text>
 </svg>

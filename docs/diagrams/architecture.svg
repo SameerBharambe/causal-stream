@@ -14,7 +14,7 @@
   <rect width="1200" height="390" rx="16" fill="#071310"/>
   <rect x="0" y="0" width="1200" height="5" fill="#10B981"/>
   <text x="48" y="46" class="sub" font-size="12">HIGH-LEVEL DESIGN  |  GEOCAUSALENGINE</text>
-  <text x="48" y="78" class="title" font-size="22">High-Level Design: Time-Safe Feature Store, Causal DML &amp; C++20 Engine</text>
+  <text x="48" y="78" class="title" font-size="22">HLD: Time-Safe Feature Store, Causal DML &amp; C++20 Engine</text>
   <rect x="48" y="112" width="255" height="205" rx="14" fill="#0E221D" stroke="#10B981" stroke-width="2"/>
   <text x="66" y="144" class="sub" font-size="11" fill="#10B981">01 TIME-SAFE</text>
   <text x="66" y="174" class="card-title">Spatial + PIT</text>
@@ -40,7 +40,7 @@
   <text x="915" y="144" class="sub" font-size="11" fill="#38BDF8">04 RANK/CPP</text>
   <text x="915" y="174" class="card-title">MMoE + C++20</text>
   <line x1="915" y1="190" x2="1134" y2="190" stroke="#1E293B" stroke-width="1"/>
-  <text x="915" y="224" class="card-body">NDCG@10=0.8342, ECE -64.9%</text>
-  <text x="915" y="252" class="card-body">23.54 Mops/s ctypes Ring</text>
-  <text x="48" y="362" class="mono-sm">Verified: 6/6 pytest | Linux CI C++20: 23.54 Mops/s (6.4x vs Mutex) + ctypes .so verified</text>
+  <text x="915" y="224" class="card-body">3-seed NDCG 0.849+/-0.075</text>
+  <text x="915" y="252" class="card-body">14.4 Mops/s 4P/4C MPMC</text>
+  <text x="48" y="362" class="mono-sm">Verified: 6/6 pytest | Linux CI C++20: 22.14 SPSC / 14.40 MPMC Mops/s + Evaluation-Only License</text>
 </svg>
