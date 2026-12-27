@@ -27,7 +27,6 @@ RUN groupadd --system causalstream \
     && useradd --system --gid causalstream --home /app --shell /usr/sbin/nologin causalstream
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
-COPY deploy/postgres/migrations ./deploy/postgres/migrations
 COPY --from=native-build /src/build-rel/libcausal_ring_c.so /opt/causalstream/lib/libcausal_ring_c.so
 RUN pip install --no-cache-dir uv==0.14.0 \
     && uv sync --frozen --no-dev --extra postgres --no-cache \
