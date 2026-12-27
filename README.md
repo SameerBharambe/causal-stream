@@ -24,6 +24,20 @@
 | Deploy templates | **Render Blueprint (`render.yaml`)**, `Dockerfile`, Helm lint/template (426 lines), Terraform fmt/init/validate |
 | CI/CD | 6-job GitHub Actions workflow (`lint`, `python-tests-and-bench`, `frontends`, `cpp`, `deploy-validate`, `docker-smoke`) — `actionlint` passes |
 
+### Verified MovieLens-1M Exact Published Protocol (6,040 users, `train=[:-2], val=[-2], test=[-1]`, `seed=42`)
+
+Reproducible artifacts: [`movielens1m_loo_published_protocol.json`](benchmarks/results/movielens1m_loo_published_protocol.json) · [`movielens1m_sasrec_gpu.json`](benchmarks/results/movielens1m_sasrec_gpu.json) (NaN-guarded, `d81927c`).
+
+| Model | Class | `1+100` HR@10 | `1+100` NDCG@10 | Full-Catalog HR@10 | Full-Catalog NDCG@10 |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| `Popularity` | Non-personalized | `0.4558` | `0.2497` | `0.0369` | `0.0180` |
+| `Cosine ItemKNN` | Neighborhood CF | `0.5114` | `0.3003` | `0.0674` | `0.0346` |
+| `TruncatedSVD (d=64)` | Latent factor | `0.6717` | `0.4131` | `0.0891` | `0.0451` |
+| `EASE^R (Steck 2019)` | Closed-form linear | `0.6879` | `0.4243` | `0.0990` | `0.0487` |
+| **`SASRec (T4 GPU, 40 ep)`** | **Self-attention Transformer** | **`0.7675`** | **`0.5177`** | **`0.1667`** | **`0.0838`** |
+
+> `SASRec` delivers **+68.4% relative Full-Catalog HR@10** and **+72.1% NDCG@10** over `EASE^R` (`88.97 s` on T4 GPU, loss `1.2005 → 0.5076`). Note how `EASE^R` drops from `0.6879` (`1+100`) to `0.0990` (`Full Catalog`) — illustrating why CausalStream enforces strict full-catalog / global temporal splits.
+
 <details>
 <summary><b>Historical release notes &amp; audit log (2026-12-24 – 2026-12-27)</b></summary>
 
