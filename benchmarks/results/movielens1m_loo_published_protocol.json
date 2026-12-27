@@ -1,0 +1,162 @@
+{
+  "protocol": "movielens_1m_leave_one_out_published_comparison",
+  "dataset": "MovieLens-1M",
+  "ratings_dat_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "users_evaluated": 6040,
+  "items": 3706,
+  "train_edges": 988129,
+  "seed": 42,
+  "ease_l2": 500.0,
+  "elapsed_seconds": 633.15,
+  "reference_note": "Matches SASRec (Kang & McAuley, ICDM 2018) leave-one-out split (train=[:-2], val=[-2], test=[-1]) with 100 random unseen negatives (101 candidates) alongside full-catalog evaluation (Krichene & Rendle 2020).",
+  "results": [
+    {
+      "model": "Popularity",
+      "sampled_1_plus_100": {
+        "hr_10": {
+          "mean": 0.4558,
+          "ci_low": 0.4424,
+          "ci_high": 0.4682
+        },
+        "ndcg_10": {
+          "mean": 0.2497,
+          "ci_low": 0.2414,
+          "ci_high": 0.258
+        },
+        "mrr_10": {
+          "mean": 0.1871,
+          "ci_low": 0.1795,
+          "ci_high": 0.1942
+        }
+      },
+      "full_catalog": {
+        "hr_10": {
+          "mean": 0.0369,
+          "ci_low": 0.032,
+          "ci_high": 0.0412
+        },
+        "ndcg_10": {
+          "mean": 0.018,
+          "ci_low": 0.0154,
+          "ci_high": 0.0206
+        },
+        "mrr_10": {
+          "mean": 0.0124,
+          "ci_low": 0.0104,
+          "ci_high": 0.0147
+        }
+      }
+    },
+    {
+      "model": "Cosine ItemKNN",
+      "sampled_1_plus_100": {
+        "hr_10": {
+          "mean": 0.5114,
+          "ci_low": 0.4998,
+          "ci_high": 0.5247
+        },
+        "ndcg_10": {
+          "mean": 0.3003,
+          "ci_low": 0.2916,
+          "ci_high": 0.3094
+        },
+        "mrr_10": {
+          "mean": 0.2357,
+          "ci_low": 0.2269,
+          "ci_high": 0.2438
+        }
+      },
+      "full_catalog": {
+        "hr_10": {
+          "mean": 0.0674,
+          "ci_low": 0.0609,
+          "ci_high": 0.0735
+        },
+        "ndcg_10": {
+          "mean": 0.0346,
+          "ci_low": 0.031,
+          "ci_high": 0.0381
+        },
+        "mrr_10": {
+          "mean": 0.0246,
+          "ci_low": 0.0218,
+          "ci_high": 0.0278
+        }
+      }
+    },
+    {
+      "model": "EASE^R (Steck 2019)",
+      "sampled_1_plus_100": {
+        "hr_10": {
+          "mean": 0.6879,
+          "ci_low": 0.6758,
+          "ci_high": 0.6993
+        },
+        "ndcg_10": {
+          "mean": 0.4243,
+          "ci_low": 0.4154,
+          "ci_high": 0.434
+        },
+        "mrr_10": {
+          "mean": 0.3425,
+          "ci_low": 0.3333,
+          "ci_high": 0.3516
+        }
+      },
+      "full_catalog": {
+        "hr_10": {
+          "mean": 0.099,
+          "ci_low": 0.0912,
+          "ci_high": 0.1063
+        },
+        "ndcg_10": {
+          "mean": 0.0487,
+          "ci_low": 0.0446,
+          "ci_high": 0.053
+        },
+        "mrr_10": {
+          "mean": 0.0337,
+          "ci_low": 0.0305,
+          "ci_high": 0.0376
+        }
+      }
+    },
+    {
+      "model": "TruncatedSVD (d=64)",
+      "sampled_1_plus_100": {
+        "hr_10": {
+          "mean": 0.6717,
+          "ci_low": 0.6589,
+          "ci_high": 0.6839
+        },
+        "ndcg_10": {
+          "mean": 0.4131,
+          "ci_low": 0.4041,
+          "ci_high": 0.4219
+        },
+        "mrr_10": {
+          "mean": 0.333,
+          "ci_low": 0.3238,
+          "ci_high": 0.3421
+        }
+      },
+      "full_catalog": {
+        "hr_10": {
+          "mean": 0.0891,
+          "ci_low": 0.0823,
+          "ci_high": 0.0957
+        },
+        "ndcg_10": {
+          "mean": 0.0451,
+          "ci_low": 0.0412,
+          "ci_high": 0.0492
+        },
+        "mrr_10": {
+          "mean": 0.0318,
+          "ci_low": 0.0286,
+          "ci_high": 0.0353
+        }
+      }
+    }
+  ]
+}
