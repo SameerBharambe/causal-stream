@@ -5,7 +5,7 @@
 # The React frontends are static SPAs: build them with `npm run build` in
 # frontend/ and frontend-ops/ and host dist/ on your static host / CDN.
 
-FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS native-build
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS native-build
 RUN apt-get update \
     && apt-get install -y --no-install-recommends g++ make cmake \
     && rm -rf /var/lib/apt/lists/*
@@ -14,7 +14,7 @@ COPY cpp_engine ./cpp_engine
 RUN cmake -S cpp_engine -B build-rel -DCMAKE_BUILD_TYPE=Release \
     && cmake --build build-rel -j
 
-FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS runtime
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
