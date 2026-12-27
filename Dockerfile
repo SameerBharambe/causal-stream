@@ -29,7 +29,7 @@ COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 COPY --from=native-build /src/build-rel/libcausal_ring_c.so /opt/causalstream/lib/libcausal_ring_c.so
 RUN pip install --no-cache-dir uv==0.14.0 \
-    && uv sync --frozen --no-dev --no-cache \
+    && uv sync --frozen --no-dev --extra postgres --no-cache \
     && pip uninstall -y uv \
     && chown -R causalstream:causalstream /app \
     && chmod -R a+rX /opt/causalstream
