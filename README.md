@@ -26,7 +26,7 @@
 
 ### Verified MovieLens-1M Exact Published Protocol (6,040 users, `train=[:-2], val=[-2], test=[-1]`, `seed=42`)
 
-Reproducible artifacts: [`movielens1m_loo_published_protocol.json`](benchmarks/results/movielens1m_loo_published_protocol.json) · [`movielens1m_sasrec_gpu.json`](benchmarks/results/movielens1m_sasrec_gpu.json) (NaN-guarded, `d81927c`).
+Reproducible artifacts: [`movielens1m_loo_published_protocol.json`](benchmarks/results/movielens1m_loo_published_protocol.json) · [`movielens1m_sasrec_gpu.json`](benchmarks/results/movielens1m_sasrec_gpu.json) · [`movielens1m_sasrec_ce_hybrid_gpu.json`](benchmarks/results/movielens1m_sasrec_ce_hybrid_gpu.json) (NaN-guarded, `d81927c`).
 
 | Model | Class | `1+100` HR@10 | `1+100` NDCG@10 | Full-Catalog HR@10 | Full-Catalog NDCG@10 |
 | :--- | :--- | ---: | ---: | ---: | ---: |
@@ -34,10 +34,12 @@ Reproducible artifacts: [`movielens1m_loo_published_protocol.json`](benchmarks/r
 | `Cosine ItemKNN` | Neighborhood CF | `0.5114` | `0.3003` | `0.0674` | `0.0346` |
 | `TruncatedSVD (d=64)` | Latent factor | `0.6717` | `0.4131` | `0.0891` | `0.0451` |
 | `EASE^R (Steck 2019)` | Closed-form linear | `0.6879` | `0.4243` | `0.0990` | `0.0487` |
-| `SASRec (T4 GPU, 40 ep, L=100)` | Self-attention Transformer | `0.7675` | `0.5177` | `0.1667` | `0.0838` |
-| **`SASRec (T4 GPU, 120 ep, L=200)`** | **Self-attention Transformer** | **`0.8018`** | **`0.5757`** | **`0.2252`** | **`0.1185`** |
+| `SASRec-BCE (T4, 40 ep, L=100)` | Self-attention (1-neg BCE) | `0.7675` | `0.5177` | `0.1667` | `0.0838` |
+| `SASRec-BCE (T4, 120 ep, L=200)` | Self-attention (1-neg BCE) | `0.8018` | `0.5757` | `0.2252` | `0.1185` |
+| `SASRec-CE (T4, 60 ep, L=200, d=128)` | Self-attention (Full CE) | `0.7902` | `0.5801` | `0.2629` | `0.1474` |
+| **`Hybrid (0.90·SASRec-CE + 0.10·EASE^R)`** | **Val-tuned z-score blend** | **`0.8078`** | **`0.6012`** | **`0.2810`** | **`0.1598`** |
 
-> `SASRec` (`120 ep`, `max_len=200`, `357.03 s` on T4 GPU, loss `1.1887 → 0.3988`) delivers **`2.27×` Full-Catalog HR@10** and **`2.43×` Full-Catalog NDCG@10** over `EASE^R`, and reaches within **`~1.5 pts` NDCG@10** of published ICDM 2018 literature context (`~0.825` HR@10 / `~0.591` NDCG@10). Note how `EASE^R` drops from `0.6879` (`1+100`) to `0.0990` (`Full Catalog`) — illustrating why CausalStream enforces strict full-catalog / global temporal splits.
+> **Full-CE + EASE^R Hybrid (`248.41 s` on 1 T4, `α=0.90` selected strictly on validation `evs[-2]`):** jumps Full-Catalog HR@10 **`2.84×`** over `EASE^R` (`0.0990 → 0.2810`), **`+24.8%`** over `SASRec-BCE` (`0.2252 → 0.2810`), and Full-Catalog NDCG@10 **`3.28×`** over `EASE^R` (`0.0487 → 0.1598`) — reaching **`0.6012` `1+100` NDCG@10** (ahead of published ICDM 2018 `SASRec` literature context `~0.591`). Note how `EASE^R` drops from `0.6879` (`1+100`) to `0.0990` (`Full Catalog`) — illustrating why CausalStream enforces strict full-catalog / global temporal splits.
 
 <details>
 <summary><b>Historical release notes &amp; audit log (2026-12-24 – 2026-12-27)</b></summary>
