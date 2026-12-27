@@ -34,6 +34,7 @@ import contextlib
 import hashlib
 import json
 import math
+import os
 import re
 import threading
 import time
@@ -725,6 +726,15 @@ class TenantScopedStore:
                 if hasattr(self, "_connection"):
                     self._connection.close()
             raise PersistenceError(f"Cannot open tenant-scoped store: {exc}") from exc
+        if not has_table and os.environ.get("CAUSALSTREAM_AUTO_MIGRATE", "").strip() == "1":
+            with contextlib.suppress(Exception):
+                apply_migrations(raw, connect_timeout=connect_timeout)
+                has_table = bool(
+                    self._connection.execute(
+                        "SELECT to_regclass('tenant_audit_events') IS NOT NULL"
+                    ).fetchone()[0]
+                )
+                self._connection.commit()
         if not has_table:
             self._connection.close()
             self._closed = True
