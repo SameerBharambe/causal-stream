@@ -9,6 +9,8 @@
 [![Frontends](https://img.shields.io/badge/Studio%20%2B%20Ops-typecheck%20%26%20build%20pass-brightgreen.svg)](frontend/)
 [![Security: Bandit](https://img.shields.io/badge/security-bandit%200%20issues-brightgreen.svg)](.github/workflows/ci.yml)
 
+> **Live Demo:** [**Studio**](https://causal-stream-studio.onrender.com) · [**API & OpenAPI Docs**](https://causal-stream-api.onrender.com/docs) · [**Health**](https://causal-stream-api.onrender.com/healthz) *(Neon PostgreSQL · `0001`–`0004` auto-migrated · C++20 native ring)*
+>
 > **Release status (`v1.0-rc1`):** Code-complete release candidate (`622 passed, 7 skipped, 87.0% branch coverage` in clean CI replica; `42` Python modules, `0` import cycles, `0` TODOs, `0` AI-slop findings, C++20 ASan/UBSan + Release `5/5`, Helm/Terraform validated, Studio + Ops built). See [`HANDOFF.md`](HANDOFF.md) and [`docs/RELEASE_BLOCKER_REGISTER_20261226.md`](docs/RELEASE_BLOCKER_REGISTER_20261226.md) for full details.
 
 **A causal decision-evaluation and policy-safety layer for real-time ranking and recommendations.** CausalStream combines point-in-time feature contracts, logged exploration propensities, paired off-policy evaluation and a fail-closed promotion gate so a ranking policy can be checked before it reaches live traffic. It is designed to integrate with existing feature stores, warehouses, event systems and experimentation tools, not to replace an entire ML infrastructure stack.
@@ -174,7 +176,7 @@ sequenceDiagram
     SCI->>LOG: POST /v1/events (click/conversion/purchase/skip)
     SCI->>API: POST /v1/ope/evaluate (rewards, propensities, paired baseline arrays, ECE, refutations)
     API->>GATE: IPS/SNIPS/DR/DRos + paired diff CI + support/weight diagnostics + sensitivity
-    Note over GATE: Pass requires paired DR and DRos lower CI > practical gain,<br/>ESS ≥ min_ess, support/weight checks, ECE ≤ threshold,<br/>3/3 refutations, spillover handled
+    Note over GATE: Pass requires paired DR and DRos lower CI > practical gain, ESS >= min_ess, support/weight checks, ECE <= threshold, 3/3 refutations, spillover handled
     GATE-->>API: Report stored with gate.passed and failed_checks
     alt Gate passed
         loop shadow → canary_5 → canary_25 → prod_100
