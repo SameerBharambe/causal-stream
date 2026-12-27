@@ -12,6 +12,8 @@ services:
         value: "*"
       - key: CAUSALSTREAM_AUTO_MIGRATE
         value: "1"
+      - key: CAUSALSTREAM_ALLOW_OWNER_RLS_ROLE
+        value: "1"
   - type: web
     name: causal-stream-studio
     runtime: static

@@ -807,8 +807,12 @@ class PlatformState:
             try:
                 from .postgres_store import TenantScopedStore
 
+                require_restricted_role = (
+                    os.environ.get("CAUSALSTREAM_ALLOW_OWNER_RLS_ROLE", "").strip() != "1"
+                )
                 self._tenant_audit_store = TenantScopedStore(
-                    str(resolved_tenant_audit_dsn).strip(), require_restricted_role=True
+                    str(resolved_tenant_audit_dsn).strip(),
+                    require_restricted_role=require_restricted_role,
                 )
                 self._owns_tenant_audit_store = True
             except Exception as exc:
@@ -828,8 +832,12 @@ class PlatformState:
             try:
                 from .postgres_store import PostgresTenantDataStore
 
+                require_restricted_role = (
+                    os.environ.get("CAUSALSTREAM_ALLOW_OWNER_RLS_ROLE", "").strip() != "1"
+                )
                 self._tenant_data_store = PostgresTenantDataStore(
-                    str(resolved_tenant_data_dsn).strip(), require_restricted_role=True
+                    str(resolved_tenant_data_dsn).strip(),
+                    require_restricted_role=require_restricted_role,
                 )
                 self._owns_tenant_data_store = True
             except Exception as exc:
