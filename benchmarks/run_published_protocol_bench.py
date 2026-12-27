@@ -293,7 +293,9 @@ def run_benchmark(
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     print("\n=== MovieLens-1M LOO Results (Exact SASRec 1+100 + Full Catalog) ===")
-    print(f"{'Model':<24} {'1+100 HR@10':>12} {'1+100 NDCG@10':>14} {'Full HR@10':>11} {'Full NDCG@10':>13}")
+    print(
+        f"{'Model':<24} {'1+100 HR@10':>12} {'1+100 NDCG@10':>14} {'Full HR@10':>11} {'Full NDCG@10':>13}"
+    )
     for r in results:
         s100 = r["sampled_1_plus_100"]
         fc = r["full_catalog"]
