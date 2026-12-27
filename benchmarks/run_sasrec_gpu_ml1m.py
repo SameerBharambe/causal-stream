@@ -128,8 +128,9 @@ class SASRec(nn.Module):
             torch.ones(seqlen, seqlen, device=seq.device, dtype=torch.bool),
             diagonal=1,
         )
-        pad_mask = seq == 0
-        h = self.encoder(x, mask=causal_mask, src_key_padding_mask=pad_mask)
+        # Avoid PyTorch MultiheadAttention all-masked softmax NaNs on left-padded rows
+        h = self.encoder(x, mask=causal_mask)
+        h = h * (seq != 0).unsqueeze(-1).to(h.dtype)
         return self.final_norm(h)
 
 
@@ -165,6 +166,8 @@ def _sample_batch(
 
 
 def _rank_metrics(pos_score: float, neg_scores: np.ndarray, k: int = 10) -> tuple[float, float]:
+    if not math.isfinite(pos_score) or not bool(np.all(np.isfinite(neg_scores))):
+        raise ValueError("Non-finite (NaN/Inf) score encountered during ranking evaluation")
     rank = int(np.sum(neg_scores >= pos_score)) + 1
     if rank <= k:
         return 1.0, 1.0 / math.log2(rank + 1)
