@@ -4,23 +4,46 @@
   "dataset_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
   "users": 6040,
   "items": 3706,
-  "epochs": 40,
+  "max_len": 200,
+  "epochs": 120,
+  "batch_size": 256,
+  "d_model": 64,
+  "lr": 0.001,
   "seed": 42,
-  "elapsed_seconds": 88.97,
+  "elapsed_seconds": 357.03,
   "loss_curve": {
-    "epoch_1": 1.2005,
-    "epoch_10": 0.7969,
-    "epoch_20": 0.6371,
-    "epoch_30": 0.5574,
-    "epoch_40": 0.5076
+    "epoch_1": 1.1887,
+    "epoch_10": 0.7753,
+    "epoch_20": 0.6382,
+    "epoch_30": 0.5507,
+    "epoch_40": 0.4979,
+    "epoch_50": 0.4673,
+    "epoch_60": 0.4489,
+    "epoch_70": 0.4349,
+    "epoch_80": 0.4249,
+    "epoch_90": 0.4189,
+    "epoch_100": 0.41,
+    "epoch_110": 0.4038,
+    "epoch_120": 0.3988
   },
   "sampled_1_plus_100": {
-    "hr_10": 0.7675,
-    "ndcg_10": 0.5177
+    "hr_10": 0.8018,
+    "ndcg_10": 0.5757
   },
   "full_catalog": {
-    "hr_10": 0.1667,
-    "ndcg_10": 0.0838
+    "hr_10": 0.2252,
+    "ndcg_10": 0.1185
+  },
+  "prior_40ep_max_len_100": {
+    "elapsed_seconds": 88.97,
+    "sampled_1_plus_100": {
+      "hr_10": 0.7675,
+      "ndcg_10": 0.5177
+    },
+    "full_catalog": {
+      "hr_10": 0.1667,
+      "ndcg_10": 0.0838
+    }
   },
   "verified_note": "NaN-guarded evaluation after fixing left-padded causal MultiheadAttention softmax NaN (d81927c)."
 }

@@ -34,9 +34,10 @@ Reproducible artifacts: [`movielens1m_loo_published_protocol.json`](benchmarks/r
 | `Cosine ItemKNN` | Neighborhood CF | `0.5114` | `0.3003` | `0.0674` | `0.0346` |
 | `TruncatedSVD (d=64)` | Latent factor | `0.6717` | `0.4131` | `0.0891` | `0.0451` |
 | `EASE^R (Steck 2019)` | Closed-form linear | `0.6879` | `0.4243` | `0.0990` | `0.0487` |
-| **`SASRec (T4 GPU, 40 ep)`** | **Self-attention Transformer** | **`0.7675`** | **`0.5177`** | **`0.1667`** | **`0.0838`** |
+| `SASRec (T4 GPU, 40 ep, L=100)` | Self-attention Transformer | `0.7675` | `0.5177` | `0.1667` | `0.0838` |
+| **`SASRec (T4 GPU, 120 ep, L=200)`** | **Self-attention Transformer** | **`0.8018`** | **`0.5757`** | **`0.2252`** | **`0.1185`** |
 
-> `SASRec` delivers **+68.4% relative Full-Catalog HR@10** and **+72.1% NDCG@10** over `EASE^R` (`88.97 s` on T4 GPU, loss `1.2005 → 0.5076`). Note how `EASE^R` drops from `0.6879` (`1+100`) to `0.0990` (`Full Catalog`) — illustrating why CausalStream enforces strict full-catalog / global temporal splits.
+> `SASRec` (`120 ep`, `max_len=200`, `357.03 s` on T4 GPU, loss `1.1887 → 0.3988`) delivers **`2.27×` Full-Catalog HR@10** and **`2.43×` Full-Catalog NDCG@10** over `EASE^R`, and reaches within **`~1.5 pts` NDCG@10** of published ICDM 2018 literature context (`~0.825` HR@10 / `~0.591` NDCG@10). Note how `EASE^R` drops from `0.6879` (`1+100`) to `0.0990` (`Full Catalog`) — illustrating why CausalStream enforces strict full-catalog / global temporal splits.
 
 <details>
 <summary><b>Historical release notes &amp; audit log (2026-12-24 – 2026-12-27)</b></summary>
