@@ -296,6 +296,43 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             best_alpha = alpha
     print(f"Val-selected hybrid alpha={best_alpha:.2f} (val full NDCG@10={best_val_ndcg:.4f})")
 
+    # Per-user Shannon entropy of SASRec-CE masked softmax (computed without test labels)
+    entropies = np.empty(n_users, dtype=np.float64)
+    for ui in range(n_users):
+        sc = sas_scores[ui].astype(np.float64).copy()
+        for ex in val_excl[ui]:
+            sc[ex - 1] = -1e9
+        topk = np.partition(sc, -500)[-500:]
+        shifted = topk - np.max(topk)
+        probs = np.exp(shifted)
+        probs /= np.sum(probs)
+        entropies[ui] = -float(np.sum(probs * np.log(np.clip(probs, 1e-12, 1.0))))
+    ent_z = _zscore(entropies)
+
+    # Tune entropy-gated slope strictly on validation (evs[-2])
+    best_slope, best_ent_val_ndcg = 0.0, best_val_ndcg
+    ent_val_grid: dict[str, float] = {}
+    for slope in (0.0, 0.02, 0.04, 0.06, 0.08, 0.10):
+        res_ev = _eval_scores(
+            lambda u, sl=slope: (
+                float(np.clip(best_alpha - sl * ent_z[u], 0.5, 0.99)) * _zscore(sas_scores[u])
+                + (1.0 - float(np.clip(best_alpha - sl * ent_z[u], 0.5, 0.99)))
+                * _zscore(ease_scores[u])
+            ),
+            val_by_u,
+            val_excl,
+            n_items,
+            neg_by_u=None,
+        )
+        ent_val_grid[f"{slope:.2f}"] = res_ev["full_ndcg_10"]
+        if res_ev["full_ndcg_10"] > best_ent_val_ndcg:
+            best_ent_val_ndcg = res_ev["full_ndcg_10"]
+            best_slope = slope
+    print(
+        f"Val-selected entropy gate slope={best_slope:.2f} "
+        f"(val full NDCG@10={best_ent_val_ndcg:.4f})"
+    )
+
     # Identical 1+100 test negatives matching run_published_protocol_bench.py
     eval_rng = np.random.default_rng(args.seed)
     all_items = np.arange(1, n_items + 1, dtype=np.int64)
@@ -305,16 +342,41 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         pool = all_items[~np.isin(all_items, list(ex))]
         neg_by_u[ui] = eval_rng.choice(pool, size=min(100, len(pool)), replace=False) - 1
 
+    def _fixed_score(u: int) -> np.ndarray:
+        return best_alpha * _zscore(sas_scores[u]) + (1.0 - best_alpha) * _zscore(ease_scores[u])
+
+    def _ent_score(u: int) -> np.ndarray:
+        au = float(np.clip(best_alpha - best_slope * ent_z[u], 0.5, 0.99))
+        return au * _zscore(sas_scores[u]) + (1.0 - au) * _zscore(ease_scores[u])
+
     ease_res = _eval_scores(lambda u: ease_scores[u], test_by_u, seen_by_u, n_items, neg_by_u)
     sas_res = _eval_scores(lambda u: sas_scores[u], test_by_u, seen_by_u, n_items, neg_by_u)
-    hyb_res = _eval_scores(
-        lambda u: best_alpha * _zscore(sas_scores[u])
-        + (1.0 - best_alpha) * _zscore(ease_scores[u]),
-        test_by_u,
-        seen_by_u,
-        n_items,
-        neg_by_u,
+    hyb_res = _eval_scores(_fixed_score, test_by_u, seen_by_u, n_items, neg_by_u)
+    ent_res = _eval_scores(_ent_score, test_by_u, seen_by_u, n_items, neg_by_u)
+
+    # Paired bootstrap on Full-Catalog NDCG@10: entropy-gated minus fixed hybrid
+    diffs = np.empty(n_users, dtype=np.float64)
+    for ui in range(n_users):
+        tgt = test_by_u[ui]
+        mask = np.ones(n_items, dtype=bool)
+        for ex in seen_by_u[ui]:
+            mask[ex - 1] = False
+        mask[tgt - 1] = False
+        sf = _fixed_score(ui)
+        se = _ent_score(ui)
+        _, nf = _rank_metrics(float(sf[tgt - 1]), sf[mask], k=10)
+        _, ne = _rank_metrics(float(se[tgt - 1]), se[mask], k=10)
+        diffs[ui] = ne - nf
+    boot_rng = np.random.default_rng(args.seed + 99)
+    bmeans = np.array(
+        [float(diffs[boot_rng.integers(0, n_users, size=n_users)].mean()) for _ in range(1000)]
     )
+    paired_delta = {
+        "delta_full_ndcg_10": round(float(diffs.mean()), 5),
+        "ci_low": round(float(np.quantile(bmeans, 0.025)), 5),
+        "ci_high": round(float(np.quantile(bmeans, 0.975)), 5),
+        "significant_95": bool(np.quantile(bmeans, 0.025) > 0.0 or np.quantile(bmeans, 0.975) < 0.0),
+    }
 
     elapsed = round(time.perf_counter() - t0, 2)
     payload = {
@@ -332,10 +394,14 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "loss_curve": loss_curve,
         "val_alpha_grid_full_ndcg_10": val_grid,
         "selected_alpha_from_val": best_alpha,
+        "entropy_val_slope_grid": ent_val_grid,
+        "selected_entropy_slope_from_val": best_slope,
+        "entropy_vs_fixed_paired_test": paired_delta,
         "results": {
             "ease_r": ease_res,
             "sasrec_full_ce": sas_res,
             "hybrid_val_tuned": hyb_res,
+            "hybrid_entropy_gated": ent_res,
         },
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
