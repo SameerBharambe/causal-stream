@@ -1,0 +1,51 @@
+{
+  "acquisition_commands": [
+    "curl -L -o research/cache/raw/hetrec2011-lastfm-2k.zip https://files.grouplens.org/datasets/hetrec2011/hetrec2011-lastfm-2k.zip",
+    ".venv/bin/python research/datasets/scripts/prepare_datasets.py --only lastfm"
+  ],
+  "acquisition_status": "acquired_processed",
+  "blocked_reason": null,
+  "checksums": {
+    "processed": [
+      {
+        "bytes": 5785506,
+        "exists": true,
+        "path": "research/cache/processed/lastfm2k.npz",
+        "sha256": "ac0a17cd298461899bf1e785ae8e85807c77a41631e2e77e80c9cd99271bd0a8"
+      }
+    ],
+    "raw": [
+      {
+        "bytes": 2589075,
+        "exists": true,
+        "path": "research/cache/raw/hetrec2011-lastfm-2k.zip",
+        "sha256": "6738f48195667ff03caaab4d32ca9a3133d8cc026b7c3cdaf6ce1010e913c59c"
+      }
+    ]
+  },
+  "citation": "I. Cantador, P. Brusilovsky, and T. Kuflik. 2011. Second Workshop on Information Heterogeneity and Fusion in Recommender Systems (HetRec2011). In RecSys '11, pp. 387-388.",
+  "commercial_claim_allowed": false,
+  "dataset_id": "hetrec2011-lastfm-2k",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "HetRec 2011 dataset terms (research use; cite the workshop paper and follow the bundled README)",
+  "license_flag": "Research terms only; cite HetRec 2011; no commercial claims.",
+  "local_paths": {
+    "processed": [
+      "research/cache/processed/lastfm2k.npz",
+      "research/cache/processed/lastfm2k_meta.json"
+    ],
+    "raw": [
+      "research/cache/raw/hetrec2011-lastfm-2k.zip"
+    ]
+  },
+  "name": "HetRec 2011 Last.fm 2K",
+  "official_page": "https://grouplens.org/datasets/hetrec-2011/",
+  "publisher": "GroupLens / HetRec 2011 workshop organizers (Cantador, Brusilovsky, Kuflik)",
+  "raw_data_committed": false,
+  "scale": {
+    "extra": "Original file lists 17,634 artists including artists without user_artists rows; 17,632 artists were kept after joining user_artists. Artist tags and friend relations exist in the archive but were not used by the validated protocol.",
+    "interactions": 92834,
+    "items": 17632,
+    "users": 1892
+  }
+}

@@ -9,7 +9,11 @@ import numpy as np
 
 
 class TimeSeriesForecaster(Protocol):
-    def forecast(self, history: np.ndarray, horizon: int) -> np.ndarray: ...
+    """Interface for bounded-horizon time-series forecasters."""
+
+    def forecast(self, history: np.ndarray, horizon: int) -> np.ndarray:
+        """Forecast ``horizon`` steps after ``history``."""
+        ...
 
 
 class RidgeAutoregressiveForecaster:
@@ -21,6 +25,7 @@ class RidgeAutoregressiveForecaster:
         self._weights: np.ndarray | None = None
 
     def fit(self, series: np.ndarray) -> RidgeAutoregressiveForecaster:
+        """Fit ridge autoregression weights on lagged differences."""
         if len(series) <= self.lags:
             raise ValueError("Series must be longer than lags")
         rows = [series[i - self.lags : i][::-1] for i in range(self.lags, len(series))]
@@ -33,13 +38,14 @@ class RidgeAutoregressiveForecaster:
         return self
 
     def forecast(self, history: np.ndarray, horizon: int) -> np.ndarray:
+        """Forecast recursively from the fitted lag model."""
         if self._weights is None:
             self.fit(history)
         buf = list(history[-self.lags :])
         preds: list[float] = []
         for _ in range(horizon):
             feats = np.asarray(buf[-self.lags :][::-1] + [1.0], dtype=float)
-            val = float(feats @ self._weights)  # type: ignore[operator]
+            val = float(feats @ self._weights)
             preds.append(val)
             buf.append(val)
         return np.asarray(preds, dtype=float)
@@ -52,6 +58,7 @@ class SeasonalTSFMAdapter:
         self.season_period = max(1, season_period)
 
     def forecast(self, history: np.ndarray, horizon: int) -> np.ndarray:
+        """Repeat the last seasonal cycle as the baseline forecast."""
         n = len(history)
         t = np.arange(n, dtype=float)
         slope, intercept = np.polyfit(t, history, 1)
@@ -72,6 +79,8 @@ class SeasonalTSFMAdapter:
 
 @dataclass(frozen=True)
 class WalkForwardMetrics:
+    """Walk-forward forecast errors compared with a seasonal-naive baseline."""
+
     sm_rmse: float
     tsfm_rmse: float
     sm_mape: float

@@ -1,0 +1,834 @@
+{
+  "schema": "causalstream.references.v1",
+  "captured_at": "2026-12-25",
+  "scope": "Ultimate uplift consolidated adoption matrix (25 required reference repositories). Prior source lock and metadata supplement preserved separately.",
+  "workspace": "/tmp/causalstream-references (ephemeral; not committed or vendored)",
+  "new_source_inspections_20261225": [
+    "lightgbm",
+    "xgboost",
+    "sentence-transformers",
+    "postgres",
+    "implicit",
+    "cornac",
+    "pgvector",
+    "pgaudit",
+    "patroni",
+    "pgbackrest"
+  ],
+  "repository_count": 25,
+  "decisions_summary": {
+    "Adapt": 4,
+    "Adopt": 4,
+    "Benchmark only": 4,
+    "Defer": 11,
+    "Reject": 2
+  },
+  "repositories": [
+    {
+      "key": "recbole",
+      "name": "RecBole",
+      "url": "https://github.com/RUCAIBox/RecBole",
+      "pinned_commit": "413e7b8652f8746b203fb1306a680a880e698b15",
+      "commit_date": "2026-12-24T14:18:13+08:00",
+      "license": "MIT",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-24T06:18:19Z",
+        "stars": 4642,
+        "open_issues": 353
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "setup.py",
+        "requirements.txt",
+        "recbole/model/",
+        "recbole/model/sequential_recommender/",
+        "recbole/data/",
+        "recbole/config/",
+        "recbole/evaluator/",
+        "tests/"
+      ],
+      "decision": "Benchmark only",
+      "decision_reason": "Useful unified taxonomy of general, sequential and context-aware recommenders for comparison, but it is a research framework with heavy training dependencies; CausalStream keeps compact in-repo baselines and should not take RecBole as a runtime dependency.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "implicit",
+      "name": "Implicit",
+      "url": "https://github.com/benfred/implicit",
+      "pinned_commit": "8a95dbe24ca675a6edd86aafb3b4cd5ae7287edf",
+      "commit_date": "2026-05-08T18:23:12Z",
+      "license": "MIT",
+      "maintenance": {
+        "note": "status from previous metadata inspection; see research/references.lock.json or supplement"
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [],
+      "decision": "Benchmark only",
+      "decision_reason": "Reference for cosine/TF-IDF/BM25 item-item weighting, ALS and BPR CPU implementations. CausalStream uses its own BPR-MF and CSR ItemKNN in research benchmarks; no source copied and no new runtime dependency.",
+      "integration_point": "Research baseline comparison; potential optional benchmark adapter in csbench/models.py",
+      "expected_benefit": "Established implicit-feedback baselines.",
+      "operational_security_risks": [
+        "Compiled dependency and maintenance; not needed for core serving."
+      ],
+      "benchmark_evidence": [
+        "docs/acceptance/ultimate-uplift-20261225/retrieval_ranking_kuairec.json"
+      ],
+      "source": "source-inspected-20261225"
+    },
+    {
+      "key": "cornac",
+      "name": "Cornac",
+      "url": "https://github.com/PreferredAI/cornac",
+      "pinned_commit": "7d21a7f3e9e9fb823fc8d4008dea6711df0734aa",
+      "commit_date": "2026-12-23T06:11:18Z",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "note": "status from previous metadata inspection; see research/references.lock.json or supplement"
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [],
+      "decision": "Defer",
+      "decision_reason": "Source study confirms broad multimodal/social/context model catalog, but none is benchmarked on the CausalStream temporal cohorts in this pass; no runtime need justifies adding it.",
+      "integration_point": "Future offline multimodal benchmark adapter",
+      "expected_benefit": "Wide model zoo for content-aware and graph baselines.",
+      "operational_security_risks": [
+        "Framework-specific data splits and leakage controls; extra dependencies."
+      ],
+      "benchmark_evidence": [],
+      "source": "source-inspected-20261225"
+    },
+    {
+      "key": "merlin-models",
+      "name": "NVIDIA Merlin Models",
+      "url": "https://github.com/NVIDIA-Merlin/models",
+      "pinned_commit": "eb1e54196a64a70950b2a7e7744d2150e052d53e",
+      "commit_date": "2024-04-25T11:51:01+01:00",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2024-05-04T12:44:50Z",
+        "stars": 304,
+        "open_issues": 159
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "pyproject.toml",
+        "setup.py",
+        "merlin/models/ (tf/, config/, loader/, implicit/, lightfm/)",
+        "docs/",
+        "tests/"
+      ],
+      "decision": "Defer",
+      "decision_reason": "Model zoo for classic and deep recommenders with TF/PyTorch backends. Development has been inactive since 2024-05 with 159 open issues, and its GPU-oriented dependencies are not needed for CausalStream.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "torchrec",
+      "name": "TorchRec",
+      "url": "https://github.com/meta-pytorch/torchrec",
+      "pinned_commit": "972073f92b0b75d8c9f4e8ed1d6d87071cda45d6",
+      "commit_date": "2026-12-23T13:41:42-08:00",
+      "license": "BSD-3-Clause",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-23T23:18:23Z",
+        "stars": 2638,
+        "open_issues": 348
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.MD",
+        "LICENSE",
+        "version.txt",
+        "pyproject.toml",
+        "torchrec/ (modules, distributed, models, inference, sparse, optim, quant)",
+        "torchrec/distributed/planner/estimator/",
+        "test/",
+        "examples/"
+      ],
+      "decision": "Defer",
+      "decision_reason": "Optional scale-out integration for sharded embedding tables and two-tower/DLRM-style training. It has no value on CPU-only installations and would add a large GPU dependency; defer until a measured GPU scale-out requirement exists.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "faiss",
+      "name": "FAISS",
+      "url": "https://github.com/facebookresearch/faiss",
+      "pinned_commit": "b5f564c3caf134ca3a48bf52fd4d3200031829b1",
+      "commit_date": "2026-12-23T16:32:16-08:00",
+      "license": "MIT",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-24T03:37:17Z",
+        "stars": 42179,
+        "open_issues": 428
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "pyproject.toml",
+        "CMakeLists.txt",
+        "faiss/Index.h",
+        "faiss/Index.cpp",
+        "benchs/",
+        "tests/",
+        "c_api/",
+        "contrib/"
+      ],
+      "decision": "Adapt",
+      "decision_reason": "Already integrated as the optional FaissEmbeddingBackend behind a backend protocol, with ExactEmbeddingBackend as the default fallback. Flat, IVF-Flat and HNSW index types were inspected and match the adapter choices.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "lightgbm",
+      "name": "LightGBM",
+      "url": "https://github.com/microsoft/LightGBM",
+      "pinned_commit": "9ec6449d4947d7e010ced668447a0f642545d523",
+      "commit_date": "2026-12-24T21:43:24-06:00",
+      "license": "MIT",
+      "maintenance": {
+        "archived": false,
+        "note": "Active upstream; inspected 2026-12-24 commit"
+      },
+      "dependencies": [
+        "numpy",
+        "scipy",
+        "scikit-learn (optional Python package deps)"
+      ],
+      "compatibility": "Python >=3.9 wheel; optional CPU dependency; installed 4.7.0 in this workspace for experiments",
+      "inspected_paths": [
+        "LICENSE",
+        "src/objective/rank_objective.hpp",
+        "include/LightGBM/objective_function.h",
+        "examples/lambdarank/",
+        "python-package/pyproject.toml"
+      ],
+      "decision": "Adapt",
+      "decision_reason": "Small grouped LambdaRank adapter fits CausalStream CPU ranking contract; model serialized as booster string; no default runtime dependency and no promotion without winning identical-candidate validation.",
+      "integration_point": "src/causal_stream/ranking.py LightGBMRanker; method registry cs.ranking.lightgbm_lambdarank",
+      "expected_benefit": "Nonlinear listwise ranking over source/topology features; deterministic CPU defaults.",
+      "operational_security_risks": [
+        "Optional wheel increases dependency footprint; pin in optional extra only.",
+        "Booster text deserialization treated as trusted registry artifact.",
+        "Small absolute gains observed; no production promotion."
+      ],
+      "benchmark_evidence": [
+        "docs/acceptance/ultimate-uplift-20261225/retrieval_ranking_kuairec.json",
+        "docs/acceptance/ultimate-uplift-20261225/retrieval_ranking_movielens.json"
+      ],
+      "source": "source-inspected-20261225"
+    },
+    {
+      "key": "xgboost",
+      "name": "XGBoost",
+      "url": "https://github.com/dmlc/xgboost",
+      "pinned_commit": "e691f346ecb9f94b60c79525dc9a5b6ded269e1c",
+      "commit_date": "2026-12-23T21:27:44+08:00",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "archived": false,
+        "note": "Active upstream; inspected 2026-12-23 commit"
+      },
+      "dependencies": [
+        "numpy",
+        "scipy",
+        "wheel libxgboost (not installed)"
+      ],
+      "compatibility": "Python 3.12 wheels exist; absent from this environment; not added",
+      "inspected_paths": [
+        "LICENSE",
+        "src/objective/lambdarank_obj.h",
+        "src/objective/lambdarank_obj.cc",
+        "tests/cpp/objective/test_lambdarank_obj.cc",
+        "python-package/pyproject.toml"
+      ],
+      "decision": "Defer",
+      "decision_reason": "Source confirms LambdaRank/NDCG/MAP/pairwise objectives with grouped query data, but adding a second optional boosted-tree dependency before a measured need is unnecessary; LightGBM adapter covers the same contract.",
+      "integration_point": "Future adapter behind src/causal_stream/ranking.py Ranker protocol if LightGBM underperforms on a new workload",
+      "expected_benefit": "Alternative tree regularisation and objective implementations for offline comparison.",
+      "operational_security_risks": [
+        "Extra native wheel and model format; potential supply-chain surface."
+      ],
+      "benchmark_evidence": [],
+      "source": "source-inspected-20261225"
+    },
+    {
+      "key": "sentence-transformers",
+      "name": "Sentence Transformers",
+      "url": "https://github.com/UKPLab/sentence-transformers",
+      "pinned_commit": "127d1dea0ffe09097fcb08c57f71541c637e4e76",
+      "commit_date": "2026-12-24T09:52:56+01:00",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "archived": false,
+        "note": "Active upstream (redirected to huggingface/sentence-transformers); inspected 2026-12-24 commit"
+      },
+      "dependencies": [
+        "torch>=2.2",
+        "transformers>=5.0,<6.0",
+        "tokenizers",
+        "huggingface-hub",
+        "numpy",
+        "scikit-learn",
+        "scipy"
+      ],
+      "compatibility": "Python >=3.10; heavyweight pretrained models require download/licence/hardware review",
+      "inspected_paths": [
+        "LICENSE",
+        "pyproject.toml",
+        "sentence_transformers/base/model.py",
+        "sentence_transformers/cross_encoder/model.py",
+        "sentence_transformers/cross_encoder/losses/",
+        "sentence_transformers/base/losses/"
+      ],
+      "decision": "Defer",
+      "decision_reason": "Source study confirms bi-encoder contrastive training and cross-encoder reranking APIs, but catalog metadata in the validated runners is genre/content features with existing deterministic embeddings. No licensed pretrained model was selected, downloaded or benchmarked; adding transformers/torch model weights would be unmeasured cost.",
+      "integration_point": "Optional content encoder before retrieval_backends embeddings when catalog text and model weights are approved",
+      "expected_benefit": "Dense semantic retrieval and cross-encoder reranking for text-rich catalogs.",
+      "operational_security_risks": [
+        "Model weight licence and version drift; CPU/GPU latency not measured; download and storage overhead."
+      ],
+      "benchmark_evidence": [],
+      "source": "source-inspected-20261225"
+    },
+    {
+      "key": "zr-obp",
+      "name": "Open Bandit Pipeline",
+      "url": "https://github.com/st-tech/zr-obp",
+      "pinned_commit": "8cbd5fa4558b7ad2ba4781546d6604e4cc3e07c4",
+      "commit_date": "2022-11-04T21:31:18-04:00",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2024-06-03T11:04:44Z",
+        "stars": 725,
+        "open_issues": 34
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "pyproject.toml",
+        "setup.py",
+        "obp/ope/estimators.py",
+        "obp/ope/estimators_slate.py",
+        "obp/ope/__init__.py",
+        "obp/policy/",
+        "obp/dataset/",
+        "tests/"
+      ],
+      "decision": "Adapt",
+      "decision_reason": "Authoritative reference for OPE estimator formulas and bandit dataset conventions. CausalStream already implements IPS/SNIPS/DR/DRos/Switch and validates against OBP; this inspection re-confirmed formula agreement and that the pinned repo is stale and incompatible with Python 3.12 as a package dependency.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "econml",
+      "name": "EconML",
+      "url": "https://github.com/py-why/EconML",
+      "pinned_commit": "0a42032ece0e6d662d32dc135713422604a8e49e",
+      "commit_date": "2026-11-20T15:49:10-05:00",
+      "license": "MIT",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-21T19:20:21Z",
+        "stars": 4889,
+        "open_issues": 438
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "pyproject.toml",
+        "econml/dml/",
+        "econml/dr/",
+        "econml/metalearners/",
+        "econml/policy/",
+        "econml/inference/",
+        "econml/tests/",
+        "monte_carlo_tests/"
+      ],
+      "decision": "Benchmark only",
+      "decision_reason": "High-quality reference for DML/DR-learner/CATE/policy-learning methodology, but treatment-effect estimation is not a substitute for logged-bandit OPE or for CausalStream's native DML workflow. Keep as an offline comparison reference rather than a runtime dependency.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "causalml",
+      "name": "CausalML",
+      "url": "https://github.com/uber/causalml",
+      "pinned_commit": "79de11398a8c39f472ae8d7693c3227ddfeb59c2",
+      "commit_date": "2026-12-23T18:57:42-08:00",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-24T02:57:42Z",
+        "stars": 6068,
+        "open_issues": 46
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "pyproject.toml",
+        "setup.py",
+        "causalml/inference/meta/",
+        "causalml/inference/iv/",
+        "causalml/dataset/",
+        "causalml/feature_selection/",
+        "tests/"
+      ],
+      "decision": "Defer",
+      "decision_reason": "Uplift and CATE meta-learners (S/T/X/DR/TMLE learners) are relevant only to treatment-effect workflows; CausalStream does not need TensorFlow/JAX dependencies for its release and has no validated uplift use case.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "feast",
+      "name": "Feast",
+      "url": "https://github.com/feast-dev/feast",
+      "pinned_commit": "6a108df7cb8dd95a32a3ee4dde7c98a97822f1e1",
+      "commit_date": "2026-12-24T09:29:02+05:30",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-24T03:59:02Z",
+        "stars": 7410,
+        "open_issues": 430
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "SECURITY.md",
+        "pyproject.toml",
+        "go.mod",
+        "sdk/python/feast/feature_store.py",
+        "sdk/python/feast/dqm/",
+        "sdk/python/feast/infra/offline_stores/",
+        "sdk/python/feast/infra/online_stores/"
+      ],
+      "decision": "Reject",
+      "decision_reason": "Feast is a full feature platform with its own registry, offline/online stores and materialization engine. CausalStream already enforces point-in-time reads (event_ts <= as_of_ts) and bitemporal availability in src/causal_stream/lakehouse.py. Adding Feast would create a second feature source of truth, heavy dependencies and a larger RCE/deserialization attack surface unless a customer mandates it.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "pgvector",
+      "name": "pgvector",
+      "url": "https://github.com/pgvector/pgvector",
+      "pinned_commit": "097668d9b15d203d1eaa376e549d71487c866b72",
+      "commit_date": "2026-12-23T05:27:07Z",
+      "license": "NOASSERTION",
+      "maintenance": {
+        "note": "status from previous metadata inspection; see research/references.lock.json or supplement"
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [],
+      "decision": "Defer",
+      "decision_reason": "HNSW/IVFFlat and filtered search are strong PostgreSQL-native options, but current measured catalogs are <=87,585 items where exact NumPy/FAISS adapters meet latency; pgvector is not available in the test server and no filtered-vector benchmark was run. Qdrant remains rejected for service overhead.",
+      "integration_point": "Optional pgvector backend behind EmbeddingBackend for deployments requiring SQL-filtered vector search",
+      "expected_benefit": "Transactional filtered vector retrieval without a separate vector service.",
+      "operational_security_risks": [
+        "Extension version compatibility, index build cost, migration/rollback complexity."
+      ],
+      "benchmark_evidence": [],
+      "source": "source-inspected-20261225"
+    },
+    {
+      "key": "qdrant",
+      "name": "Qdrant",
+      "url": "https://github.com/qdrant/qdrant",
+      "pinned_commit": "59dc45d1027ff33546093a6448b28a53d719544b",
+      "commit_date": "2026-12-21T15:47:44+01:00",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-25T00:19:22Z",
+        "stars": 36182,
+        "open_issues": 958
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "Cargo.toml",
+        "lib/ (segment, shard, storage, quantization, sparse, collection)",
+        "src/ (main.rs, settings.rs, migrations, snapshots.rs)",
+        "tests/",
+        "openapi/",
+        "docs/"
+      ],
+      "decision": "Reject",
+      "decision_reason": "Filterable HNSW vector database with a strong feature set, but it is an external service with an additional network, auth and operations surface; at current catalog sizes the optional FAISS adapter and exact NumPy backend already cover retrieval without measured loss.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "postgres",
+      "name": "PostgreSQL",
+      "url": "https://github.com/postgres/postgres",
+      "pinned_commit": "8a2dc9a38fa17f09e75fcb58b39420579ae7b2f9",
+      "commit_date": "2026-12-25T11:38:46+09:00",
+      "license": "PostgreSQL License",
+      "maintenance": {
+        "archived": false,
+        "note": "Active upstream; inspected 2026-12-25 commit"
+      },
+      "dependencies": [
+        "C server build (not built here); embedded PostgreSQL wheel used for tests"
+      ],
+      "compatibility": "Server protocol 3; project migrations target PostgreSQL via psycopg 3",
+      "inspected_paths": [
+        "COPYRIGHT",
+        "src/backend/utils/time/snapmgr.c",
+        "src/backend/access/transam/README",
+        "src/backend/storage/lmgr/README",
+        "src/backend/access/heap/README.HOT"
+      ],
+      "decision": "Adopt",
+      "decision_reason": "MVCC snapshot visibility and row-level security are core to cross-tenant audit isolation and optimistic snapshot persistence; verified with real embedded PostgreSQL adversarial tests. Only protocol-compatible server is required; no C build needed.",
+      "integration_point": "deploy/postgres/migrations, src/causal_stream/postgres_store.py, PlatformState tenant audit RLS mirror",
+      "expected_benefit": "Enforced tenant row isolation and conflict-safe snapshot revisions.",
+      "operational_security_risks": [
+        "Restricted app role and DSN handling are deployment responsibilities; HA/PITR not tested."
+      ],
+      "benchmark_evidence": [
+        "tests/test_postgres_store.py",
+        "docs/acceptance/ultimate-uplift-20261225/REPORT.md"
+      ],
+      "source": "source-inspected-20261225"
+    },
+    {
+      "key": "pgaudit",
+      "name": "pgAudit",
+      "url": "https://github.com/pgaudit/pgaudit",
+      "pinned_commit": "782a0a39c69393ccf70717aac17fe5c1c369ead7",
+      "commit_date": "2026-12-11T16:14:00Z",
+      "license": "NOASSERTION",
+      "maintenance": {
+        "note": "status from previous metadata inspection; see research/references.lock.json or supplement"
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [],
+      "decision": "Defer",
+      "decision_reason": "Database-level audit logging would complement application hash-chain audit, but cannot be tested in the embedded server without extension packaging; not claimed.",
+      "integration_point": "Future deployment-level audit configuration",
+      "expected_benefit": "Server-side SQL audit trail.",
+      "operational_security_risks": [
+        "Log volume/secret handling; operational configuration."
+      ],
+      "benchmark_evidence": [],
+      "source": "source-inspected-20261225"
+    },
+    {
+      "key": "patroni",
+      "name": "Patroni",
+      "url": "https://github.com/patroni/patroni",
+      "pinned_commit": "51df722a26c8f0666edfe883a09e0b0cc720cbd4",
+      "commit_date": "2026-12-23T15:41:26Z",
+      "license": "MIT",
+      "maintenance": {
+        "note": "status from previous metadata inspection; see research/references.lock.json or supplement"
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [],
+      "decision": "Defer",
+      "decision_reason": "HA/failover requires a real multi-node or container orchestration drill; not available here, so no failover capability claimed.",
+      "integration_point": "Future production PostgreSQL HA topology",
+      "expected_benefit": "Automated leader election and failover.",
+      "operational_security_risks": [
+        "Consensus store and failover split-brain handling are deployment-critical."
+      ],
+      "benchmark_evidence": [],
+      "source": "source-inspected-20261225"
+    },
+    {
+      "key": "pgbackrest",
+      "name": "pgBackRest",
+      "url": "https://github.com/pgbackrest/pgbackrest",
+      "pinned_commit": "1d7f3846367e1dff4e821bcc27865b7983a4bf61",
+      "commit_date": "2026-12-24T15:02:03Z",
+      "license": "NOASSERTION",
+      "maintenance": {
+        "note": "status from previous metadata inspection; see research/references.lock.json or supplement"
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [],
+      "decision": "Defer",
+      "decision_reason": "Encrypted offsite backup, WAL archiving and PITR require a real repository/server drill; local backup tests do not prove this and are not represented as PITR.",
+      "integration_point": "Future production backup/PITR runbook",
+      "expected_benefit": "Encrypted full/differential backups and WAL-based PITR.",
+      "operational_security_risks": [
+        "Key management, retention, restore verification."
+      ],
+      "benchmark_evidence": [],
+      "source": "source-inspected-20261225"
+    },
+    {
+      "key": "trivy",
+      "name": "Trivy",
+      "url": "https://github.com/aquasecurity/trivy",
+      "pinned_commit": "f698ead619065499739c2ee71d6dd648e958ff37",
+      "commit_date": "2026-12-24T10:31:28+00:00",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-24T14:50:23Z",
+        "stars": 41358,
+        "open_issues": 408
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "NOTICE",
+        "SECURITY.md",
+        "go.mod",
+        "pkg/fanal/",
+        "pkg/detector/",
+        "pkg/sbom/",
+        "pkg/k8s/",
+        "pkg/iac/",
+        "pkg/vulnerability/"
+      ],
+      "decision": "Adopt",
+      "decision_reason": "Well-maintained scanner for dependency vulnerabilities, secrets, misconfiguration, SBOM generation and IaC. It is adopted as an external CI/local security tool (not a runtime dependency); the minimum version must include the v0.72.0 path-traversal fixes.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "otel-collector",
+      "name": "OpenTelemetry Collector",
+      "url": "https://github.com/open-telemetry/opentelemetry-collector",
+      "pinned_commit": "b9b1982ddf5d86996b4edfd8a2c57de36e1eca42",
+      "commit_date": "2026-12-23T10:55:56+00:00",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-23T23:43:38Z",
+        "stars": 7925,
+        "open_issues": 756
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "THREAT_MODEL.md",
+        "go.mod",
+        "receiver/ (otlpreceiver)",
+        "processor/ (batchprocessor, memorylimiterprocessor, queuebatchprocessor)",
+        "exporter/ (otlpexporter, otlphttpexporter)",
+        "connector/",
+        "service/",
+        "confmap/",
+        "featuregate/",
+        "pdata/"
+      ],
+      "decision": "Adapt",
+      "decision_reason": "Use the OTLP protocol and collector deployment model as the export contract; do not bundle the Collector into CausalStream. Its THREAT_MODEL.md reinforces that collector endpoints are a trust boundary requiring authentication/TLS.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "evidently",
+      "name": "Evidently",
+      "url": "https://github.com/evidentlyai/evidently",
+      "pinned_commit": "34771fe41c08ca074d96a52aaf4a45cd640cbaf5",
+      "commit_date": "2026-09-11T00:58:56+02:00",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-09-29T08:32:43Z",
+        "stars": 8176,
+        "open_issues": 401
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "pyproject.toml",
+        "src/evidently/",
+        "src/evidently/legacy/calculations/",
+        "src/evidently/_registry.py",
+        "tests/"
+      ],
+      "decision": "Defer",
+      "decision_reason": "Rich monitoring/reporting library for drift, data quality and model performance, but CausalStream already has native PSI, ECE, CTR-drop and p99-latency alerts, sample-ratio-mismatch diagnostics and Ops health surfaces. Evidently's heavy reporting stack is not justified for runtime integration; it is a reasonable optional report generator later.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "k6",
+      "name": "Grafana k6",
+      "url": "https://github.com/grafana/k6",
+      "pinned_commit": "b1c03a003d43c1ce29e10b65124a2dd504e2955d",
+      "commit_date": "2026-12-23T12:16:27+00:00",
+      "license": "AGPL-3.0",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-24T19:04:37Z",
+        "stars": 32620,
+        "open_issues": 751
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE.md",
+        "SUPPORT.md",
+        "go.mod",
+        "lib/executor/",
+        "lib/ (runner, options, state, summary)",
+        "metrics/",
+        "js/modules/k6/",
+        "examples/",
+        "cmd/"
+      ],
+      "decision": "Benchmark only",
+      "decision_reason": "Standard open-source load generator with scriptable executors and thresholds; useful for measured load/stress evidence. It is an external test tool only. The AGPL-3.0 license means CausalStream must not copy k6 source into the product or link it; running an unmodified binary as a separate process is acceptable for benchmarking.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "playwright",
+      "name": "Playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "pinned_commit": "d1e04e6a123802949452704adbae8126e7f86165",
+      "commit_date": "2026-12-24T11:35:51-08:00",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-25T01:43:20Z",
+        "stars": 103363,
+        "open_issues": 33
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "NOTICE",
+        "SECURITY.md",
+        "package.json",
+        "packages/playwright-core/",
+        "packages/playwright/",
+        "packages/playwright-browser-chromium/",
+        "packages/playwright-browser-firefox/",
+        "packages/playwright-browser-webkit/",
+        "packages/playwright-client/",
+        "packages/playwright-test/",
+        "tests/"
+      ],
+      "decision": "Adopt",
+      "decision_reason": "Already the browser automation tool for CausalStream Studio/Ops acceptance and axe runs. Repo inspection confirms uniform Chromium/Firefox/WebKit driver architecture and high maintenance activity; cross-browser coverage is an execution gap, not an adoption gap.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    },
+    {
+      "key": "axe-core",
+      "name": "axe-core",
+      "url": "https://github.com/dequelabs/axe-core",
+      "pinned_commit": "a2d21d2becd4d3c6fe391b5b54f48b71119e744d",
+      "commit_date": "2026-12-17T10:34:00-07:00",
+      "license": "MPL-2.0",
+      "maintenance": {
+        "archived": false,
+        "pushed_at": "2026-12-24T14:08:20Z",
+        "stars": 8074,
+        "open_issues": 532
+      },
+      "dependencies": [],
+      "compatibility": "See prior lockfile entry",
+      "inspected_paths": [
+        "README.md",
+        "LICENSE",
+        "LICENSE-3RD-PARTY.txt",
+        "SECURITY.md",
+        "package.json",
+        "lib/rules/ (155 rule entries)",
+        "lib/checks/",
+        "lib/core/",
+        "lib/standards/",
+        "test/"
+      ],
+      "decision": "Adopt",
+      "decision_reason": "Already the accessibility rule engine used by CausalStream's browser checks; package version 4.14.1 matches the pinned repository version and license is MPL-2.0 (file-level copyleft). Used unmodified as a tool; no axe code is copied into CausalStream.",
+      "integration_point": null,
+      "expected_benefit": null,
+      "operational_security_risks": [],
+      "benchmark_evidence": [],
+      "source": "research/references.lock.json"
+    }
+  ]
+}

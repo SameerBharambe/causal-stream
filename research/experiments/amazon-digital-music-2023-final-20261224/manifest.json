@@ -1,0 +1,114 @@
+{
+  "code_sha256": {
+    "research/benchmarks/csbench/engine_bridge.py": "5ad59e7ff5b22c6797f667cbfc078c0c59e9443760c038e1301a5eec61fcbd04",
+    "research/benchmarks/csbench/lock.py": "1239d092e1b84c0782f8874f038238b9b9c9faefb84b9a645957f5ff654023b6",
+    "research/benchmarks/csbench/metrics.py": "5352beb4da40f185de76c50b5bc03c78b3e7a62db68f6d0e5a5a6e3265b03d74",
+    "research/benchmarks/csbench/models.py": "c654033dfd0f71cab42d140f58d857a160d54b7313c074db33f771fb703d691a",
+    "research/benchmarks/csbench/stats.py": "3a7d2047c23fb469a6b7d0b60db333f6b8b93736cdc6319bb9eda9d4fc810d9b",
+    "research/benchmarks/run_amazon.py": "980d4564ba831d3df4c517c2c7a711d955a69ee8c582a5e8c0c339584bee8c22",
+    "src/causal_stream/recommendation.py": "474cf19256fc29b95b5f7714af0e279e6af13df085b4c98f19e415257904d5f5",
+    "src/causal_stream/retrieval.py": "1aa0dbb33cd9233a0103c4be248bab0c103ebaf519771cf89393f03c0a16dc82"
+  },
+  "commands": {
+    "run": ".venv/bin/python research/benchmarks/run_amazon.py --category Digital_Music --stage final"
+  },
+  "config": {
+    "bpr_mf": {
+      "batch_size": 1024,
+      "dim": 32,
+      "lr": 0.005,
+      "negatives": 4,
+      "steps": 900
+    },
+    "cs_engine": {
+      "k": 10,
+      "profile_half_life_s": 15552000,
+      "retrieval_k": 50,
+      "subcohort_full_pipeline": 150
+    },
+    "item_knn": {
+      "binary": true,
+      "similarity": "cosine"
+    },
+    "sasrec": {
+      "batch_size": 128,
+      "dim": 32,
+      "epochs": 5,
+      "max_windows_per_user": 3,
+      "maxlen": 20,
+      "n_negatives": 64
+    },
+    "two_tower": {
+      "batch_size": 512,
+      "emb_dim": 32,
+      "epochs": 4,
+      "lr": 0.05,
+      "negatives": 4
+    }
+  },
+  "created_at": "2026-12-24T06:32:09.541454+00:00",
+  "dataset": {
+    "category": "Digital_Music",
+    "file": "research/cache/processed/amazon-digital-music-2023.npz",
+    "id": "amazon-digital-music-2023",
+    "license": "Amazon Reviews 2023 research terms; non-commercial publication only with permission",
+    "sha256": "eb37766cf683b2f06a5b9a46ae076cbef51086b93cc297b79a9a3efa81aa7022"
+  },
+  "environment": {
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "memory_total_kb": 8126620,
+    "numpy": "2.5.5",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "pyarrow": "27.0.0",
+    "python": "3.12.3",
+    "torch": "2.16.0+cpu",
+    "yaml": "6.0.5"
+  },
+  "experiment_id": "amazon-digital-music-2023-final-20261224",
+  "git": {
+    "branch": "freebuff/f3a691ddde0f7b623df581ce",
+    "commit": "21ead0a451691b83f379e683c47df5461321b338",
+    "dirty": true
+  },
+  "manifest_version": 1,
+  "notes": [
+    "Final test is consumed once through research/manifests/final_test_ledger.json."
+  ],
+  "protocol": {
+    "candidate_policy": "1 target + 99 sampled negatives per user (shared)",
+    "family": "ecommerce_sessions",
+    "id": "amazon-2023-category-loo-v1",
+    "k": 10,
+    "min_item_train_support": 5,
+    "seeds": [
+      7,
+      13,
+      42
+    ],
+    "split": "per-user chronological leave-one-out (test=last, val=second-last)"
+  },
+  "seeds": [
+    7,
+    13,
+    42
+  ],
+  "split": {
+    "sha256": "5177c5bb85612a5c599c6d74f54b08e8008e6eff1c5efbc65ebb53b9bfbd1fbd",
+    "stats": {
+      "cohort_max_users": 400,
+      "cohort_seed": 7,
+      "duplicate_user_item_rows_removed": 1671,
+      "eligible_raw_users": 4260,
+      "eligible_users_total": 445,
+      "items_kept": 3390,
+      "raw_interactions": 130434,
+      "raw_items": 70511,
+      "raw_users": 100952,
+      "train_interactions": 833,
+      "unique_user_item_pairs": 128763,
+      "users_kept": 400
+    }
+  }
+}

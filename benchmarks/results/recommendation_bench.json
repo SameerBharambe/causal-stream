@@ -1,0 +1,231 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "created_at": "2026-12-24T02:12:04.205830+00:00",
+    "git_commit": "f6dbe04a8353b152d444b7bd03a53b7a4fd0f72e",
+    "git_dirty": false,
+    "command": "benchmarks/run_recommendation_bench.py --users 60 --items 120 --dim 8 --seed 42 --k 10 --top-k 50",
+    "dataset": "synthetic-recommendation-v1",
+    "dataset_status": "SYNTHETIC",
+    "seed": 42,
+    "config": {
+      "users": 60,
+      "items": 120,
+      "embedding_dim": 8,
+      "categories": 6,
+      "k": 10,
+      "top_k_retrieve": 50,
+      "template_id": "homepage_personalization",
+      "objective": {
+        "relevance": 0.3,
+        "ctr": 0.15,
+        "conversion": 0.1,
+        "purchase": 0.05,
+        "revenue": 0.05,
+        "engagement": 0.08,
+        "retention": 0.02,
+        "satisfaction": 0.05,
+        "quality": 0.05,
+        "uplift": 0.08,
+        "freshness": 0.04,
+        "popularity": 0.03,
+        "diversity": 0.0
+      },
+      "metric": {
+        "relevance": "binary: item in held-out positive event",
+        "ndcg": "NDCG@k with full ground-truth IDCG@k (ndcg_at_k_from_truth)",
+        "candidate_policy": "engine: retrieval pool top-k then rerank; baselines: full eligible catalog; candidate pools are not identical when eligible items exceed k"
+      },
+      "latency_reasoning": "single-process in-memory exact retrieval"
+    },
+    "python_version": "3.12.3",
+    "numpy_version": "2.5.5",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "logical_cpu_count": 2,
+    "limitations": [
+      "Synthetic interactions from a latent category-mixture generator; not real customer data.",
+      "Single-process in-memory exact NumPy retrieval; no network, database, ANN index or feature-store latency.",
+      "Latency is a local VM snapshot and varies with host load; record physical hardware and load for formal SLO evidence.",
+      "Baselines are popularity and embedding cosine only; not exhaustive state-of-the-art recommenders.",
+      "Engine candidates come from two-stage retrieval (top-k) then rerank; popularity and cosine baselines rank the full eligible catalog, so candidate pools differ unless the catalog fits in the retrieval pool.",
+      "Older artifacts used slate-only IDCG (computed from returned top-k labels), which inflated NDCG when a user had more held-out items than retrieved; current artifacts use full ground-truth IDCG.",
+      "Business counts are observed synthetic outcomes, not incremental lift."
+    ]
+  },
+  "evaluation": {
+    "evidence_status": "SYNTHETIC",
+    "as_of_ts": 1700000000.0,
+    "k": 10,
+    "retrieval_k": 50,
+    "users_evaluated": 60,
+    "users_available": 60,
+    "holdout_fraction": 0.25,
+    "catalog_size": 120,
+    "quality": {
+      "ndcg_at_k": 0.22220589326860984,
+      "mrr": 0.2208664021164021,
+      "map": 0.13918320105820106,
+      "precision_at_k": 0.06666666666666667,
+      "recall_at_k": 0.375,
+      "relevance": 0.06666666666666667,
+      "auc": 0.7927983905426577,
+      "diversity": 0.45640729177067313,
+      "novelty": 0.9425872329939134,
+      "serendipity": 0.06380892412608277,
+      "popularity_bias": 0.057412767006086586,
+      "long_tail_exposure": 0.5083333333333333,
+      "repetition": 0.03833333333333334,
+      "freshness": 0.6771491823623194,
+      "catalog_coverage": 0.7833333333333333,
+      "user_coverage": 1.0,
+      "calibration": {
+        "samples": 600,
+        "log_loss": 1.1263309050774641,
+        "brier": 0.44684020499510496,
+        "ece": 0.6157157640419413
+      }
+    },
+    "retrieval": {
+      "recall_at_k": 0.8833333333333333,
+      "precision_at_k": 0.03133333333333334,
+      "hit_rate_at_k": 0.9666666666666667,
+      "candidate_coverage": 1.0,
+      "k": 50
+    },
+    "baselines": {
+      "popularity": {
+        "ndcg_at_k": 0.03561310722290977,
+        "mrr": 0.025324074074074072,
+        "map": 0.01599537037037037,
+        "precision_at_k": 0.013333333333333334,
+        "recall_at_k": 0.08333333333333333,
+        "relevance": 0.013333333333333334
+      },
+      "cosine": {
+        "ndcg_at_k": 0.17251423703364535,
+        "mrr": 0.16270502645502646,
+        "map": 0.10056216931216931,
+        "precision_at_k": 0.05666666666666667,
+        "recall_at_k": 0.31666666666666665,
+        "relevance": 0.05666666666666667
+      }
+    },
+    "business": {
+      "observed": {
+        "unique_users": 60,
+        "impressions": 403,
+        "clicks": 351,
+        "conversions": 0,
+        "purchases": 52,
+        "revenue": 1251.34,
+        "ctr": 0.8709677419354839,
+        "conversion_rate": 0.0
+      },
+      "feedback": {
+        "events_total": 825,
+        "unique_events": 825,
+        "duplicates_removed": 0,
+        "out_of_order_events": 59,
+        "impressions": 403,
+        "recommended_items": 403,
+        "displayed_items": 403,
+        "clicks": 351,
+        "conversions": 0,
+        "purchases": 52,
+        "revenue": 1251.34,
+        "attributed_clicks": 351,
+        "attributed_conversions": 0,
+        "attributed_purchases": 52,
+        "attributed_revenue": 1251.3400000000001,
+        "delayed_outcomes": 0,
+        "unattributed_outcomes": 0,
+        "ctr": 0.8709677419354839,
+        "conversion_rate": 0.0,
+        "by_policy": {
+          "synthetic-baseline": {
+            "clicks": 351.0,
+            "conversions": 0.0,
+            "purchases": 52.0,
+            "revenue": 1251.3400000000001
+          }
+        },
+        "by_model": {
+          "synthetic-0.2.0": {
+            "clicks": 351.0,
+            "conversions": 0.0,
+            "purchases": 52.0,
+            "revenue": 1251.3400000000001
+          }
+        },
+        "by_source": {
+          "two_tower": {
+            "clicks": 351.0,
+            "conversions": 0.0,
+            "purchases": 52.0,
+            "revenue": 1251.3400000000001
+          }
+        },
+        "attribution_window_s": 86400.0,
+        "attribution_note": "Observed feedback only. Recommended, displayed, interacted and outcome stages are reported separately; incremental impact requires OPE or a controlled experiment."
+      },
+      "note": "Observed logged outcomes only. Incremental revenue or lift is not identified from these counts; use causal OPE or a controlled experiment."
+    },
+    "assumptions": [
+      "Users are independent; item interactions are treated as binary relevance for ranking metrics unless an explicit relevance map is supplied.",
+      "The temporal split uses per-user positive events and caps the training cutoff and knowledge time at the first holdout event.",
+      "Metrics use the configured hard constraints for the engine and both baselines; popularity is not personalized and cosine uses only embeddings.",
+      "Calibration metrics use catalog ctr_score predictions when present; they are omitted (null) when no recommended item has a probability.",
+      "Full-catalog AUC uses the engine base score over eligible catalog items and is skipped when both classes are absent."
+    ],
+    "limitations": [
+      "Offline temporal holdout evaluates ranking quality, not incremental business impact; use OPE or a randomized experiment for causal policy value.",
+      "Small tenant histories produce high-variance estimates; no confidence intervals are reported by this evaluation helper.",
+      "Popularity and cosine are reference baselines, not exhaustive state-of-the-art baselines.",
+      "Synthetic or tenant-specific interaction logs may contain position bias, popularity bias or unobserved confounding."
+    ]
+  },
+  "latency": {
+    "mean_ms": 30.5020486833655,
+    "p50_ms": 28.8076099996033,
+    "p95_ms": 36.996812649203996,
+    "p99_ms": 53.415848080139696
+  },
+  "throughput_requests_per_second": 32.77382902997479,
+  "requests_measured": 60,
+  "funnel_avg": {
+    "after_repetition": 83.95,
+    "catalog": 120.0,
+    "constraints_removed": 0.31666666666666665,
+    "deduped_candidates": 90.38333333333334,
+    "eligible_catalog": 119.68333333333334,
+    "ranked_candidates": 50.0,
+    "slate": 10.0,
+    "source_candidates": 153.23333333333332
+  },
+  "source_stats": {
+    "cold_start": {
+      "candidates_avg": 20.0,
+      "generated_avg": 119.68333333333334,
+      "selected_avg": 0.0,
+      "selected_share": 0.0
+    },
+    "item_item": {
+      "candidates_avg": 33.233333333333334,
+      "generated_avg": 33.75,
+      "selected_avg": 1.5,
+      "selected_share": 0.15
+    },
+    "popularity": {
+      "candidates_avg": 40.0,
+      "generated_avg": 119.68333333333334,
+      "selected_avg": 0.2,
+      "selected_share": 0.02
+    },
+    "two_tower": {
+      "candidates_avg": 60.0,
+      "generated_avg": 60.0,
+      "selected_avg": 8.3,
+      "selected_share": 0.83
+    }
+  }
+}

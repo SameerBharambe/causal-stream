@@ -1,0 +1,97 @@
+{
+  "code_sha256": {
+    "research/benchmarks/csbench/engine_bridge.py": "5ad59e7ff5b22c6797f667cbfc078c0c59e9443760c038e1301a5eec61fcbd04",
+    "research/benchmarks/csbench/lock.py": "1239d092e1b84c0782f8874f038238b9b9c9faefb84b9a645957f5ff654023b6",
+    "research/benchmarks/csbench/metrics.py": "5352beb4da40f185de76c50b5bc03c78b3e7a62db68f6d0e5a5a6e3265b03d74",
+    "research/benchmarks/csbench/models.py": "c654033dfd0f71cab42d140f58d857a160d54b7313c074db33f771fb703d691a",
+    "research/benchmarks/csbench/stats.py": "3a7d2047c23fb469a6b7d0b60db333f6b8b93736cdc6319bb9eda9d4fc810d9b",
+    "research/benchmarks/run_lastfm.py": "93f592615775f166f143a2c41f883cbdbf7e3c5ba039343bef8fae3f844adff9",
+    "src/causal_stream/recommendation.py": "474cf19256fc29b95b5f7714af0e279e6af13df085b4c98f19e415257904d5f5",
+    "src/causal_stream/retrieval.py": "1aa0dbb33cd9233a0103c4be248bab0c103ebaf519771cf89393f03c0a16dc82"
+  },
+  "commands": {
+    "run": ".venv/bin/python research/benchmarks/run_lastfm.py --stage validation"
+  },
+  "config": {
+    "bpr_mf": {
+      "batch_size": 2048,
+      "dim": 64,
+      "lr": 0.004,
+      "negatives": 4,
+      "steps": 2500
+    },
+    "cs_engine": {
+      "k": 10,
+      "profile_half_life_s": 15552000,
+      "retrieval_k": 50
+    },
+    "item_knn": {
+      "binary": true,
+      "similarity": "cosine"
+    },
+    "two_tower": {
+      "batch_size": 512,
+      "emb_dim": 32,
+      "epochs": 4,
+      "logq_alpha": 0.5,
+      "lr": 0.05,
+      "negatives": 4
+    }
+  },
+  "created_at": "2026-12-24T05:46:05.342137+00:00",
+  "dataset": {
+    "file": "research/cache/processed/lastfm2k.npz",
+    "id": "hetrec2011-lastfm-2k",
+    "license": "HetRec 2011 / GroupLens research terms; non-commercial",
+    "raw_sha256": "6738f48195667ff03caaab4d32ca9a3133d8cc026b7c3cdaf6ce1010e913c59c",
+    "sha256": "ac0a17cd298461899bf1e785ae8e85807c77a41631e2e77e80c9cd99271bd0a8"
+  },
+  "environment": {
+    "cpu_count": 2,
+    "machine": "x86_64",
+    "memory_total_kb": 4004696,
+    "numpy": "2.5.5",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "pyarrow": "27.0.0",
+    "python": "3.12.3",
+    "torch": "2.16.0+cpu",
+    "yaml": "6.0.5"
+  },
+  "experiment_id": "lastfm2k-validation-20261224",
+  "git": {
+    "branch": "freebuff/f3a691ddde0f7b623df581ce",
+    "commit": "21ead0a451691b83f379e683c47df5461321b338",
+    "dirty": true
+  },
+  "manifest_version": 1,
+  "notes": [
+    "Final test is consumed once through research/manifests/final_test_ledger.json."
+  ],
+  "protocol": {
+    "candidate_policy": "full catalog for vectorized models; shared sampled subset for engine rankers",
+    "family": "general_recommendation",
+    "id": "lastfm2k-group-holdout-full-v1",
+    "k": 10,
+    "min_interactions": 10,
+    "n_negatives_sampled": 99,
+    "seeds": [
+      7,
+      13,
+      42
+    ]
+  },
+  "seeds": [
+    7,
+    13,
+    42
+  ],
+  "split": {
+    "combined_sha256": "d2e6fb91272f18a4f8b515ba788c4de33da67d1363a47bf0626481367d79a0c6",
+    "seeds": {
+      "13": "4a0d33ed8ca2b70664f85e9e7c5c4802df95dd5566a3e9339edbbd55c38c9b1f",
+      "42": "09246d0e15a0c0700a017bc790610d198bcae445e7fdaf1614b02ab94a1c6af2",
+      "7": "6d2bbbbb1505d5413df58994d9ab5acd16308b663c7d7a7262223c8ebe046556"
+    }
+  }
+}

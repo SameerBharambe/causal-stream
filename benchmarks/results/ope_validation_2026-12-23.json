@@ -1,0 +1,1369 @@
+{
+  "schema_version": 1,
+  "status": "SYNTHETIC",
+  "created_at": "2026-12-23T06:08:45.819111+00:00",
+  "manifest": {
+    "schema_version": 1,
+    "created_at": "2026-12-23T06:08:45.819129+00:00",
+    "git_commit": "8005326d7aa7e23378916d2c0074727cbbf4785d",
+    "git_dirty": true,
+    "command": "benchmarks/run_ope_validation.py --replications 100 --samples 800 --slates 150 --n-bootstrap 150 --seed 42 --json-out benchmarks/results/ope_validation_2026-12-23.json",
+    "status": "SYNTHETIC",
+    "seed": 42,
+    "replications": 100,
+    "samples": 800,
+    "slates": 150,
+    "n_bootstrap": 150,
+    "packages": {
+      "numpy": "2.5.5",
+      "python": "3.12.3"
+    },
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "limitations": [
+      "Monte Carlo simulation with known propensities and known target value; not evidence of performance on real logged data.",
+      "Part A uses a tabular contextual bandit with synthetic Bernoulli rewards and the two-model OPE contract: target_predicted_rewards supplies the target-policy direct value q_hat(x, pi_e) and logged_predicted_rewards supplies the logged-action prediction q_hat(x, a). Oracle and misspecified Q models are fixed by the simulator, not fitted.",
+      "Part B uses sequential Plackett-Luce behavior/target policies and a position-based independent-click model; oracle-Q and misspecified-Q Cascade-DR are clearly labelled variants.",
+      "Percentile bootstrap coverage is conditional on the supplied propensities and model; coverage Monte Carlo standard error is reported.",
+      "Small default replication counts are smoke-test sized in CI; use larger replication counts for stable conclusions."
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "replications": 100,
+    "samples": 800,
+    "slates": 150,
+    "n_bootstrap": 150,
+    "confidence": 0.95
+  },
+  "scenarios": [
+    {
+      "part": "item_level",
+      "name": "moderate_overlap_oracle_q",
+      "description": "Three contexts x four actions, overlapping policies, oracle target direct value.",
+      "q_model": "oracle",
+      "context_probabilities": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "behavior_policy": [
+        [
+          0.4,
+          0.3,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      ],
+      "target_policy": [
+        [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        [
+          0.4,
+          0.3,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.3,
+          0.5
+        ]
+      ],
+      "reward_means": [
+        [
+          0.15,
+          0.35,
+          0.55,
+          0.75
+        ],
+        [
+          0.7,
+          0.5,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.65,
+          0.2,
+          0.8
+        ]
+      ],
+      "true_target_value": 0.535,
+      "true_behavior_value": 0.37916667,
+      "true_paired_difference": 0.15583333,
+      "estimators": {
+        "ips": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53380083,
+          "bias": -0.00119917,
+          "bias_mc_se": 0.00343197,
+          "variance": 0.00117784,
+          "rmse": 0.03416871,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.13292384,
+          "replications": 100,
+          "mean_ess": 410.9069
+        },
+        "snips": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53393912,
+          "bias": -0.00106088,
+          "bias_mc_se": 0.00246558,
+          "variance": 0.00060791,
+          "rmse": 0.02455511,
+          "ci_coverage": 0.91,
+          "coverage_mc_se": 0.028618,
+          "mean_ci_width": 0.09177369,
+          "replications": 100,
+          "mean_ess": 410.9069
+        },
+        "dr": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53397942,
+          "bias": -0.00102058,
+          "bias_mc_se": 0.00212015,
+          "variance": 0.00044951,
+          "rmse": 0.02111993,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.08288882,
+          "replications": 100,
+          "mean_ess": 410.9069
+        },
+        "dros": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53379198,
+          "bias": -0.00120802,
+          "bias_mc_se": 0.00127689,
+          "variance": 0.00016305,
+          "rmse": 0.01276222,
+          "ci_coverage": 0.95,
+          "coverage_mc_se": 0.021794,
+          "mean_ci_width": 0.05162764,
+          "replications": 100,
+          "mean_ess": 410.9069
+        },
+        "switch": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53397942,
+          "bias": -0.00102058,
+          "bias_mc_se": 0.00212015,
+          "variance": 0.00044951,
+          "rmse": 0.02111993,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.08288882,
+          "replications": 100,
+          "mean_ess": 410.9069
+        }
+      },
+      "paired_differences": {
+        "ips": {
+          "true_value": 0.15583333,
+          "mean_estimate": 0.15627583,
+          "bias": 0.0004425,
+          "bias_mc_se": 0.00250838,
+          "variance": 0.00062919,
+          "rmse": 0.02496194,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.09959696,
+          "replications": 100
+        },
+        "snips": {
+          "true_value": 0.15583333,
+          "mean_estimate": 0.15641412,
+          "bias": 0.00058078,
+          "bias_mc_se": 0.00155968,
+          "variance": 0.00024326,
+          "rmse": 0.01552945,
+          "ci_coverage": 0.95,
+          "coverage_mc_se": 0.021794,
+          "mean_ci_width": 0.06078081,
+          "replications": 100
+        },
+        "dr": {
+          "true_value": 0.15583333,
+          "mean_estimate": 0.15668707,
+          "bias": 0.00085374,
+          "bias_mc_se": 0.00138292,
+          "variance": 0.00019125,
+          "rmse": 0.01378632,
+          "ci_coverage": 0.99,
+          "coverage_mc_se": 0.00995,
+          "mean_ci_width": 0.05687586,
+          "replications": 100
+        },
+        "dros": {
+          "true_value": 0.15583333,
+          "mean_estimate": 0.1563223,
+          "bias": 0.00048897,
+          "bias_mc_se": 0.00063437,
+          "variance": 4.024e-05,
+          "rmse": 0.00633082,
+          "ci_coverage": 0.99,
+          "coverage_mc_se": 0.00995,
+          "mean_ci_width": 0.02731437,
+          "replications": 100
+        },
+        "switch": {
+          "true_value": 0.15583333,
+          "mean_estimate": 0.15668707,
+          "bias": 0.00085374,
+          "bias_mc_se": 0.00138292,
+          "variance": 0.00019125,
+          "rmse": 0.01378632,
+          "ci_coverage": 0.99,
+          "coverage_mc_se": 0.00995,
+          "mean_ci_width": 0.05687586,
+          "replications": 100
+        }
+      },
+      "q_contract": "two_model",
+      "notes": "Each replicate samples a context, an action from the behavior policy, and a Bernoulli reward with the listed context-action mean. target_predicted_rewards is the exact target-policy direct prediction V_e(x)=sum_a pi_e(a|x) q_hat(x,a); logged_predicted_rewards is q_hat(x,a_i) for the logged action (oracle mean reward, or a constant 0.85 for misspecified Q). action_match carries pi_e(a|x), and the baseline is the behavior policy with pi_b(a|x), so weights are pi_e/pi_b and 1."
+    },
+    {
+      "part": "item_level",
+      "name": "weak_overlap_oracle_q",
+      "description": "Three contexts x four actions, weak target support under behavior, oracle direct value.",
+      "q_model": "oracle",
+      "context_probabilities": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "behavior_policy": [
+        [
+          0.76,
+          0.15,
+          0.06,
+          0.03
+        ],
+        [
+          0.03,
+          0.06,
+          0.15,
+          0.76
+        ],
+        [
+          0.05,
+          0.05,
+          0.1,
+          0.8
+        ]
+      ],
+      "target_policy": [
+        [
+          0.05,
+          0.15,
+          0.3,
+          0.5
+        ],
+        [
+          0.4,
+          0.3,
+          0.2,
+          0.1
+        ],
+        [
+          0.15,
+          0.35,
+          0.35,
+          0.15
+        ]
+      ],
+      "reward_means": [
+        [
+          0.15,
+          0.35,
+          0.55,
+          0.75
+        ],
+        [
+          0.7,
+          0.5,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.65,
+          0.2,
+          0.8
+        ]
+      ],
+      "true_target_value": 0.52083333,
+      "true_behavior_value": 0.36716667,
+      "true_paired_difference": 0.15366667,
+      "estimators": {
+        "ips": {
+          "true_value": 0.52083333,
+          "mean_estimate": 0.52711467,
+          "bias": 0.00628133,
+          "bias_mc_se": 0.00720481,
+          "variance": 0.00519093,
+          "rmse": 0.0719616,
+          "ci_coverage": 0.96,
+          "coverage_mc_se": 0.019596,
+          "mean_ci_width": 0.27694207,
+          "replications": 100,
+          "mean_ess": 114.6789
+        },
+        "snips": {
+          "true_value": 0.52083333,
+          "mean_estimate": 0.5215716,
+          "bias": 0.00073827,
+          "bias_mc_se": 0.00463078,
+          "variance": 0.00214441,
+          "rmse": 0.04608158,
+          "ci_coverage": 0.94,
+          "coverage_mc_se": 0.023749,
+          "mean_ci_width": 0.17502855,
+          "replications": 100,
+          "mean_ess": 114.6789
+        },
+        "dr": {
+          "true_value": 0.52083333,
+          "mean_estimate": 0.5219241,
+          "bias": 0.00109077,
+          "bias_mc_se": 0.00426296,
+          "variance": 0.00181728,
+          "rmse": 0.04242993,
+          "ci_coverage": 0.91,
+          "coverage_mc_se": 0.028618,
+          "mean_ci_width": 0.16319814,
+          "replications": 100,
+          "mean_ess": 114.6789
+        },
+        "dros": {
+          "true_value": 0.52083333,
+          "mean_estimate": 0.52124449,
+          "bias": 0.00041116,
+          "bias_mc_se": 0.00098575,
+          "variance": 9.717e-05,
+          "rmse": 0.00981667,
+          "ci_coverage": 0.94,
+          "coverage_mc_se": 0.023749,
+          "mean_ci_width": 0.03767177,
+          "replications": 100,
+          "mean_ess": 114.6789
+        },
+        "switch": {
+          "true_value": 0.52083333,
+          "mean_estimate": 0.52205744,
+          "bias": 0.0012241,
+          "bias_mc_se": 0.00288259,
+          "variance": 0.00083093,
+          "rmse": 0.02870749,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.10240871,
+          "replications": 100,
+          "mean_ess": 114.6789
+        }
+      },
+      "paired_differences": {
+        "ips": {
+          "true_value": 0.15366667,
+          "mean_estimate": 0.16036467,
+          "bias": 0.006698,
+          "bias_mc_se": 0.00699768,
+          "variance": 0.00489676,
+          "rmse": 0.06994751,
+          "ci_coverage": 0.94,
+          "coverage_mc_se": 0.023749,
+          "mean_ci_width": 0.26482386,
+          "replications": 100
+        },
+        "snips": {
+          "true_value": 0.15366667,
+          "mean_estimate": 0.1548216,
+          "bias": 0.00115493,
+          "bias_mc_se": 0.00424727,
+          "variance": 0.00180393,
+          "rmse": 0.04227558,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.16168137,
+          "replications": 100
+        },
+        "dr": {
+          "true_value": 0.15366667,
+          "mean_estimate": 0.15475607,
+          "bias": 0.00108941,
+          "bias_mc_se": 0.00392252,
+          "variance": 0.00153862,
+          "rmse": 0.03904381,
+          "ci_coverage": 0.9,
+          "coverage_mc_se": 0.03,
+          "mean_ci_width": 0.15249015,
+          "replications": 100
+        },
+        "dros": {
+          "true_value": 0.15366667,
+          "mean_estimate": 0.15403635,
+          "bias": 0.00036968,
+          "bias_mc_se": 0.00144285,
+          "variance": 0.00020818,
+          "rmse": 0.01436091,
+          "ci_coverage": 0.92,
+          "coverage_mc_se": 0.027129,
+          "mean_ci_width": 0.05173543,
+          "replications": 100
+        },
+        "switch": {
+          "true_value": 0.15366667,
+          "mean_estimate": 0.15488941,
+          "bias": 0.00122274,
+          "bias_mc_se": 0.0026829,
+          "variance": 0.0007198,
+          "rmse": 0.02672256,
+          "ci_coverage": 0.9,
+          "coverage_mc_se": 0.03,
+          "mean_ci_width": 0.09523688,
+          "replications": 100
+        }
+      },
+      "q_contract": "two_model",
+      "notes": "Each replicate samples a context, an action from the behavior policy, and a Bernoulli reward with the listed context-action mean. target_predicted_rewards is the exact target-policy direct prediction V_e(x)=sum_a pi_e(a|x) q_hat(x,a); logged_predicted_rewards is q_hat(x,a_i) for the logged action (oracle mean reward, or a constant 0.85 for misspecified Q). action_match carries pi_e(a|x), and the baseline is the behavior policy with pi_b(a|x), so weights are pi_e/pi_b and 1."
+    },
+    {
+      "part": "item_level",
+      "name": "moderate_overlap_misspecified_q",
+      "description": "Moderate overlap with a deliberately misspecified constant 0.85 direct and logged-action Q model.",
+      "q_model": "misspecified_constant_0.85",
+      "context_probabilities": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "behavior_policy": [
+        [
+          0.4,
+          0.3,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      ],
+      "target_policy": [
+        [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        [
+          0.4,
+          0.3,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.3,
+          0.5
+        ]
+      ],
+      "reward_means": [
+        [
+          0.15,
+          0.35,
+          0.55,
+          0.75
+        ],
+        [
+          0.7,
+          0.5,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.65,
+          0.2,
+          0.8
+        ]
+      ],
+      "true_target_value": 0.535,
+      "true_behavior_value": 0.37916667,
+      "true_paired_difference": 0.15583333,
+      "estimators": {
+        "ips": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53508104,
+          "bias": 8.104e-05,
+          "bias_mc_se": 0.0034483,
+          "variance": 0.00118907,
+          "rmse": 0.0343102,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.13337303,
+          "replications": 100,
+          "mean_ess": 410.2657
+        },
+        "snips": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53408323,
+          "bias": -0.00091677,
+          "bias_mc_se": 0.00238581,
+          "variance": 0.00056921,
+          "rmse": 0.02375618,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.09225018,
+          "replications": 100,
+          "mean_ess": 410.2657
+        },
+        "dr": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53389511,
+          "bias": -0.00110489,
+          "bias_mc_se": 0.0022919,
+          "variance": 0.00052528,
+          "rmse": 0.02283091,
+          "ci_coverage": 0.94,
+          "coverage_mc_se": 0.023749,
+          "mean_ci_width": 0.08794203,
+          "replications": 100,
+          "mean_ess": 410.2657
+        },
+        "dros": {
+          "true_value": 0.535,
+          "mean_estimate": 0.5815927,
+          "bias": 0.0465927,
+          "bias_mc_se": 0.00146356,
+          "variance": 0.0002142,
+          "rmse": 0.04881535,
+          "ci_coverage": 0.1,
+          "coverage_mc_se": 0.03,
+          "mean_ci_width": 0.05669672,
+          "replications": 100,
+          "mean_ess": 410.2657
+        },
+        "switch": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53389511,
+          "bias": -0.00110489,
+          "bias_mc_se": 0.0022919,
+          "variance": 0.00052528,
+          "rmse": 0.02283091,
+          "ci_coverage": 0.94,
+          "coverage_mc_se": 0.023749,
+          "mean_ci_width": 0.08794203,
+          "replications": 100,
+          "mean_ess": 410.2657
+        }
+      },
+      "paired_differences": {
+        "ips": {
+          "true_value": 0.15583333,
+          "mean_estimate": 0.15574354,
+          "bias": -8.979e-05,
+          "bias_mc_se": 0.00248441,
+          "variance": 0.00061723,
+          "rmse": 0.02471978,
+          "ci_coverage": 0.95,
+          "coverage_mc_se": 0.021794,
+          "mean_ci_width": 0.09905381,
+          "replications": 100
+        },
+        "snips": {
+          "true_value": 0.15583333,
+          "mean_estimate": 0.15474573,
+          "bias": -0.00108761,
+          "bias_mc_se": 0.00152194,
+          "variance": 0.00023163,
+          "rmse": 0.01518207,
+          "ci_coverage": 0.97,
+          "coverage_mc_se": 0.017059,
+          "mean_ci_width": 0.06148478,
+          "replications": 100
+        },
+        "dr": {
+          "true_value": 0.15583333,
+          "mean_estimate": 0.15455761,
+          "bias": -0.00127572,
+          "bias_mc_se": 0.00180511,
+          "variance": 0.00032584,
+          "rmse": 0.01800582,
+          "ci_coverage": 0.97,
+          "coverage_mc_se": 0.017059,
+          "mean_ci_width": 0.06944635,
+          "replications": 100
+        },
+        "dros": {
+          "true_value": 0.15583333,
+          "mean_estimate": 0.1594677,
+          "bias": 0.00363436,
+          "bias_mc_se": 0.00108515,
+          "variance": 0.00011776,
+          "rmse": 0.01139241,
+          "ci_coverage": 0.92,
+          "coverage_mc_se": 0.027129,
+          "mean_ci_width": 0.03956945,
+          "replications": 100
+        },
+        "switch": {
+          "true_value": 0.15583333,
+          "mean_estimate": 0.15455761,
+          "bias": -0.00127572,
+          "bias_mc_se": 0.00180511,
+          "variance": 0.00032584,
+          "rmse": 0.01800582,
+          "ci_coverage": 0.97,
+          "coverage_mc_se": 0.017059,
+          "mean_ci_width": 0.06944635,
+          "replications": 100
+        }
+      },
+      "q_contract": "two_model",
+      "notes": "Each replicate samples a context, an action from the behavior policy, and a Bernoulli reward with the listed context-action mean. target_predicted_rewards is the exact target-policy direct prediction V_e(x)=sum_a pi_e(a|x) q_hat(x,a); logged_predicted_rewards is q_hat(x,a_i) for the logged action (oracle mean reward, or a constant 0.85 for misspecified Q). action_match carries pi_e(a|x), and the baseline is the behavior policy with pi_b(a|x), so weights are pi_e/pi_b and 1."
+    },
+    {
+      "part": "item_level",
+      "name": "very_weak_overlap_oracle_q",
+      "description": "Extreme behavior skew with small propensities; oracle target direct value and oracle logged-action Q.",
+      "q_model": "oracle",
+      "context_probabilities": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "behavior_policy": [
+        [
+          0.9,
+          0.06,
+          0.03,
+          0.01
+        ],
+        [
+          0.01,
+          0.04,
+          0.05,
+          0.9
+        ],
+        [
+          0.02,
+          0.03,
+          0.1,
+          0.85
+        ]
+      ],
+      "target_policy": [
+        [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        [
+          0.4,
+          0.3,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.3,
+          0.5
+        ]
+      ],
+      "reward_means": [
+        [
+          0.15,
+          0.35,
+          0.55,
+          0.75
+        ],
+        [
+          0.7,
+          0.5,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.65,
+          0.2,
+          0.8
+        ]
+      ],
+      "true_target_value": 0.535,
+      "true_behavior_value": 0.34583333,
+      "true_paired_difference": 0.18916667,
+      "estimators": {
+        "ips": {
+          "true_value": 0.535,
+          "mean_estimate": 0.54768946,
+          "bias": 0.01268946,
+          "bias_mc_se": 0.01116708,
+          "variance": 0.01247037,
+          "rmse": 0.11183331,
+          "ci_coverage": 0.89,
+          "coverage_mc_se": 0.031289,
+          "mean_ci_width": 0.39800221,
+          "replications": 100,
+          "mean_ess": 60.8104
+        },
+        "snips": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53457619,
+          "bias": -0.00042381,
+          "bias_mc_se": 0.0066227,
+          "variance": 0.00438602,
+          "rmse": 0.06589642,
+          "ci_coverage": 0.89,
+          "coverage_mc_se": 0.031289,
+          "mean_ci_width": 0.22770423,
+          "replications": 100,
+          "mean_ess": 60.8104
+        },
+        "dr": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53201601,
+          "bias": -0.00298399,
+          "bias_mc_se": 0.00666376,
+          "variance": 0.00444056,
+          "rmse": 0.06637065,
+          "ci_coverage": 0.87,
+          "coverage_mc_se": 0.03363,
+          "mean_ci_width": 0.22308767,
+          "replications": 100,
+          "mean_ess": 60.8104
+        },
+        "dros": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53371527,
+          "bias": -0.00128473,
+          "bias_mc_se": 0.00088589,
+          "variance": 7.848e-05,
+          "rmse": 0.00890766,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.0338353,
+          "replications": 100,
+          "mean_ess": 60.8104
+        },
+        "switch": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53324101,
+          "bias": -0.00175899,
+          "bias_mc_se": 0.00286193,
+          "variance": 0.00081906,
+          "rmse": 0.02853013,
+          "ci_coverage": 0.94,
+          "coverage_mc_se": 0.023749,
+          "mean_ci_width": 0.10863938,
+          "replications": 100,
+          "mean_ess": 60.8104
+        }
+      },
+      "paired_differences": {
+        "ips": {
+          "true_value": 0.18916667,
+          "mean_estimate": 0.20335196,
+          "bias": 0.01418529,
+          "bias_mc_se": 0.01065527,
+          "variance": 0.01135348,
+          "rmse": 0.1069634,
+          "ci_coverage": 0.88,
+          "coverage_mc_se": 0.032496,
+          "mean_ci_width": 0.38852192,
+          "replications": 100
+        },
+        "snips": {
+          "true_value": 0.18916667,
+          "mean_estimate": 0.19023869,
+          "bias": 0.00107202,
+          "bias_mc_se": 0.00622339,
+          "variance": 0.00387305,
+          "rmse": 0.06193118,
+          "ci_coverage": 0.91,
+          "coverage_mc_se": 0.028618,
+          "mean_ci_width": 0.21836534,
+          "replications": 100
+        },
+        "dr": {
+          "true_value": 0.18916667,
+          "mean_estimate": 0.18792806,
+          "bias": -0.0012386,
+          "bias_mc_se": 0.00629464,
+          "variance": 0.00396225,
+          "rmse": 0.06264314,
+          "ci_coverage": 0.86,
+          "coverage_mc_se": 0.034699,
+          "mean_ci_width": 0.21588241,
+          "replications": 100
+        },
+        "dros": {
+          "true_value": 0.18916667,
+          "mean_estimate": 0.18950034,
+          "bias": 0.00033367,
+          "bias_mc_se": 0.00134319,
+          "variance": 0.00018042,
+          "rmse": 0.01336878,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.04631376,
+          "replications": 100
+        },
+        "switch": {
+          "true_value": 0.18916667,
+          "mean_estimate": 0.18915306,
+          "bias": -1.36e-05,
+          "bias_mc_se": 0.00280357,
+          "variance": 0.000786,
+          "rmse": 0.02789514,
+          "ci_coverage": 0.97,
+          "coverage_mc_se": 0.017059,
+          "mean_ci_width": 0.10084337,
+          "replications": 100
+        }
+      },
+      "q_contract": "two_model",
+      "notes": "Each replicate samples a context, an action from the behavior policy, and a Bernoulli reward with the listed context-action mean. target_predicted_rewards is the exact target-policy direct prediction V_e(x)=sum_a pi_e(a|x) q_hat(x,a); logged_predicted_rewards is q_hat(x,a_i) for the logged action (oracle mean reward, or a constant 0.85 for misspecified Q). action_match carries pi_e(a|x), and the baseline is the behavior policy with pi_b(a|x), so weights are pi_e/pi_b and 1."
+    },
+    {
+      "part": "item_level",
+      "name": "limited_support_oracle_q",
+      "description": "Behavior puts zero probability on some actions while target covers all actions; oracle Q shows direct-method dependence when overlap is absent.",
+      "q_model": "oracle",
+      "context_probabilities": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "behavior_policy": [
+        [
+          0.5,
+          0.5,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      ],
+      "target_policy": [
+        [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        [
+          0.4,
+          0.3,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.3,
+          0.5
+        ]
+      ],
+      "reward_means": [
+        [
+          0.15,
+          0.35,
+          0.55,
+          0.75
+        ],
+        [
+          0.7,
+          0.5,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.65,
+          0.2,
+          0.8
+        ]
+      ],
+      "true_target_value": 0.535,
+      "true_behavior_value": 0.23333333,
+      "true_paired_difference": 0.30166667,
+      "estimators": {
+        "ips": {
+          "true_value": 0.535,
+          "mean_estimate": 0.08171,
+          "bias": -0.45329,
+          "bias_mc_se": 0.00048851,
+          "variance": 2.386e-05,
+          "rmse": 0.45331606,
+          "ci_coverage": 0.0,
+          "coverage_mc_se": 0.0,
+          "mean_ci_width": 0.02184125,
+          "replications": 100,
+          "mean_ess": 667.408
+        },
+        "snips": {
+          "true_value": 0.535,
+          "mean_estimate": 0.24504918,
+          "bias": -0.28995082,
+          "bias_mc_se": 0.00142475,
+          "variance": 0.00020299,
+          "rmse": 0.29029716,
+          "ci_coverage": 0.0,
+          "coverage_mc_se": 0.0,
+          "mean_ci_width": 0.06371194,
+          "replications": 100,
+          "mean_ess": 667.408
+        },
+        "dr": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53479613,
+          "bias": -0.00020387,
+          "bias_mc_se": 0.00047115,
+          "variance": 2.22e-05,
+          "rmse": 0.00469232,
+          "ci_coverage": 0.95,
+          "coverage_mc_se": 0.021794,
+          "mean_ci_width": 0.02120662,
+          "replications": 100,
+          "mean_ess": 667.408
+        },
+        "dros": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53479676,
+          "bias": -0.00020324,
+          "bias_mc_se": 0.00046065,
+          "variance": 2.122e-05,
+          "rmse": 0.0045879,
+          "ci_coverage": 0.94,
+          "coverage_mc_se": 0.023749,
+          "mean_ci_width": 0.02075737,
+          "replications": 100,
+          "mean_ess": 667.408
+        },
+        "switch": {
+          "true_value": 0.535,
+          "mean_estimate": 0.53479613,
+          "bias": -0.00020387,
+          "bias_mc_se": 0.00047115,
+          "variance": 2.22e-05,
+          "rmse": 0.00469232,
+          "ci_coverage": 0.95,
+          "coverage_mc_se": 0.021794,
+          "mean_ci_width": 0.02120662,
+          "replications": 100,
+          "mean_ess": 667.408
+        }
+      },
+      "paired_differences": {
+        "ips": {
+          "true_value": 0.30166667,
+          "mean_estimate": -0.151715,
+          "bias": -0.45338167,
+          "bias_mc_se": 0.00087849,
+          "variance": 7.717e-05,
+          "rmse": 0.45346592,
+          "ci_coverage": 0.0,
+          "coverage_mc_se": 0.0,
+          "mean_ci_width": 0.03811981,
+          "replications": 100
+        },
+        "snips": {
+          "true_value": 0.30166667,
+          "mean_estimate": 0.01162418,
+          "bias": -0.29004249,
+          "bias_mc_se": 0.00067415,
+          "variance": 4.545e-05,
+          "rmse": 0.29012004,
+          "ci_coverage": 0.0,
+          "coverage_mc_se": 0.0,
+          "mean_ci_width": 0.02380674,
+          "replications": 100
+        },
+        "dr": {
+          "true_value": 0.30166667,
+          "mean_estimate": 0.30179112,
+          "bias": 0.00012446,
+          "bias_mc_se": 0.00084458,
+          "variance": 7.133e-05,
+          "rmse": 0.00840434,
+          "ci_coverage": 0.96,
+          "coverage_mc_se": 0.019596,
+          "mean_ci_width": 0.03724783,
+          "replications": 100
+        },
+        "dros": {
+          "true_value": 0.30166667,
+          "mean_estimate": 0.30176744,
+          "bias": 0.00010077,
+          "bias_mc_se": 0.00074053,
+          "variance": 5.484e-05,
+          "rmse": 0.00736884,
+          "ci_coverage": 0.96,
+          "coverage_mc_se": 0.019596,
+          "mean_ci_width": 0.03255145,
+          "replications": 100
+        },
+        "switch": {
+          "true_value": 0.30166667,
+          "mean_estimate": 0.30179112,
+          "bias": 0.00012446,
+          "bias_mc_se": 0.00084458,
+          "variance": 7.133e-05,
+          "rmse": 0.00840434,
+          "ci_coverage": 0.96,
+          "coverage_mc_se": 0.019596,
+          "mean_ci_width": 0.03724783,
+          "replications": 100
+        }
+      },
+      "q_contract": "two_model",
+      "notes": "Each replicate samples a context, an action from the behavior policy, and a Bernoulli reward with the listed context-action mean. target_predicted_rewards is the exact target-policy direct prediction V_e(x)=sum_a pi_e(a|x) q_hat(x,a); logged_predicted_rewards is q_hat(x,a_i) for the logged action (oracle mean reward, or a constant 0.85 for misspecified Q). action_match carries pi_e(a|x), and the baseline is the behavior policy with pi_b(a|x), so weights are pi_e/pi_b and 1."
+    },
+    {
+      "part": "slate_level",
+      "name": "slate_moderate_oracle_q",
+      "description": "Sequential Plackett-Luce logging with a position-based click model and oracle Q.",
+      "q_model": "oracle",
+      "behavior_plackett_luce_weights": [
+        6.0,
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ],
+      "target_plackett_luce_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "slate_length": 3,
+      "slate_examination": [
+        1.0,
+        0.7,
+        0.45
+      ],
+      "slate_values": [
+        0.25,
+        0.4,
+        0.55,
+        0.7,
+        0.85
+      ],
+      "true_target_value": 1.1825,
+      "estimators": {
+        "iips": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.16907754,
+          "bias": -0.01342246,
+          "bias_mc_se": 0.0091974,
+          "variance": 0.00845923,
+          "rmse": 0.09249214,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.33402581,
+          "replications": 100,
+          "mean_ess": 362.4042
+        },
+        "rips": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.1667563,
+          "bias": -0.0157437,
+          "bias_mc_se": 0.01347125,
+          "variance": 0.01814747,
+          "rmse": 0.13495872,
+          "ci_coverage": 0.88,
+          "coverage_mc_se": 0.032496,
+          "mean_ci_width": 0.48675453,
+          "replications": 100,
+          "mean_ess": 233.4732
+        },
+        "cascade_dr": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.17779281,
+          "bias": -0.00470719,
+          "bias_mc_se": 0.00993744,
+          "variance": 0.00987527,
+          "rmse": 0.09898827,
+          "ci_coverage": 0.92,
+          "coverage_mc_se": 0.027129,
+          "mean_ci_width": 0.34954356,
+          "replications": 100,
+          "mean_ess": 233.4732
+        }
+      },
+      "notes": "Behavior slates are sampled sequentially without replacement from a Plackett-Luce policy; the target policy is uniform over remaining actions. Click rewards at each position are independent Bernoulli draws with probability examination * value. IIPS uses enumerated per-position marginal propensities; RIPS and Cascade-DR use cumulative prefix propensities. The misspecified-Q case scales both Q inputs by 0.4; no Q model is fitted."
+    },
+    {
+      "part": "slate_level",
+      "name": "slate_moderate_misspecified_q",
+      "description": "Same moderate-overlap data with a scaled (0.4x) misspecified Q model.",
+      "q_model": "misspecified_scale_0.4",
+      "behavior_plackett_luce_weights": [
+        6.0,
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ],
+      "target_plackett_luce_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "slate_length": 3,
+      "slate_examination": [
+        1.0,
+        0.7,
+        0.45
+      ],
+      "slate_values": [
+        0.25,
+        0.4,
+        0.55,
+        0.7,
+        0.85
+      ],
+      "true_target_value": 1.1825,
+      "estimators": {
+        "iips": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.18591697,
+          "bias": 0.00341697,
+          "bias_mc_se": 0.00879354,
+          "variance": 0.00773263,
+          "rmse": 0.08756131,
+          "ci_coverage": 0.96,
+          "coverage_mc_se": 0.019596,
+          "mean_ci_width": 0.33739745,
+          "replications": 100,
+          "mean_ess": 360.2314
+        },
+        "rips": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.19908642,
+          "bias": 0.01658642,
+          "bias_mc_se": 0.01315091,
+          "variance": 0.01729464,
+          "rmse": 0.13189692,
+          "ci_coverage": 0.91,
+          "coverage_mc_se": 0.028618,
+          "mean_ci_width": 0.50595404,
+          "replications": 100,
+          "mean_ess": 231.0231
+        },
+        "cascade_dr": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.19603553,
+          "bias": 0.01353553,
+          "bias_mc_se": 0.01150969,
+          "variance": 0.01324729,
+          "rmse": 0.11531705,
+          "ci_coverage": 0.91,
+          "coverage_mc_se": 0.028618,
+          "mean_ci_width": 0.42987562,
+          "replications": 100,
+          "mean_ess": 231.0231
+        }
+      },
+      "notes": "Behavior slates are sampled sequentially without replacement from a Plackett-Luce policy; the target policy is uniform over remaining actions. Click rewards at each position are independent Bernoulli draws with probability examination * value. IIPS uses enumerated per-position marginal propensities; RIPS and Cascade-DR use cumulative prefix propensities. The misspecified-Q case scales both Q inputs by 0.4; no Q model is fitted."
+    },
+    {
+      "part": "slate_level",
+      "name": "slate_weak_overlap_oracle_q",
+      "description": "Behavior heavily favors the first action; target is uniform over remaining actions.",
+      "q_model": "oracle",
+      "behavior_plackett_luce_weights": [
+        30.0,
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ],
+      "target_plackett_luce_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "slate_length": 3,
+      "slate_examination": [
+        1.0,
+        0.7,
+        0.45
+      ],
+      "slate_values": [
+        0.25,
+        0.4,
+        0.55,
+        0.7,
+        0.85
+      ],
+      "true_target_value": 1.1825,
+      "estimators": {
+        "iips": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.19059633,
+          "bias": 0.00809633,
+          "bias_mc_se": 0.01271439,
+          "variance": 0.01616557,
+          "rmse": 0.12676538,
+          "ci_coverage": 0.93,
+          "coverage_mc_se": 0.025515,
+          "mean_ci_width": 0.50060803,
+          "replications": 100,
+          "mean_ess": 215.5373
+        },
+        "rips": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.19060506,
+          "bias": 0.00810506,
+          "bias_mc_se": 0.04208267,
+          "variance": 0.17709515,
+          "rmse": 0.41879576,
+          "ci_coverage": 0.84,
+          "coverage_mc_se": 0.036661,
+          "mean_ci_width": 1.19093364,
+          "replications": 100,
+          "mean_ess": 50.0888
+        },
+        "cascade_dr": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.19958095,
+          "bias": 0.01708095,
+          "bias_mc_se": 0.02829558,
+          "variance": 0.08006396,
+          "rmse": 0.2820551,
+          "ci_coverage": 0.87,
+          "coverage_mc_se": 0.03363,
+          "mean_ci_width": 0.86271231,
+          "replications": 100,
+          "mean_ess": 50.0888
+        }
+      },
+      "notes": "Behavior slates are sampled sequentially without replacement from a Plackett-Luce policy; the target policy is uniform over remaining actions. Click rewards at each position are independent Bernoulli draws with probability examination * value. IIPS uses enumerated per-position marginal propensities; RIPS and Cascade-DR use cumulative prefix propensities. The misspecified-Q case scales both Q inputs by 0.4; no Q model is fitted."
+    },
+    {
+      "part": "slate_level",
+      "name": "slate_very_weak_overlap_oracle_q",
+      "description": "Extreme behavior skew toward the first action with oracle Q; stresses RIPS/Cascade-DR prefix weights.",
+      "q_model": "oracle",
+      "behavior_plackett_luce_weights": [
+        80.0,
+        4.0,
+        2.0,
+        1.0,
+        1.0
+      ],
+      "target_plackett_luce_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "slate_length": 3,
+      "slate_examination": [
+        1.0,
+        0.7,
+        0.45
+      ],
+      "slate_values": [
+        0.25,
+        0.4,
+        0.55,
+        0.7,
+        0.85
+      ],
+      "true_target_value": 1.1825,
+      "estimators": {
+        "iips": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.16504947,
+          "bias": -0.01745053,
+          "bias_mc_se": 0.02415893,
+          "variance": 0.05836538,
+          "rmse": 0.24101089,
+          "ci_coverage": 0.9,
+          "coverage_mc_se": 0.03,
+          "mean_ci_width": 0.81867314,
+          "replications": 100,
+          "mean_ess": 85.0467
+        },
+        "rips": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.15830611,
+          "bias": -0.02419389,
+          "bias_mc_se": 0.1238227,
+          "variance": 1.53320613,
+          "rmse": 1.23225785,
+          "ci_coverage": 0.64,
+          "coverage_mc_se": 0.048,
+          "mean_ci_width": 1.96943792,
+          "replications": 100,
+          "mean_ess": 28.3746
+        },
+        "cascade_dr": {
+          "true_value": 1.1825,
+          "mean_estimate": 1.2222502,
+          "bias": 0.0397502,
+          "bias_mc_se": 0.10346058,
+          "variance": 1.07040907,
+          "rmse": 1.0301869,
+          "ci_coverage": 0.7,
+          "coverage_mc_se": 0.045826,
+          "mean_ci_width": 1.68417108,
+          "replications": 100,
+          "mean_ess": 28.3746
+        }
+      },
+      "notes": "Behavior slates are sampled sequentially without replacement from a Plackett-Luce policy; the target policy is uniform over remaining actions. Click rewards at each position are independent Bernoulli draws with probability examination * value. IIPS uses enumerated per-position marginal propensities; RIPS and Cascade-DR use cumulative prefix propensities. The misspecified-Q case scales both Q inputs by 0.4; no Q model is fitted."
+    }
+  ]
+}

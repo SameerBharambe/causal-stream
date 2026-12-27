@@ -1,0 +1,28 @@
+{
+  "acquisition_commands": [],
+  "acquisition_status": "not_acquired_account_and_terms_not_pursued",
+  "blocked_reason": "Account/terms not pursued; overlapping domain already covered.",
+  "checksums": {
+    "processed": [],
+    "raw": []
+  },
+  "citation": "J. Bennett and S. Lanning. 2007. The Netflix Prize. KDD Cup and Workshop 2007.",
+  "commercial_claim_allowed": false,
+  "dataset_id": "netflix-prize",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "Netflix Prize data terms (Kaggle distribution)",
+  "license_flag": "Account/terms and size not pursued; MovieLens-32M already covers movie ratings.",
+  "local_paths": {
+    "processed": [],
+    "raw": []
+  },
+  "name": "Netflix Prize Dataset",
+  "official_page": "https://www.kaggle.com/datasets/netflix-inc/netflix-prize-data",
+  "publisher": "Netflix",
+  "raw_data_committed": false,
+  "scale": {
+    "interactions": "unknown",
+    "items": "unknown",
+    "users": "unknown"
+  }
+}

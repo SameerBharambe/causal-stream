@@ -1,0 +1,65 @@
+{
+  "acquisition_commands": [
+    "# Files Amazon_Subscription_Boxes.jsonl and Amazon_meta_Subscription_Boxes.jsonl downloaded from Hugging Face McAuley-Lab/Amazon-Reviews-2023",
+    ".venv/bin/python research/datasets/scripts/prepare_datasets.py --only amazon"
+  ],
+  "acquisition_status": "acquired_processed",
+  "blocked_reason": null,
+  "checksums": {
+    "processed": [
+      {
+        "bytes": 2326028,
+        "exists": true,
+        "path": "research/cache/processed/amazon-subscription-boxes-2023.npz",
+        "sha256": "89fcbea80d4ca4cc30f0c7c2d35c0103124b9b8a3e3c86d1b0c02d7b3306c96e"
+      },
+      {
+        "bytes": 94475,
+        "exists": true,
+        "path": "research/cache/processed/amazon-subscription-boxes-2023_content.npz",
+        "sha256": "99383f2e0c69b30d091bfe0fc7fa36c6f6a402005088d29156a86ca06ebf23cd"
+      }
+    ],
+    "raw": [
+      {
+        "bytes": 8953020,
+        "exists": true,
+        "path": "research/cache/raw/Amazon_Subscription_Boxes.jsonl",
+        "sha256": "52e08112faa2b8769b35d364cbd3b8ac674ddd56621b171e7531a5a2071f460f"
+      },
+      {
+        "bytes": 1399864,
+        "exists": true,
+        "path": "research/cache/raw/Amazon_meta_Subscription_Boxes.jsonl",
+        "sha256": "b29c7bb1e3ad1419c33142c76d39782a9b8ae2fcbe27641186b88a10e1f31575"
+      }
+    ]
+  },
+  "citation": "Yupeng Hou, Jiacheng Li, Zhankui He, An Yan, Xiaming Chen, Julian McAuley. 2024. Bridging Language and Items for Retrieval and Recommendation. arXiv:2403.03952.",
+  "commercial_claim_allowed": false,
+  "dataset_id": "amazon-subscription-boxes-2023",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "No explicit license field in the Amazon Reviews 2023 README/dataset card at acquisition time",
+  "license_flag": "No explicit license in README/dataset card; research terms only; no commercial claims.",
+  "local_paths": {
+    "processed": [
+      "research/cache/processed/amazon-subscription-boxes-2023.npz",
+      "research/cache/processed/amazon-subscription-boxes-2023_content.npz",
+      "research/cache/processed/amazon-subscription-boxes-2023_meta.json"
+    ],
+    "raw": [
+      "research/cache/raw/Amazon_Subscription_Boxes.jsonl",
+      "research/cache/raw/Amazon_meta_Subscription_Boxes.jsonl"
+    ]
+  },
+  "name": "Amazon Reviews 2023 - Subscription_Boxes",
+  "official_page": "https://amazon-reviews-2023.github.io/",
+  "publisher": "McAuley Lab, University of California San Diego (Amazon Reviews 2023)",
+  "raw_data_committed": false,
+  "scale": {
+    "extra": "items_with_metadata=641; duplicate (user,item) rows exist in raw reviews and are collapsed to the latest review in the leave-one-out protocol.",
+    "interactions": 16216,
+    "items": 641,
+    "users": 15237
+  }
+}

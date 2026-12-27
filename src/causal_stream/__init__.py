@@ -1,3 +1,3 @@
-"""CausalStream: Lock-Free C++20 Streaming, Point-in-Time Feature Store, Causal DML/DR-OPE & Calibrated PyTorch MMoE."""
+"""CausalStream: Real-Time Causal Ranking, Feature Store & Experimentation Platform."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

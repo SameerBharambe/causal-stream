@@ -1,0 +1,129 @@
+{
+  "code_sha256": {
+    "research/benchmarks/csbench/lock.py": "1239d092e1b84c0782f8874f038238b9b9c9faefb84b9a645957f5ff654023b6",
+    "research/benchmarks/csbench/metrics.py": "5352beb4da40f185de76c50b5bc03c78b3e7a62db68f6d0e5a5a6e3265b03d74",
+    "research/benchmarks/csbench/stats.py": "3a7d2047c23fb469a6b7d0b60db333f6b8b93736cdc6319bb9eda9d4fc810d9b",
+    "research/benchmarks/run_criteo.py": "9ab753b6d2adcebd994bdf0704fd62f9341ce1b0563379553663c6959b6d5857"
+  },
+  "commands": {
+    "run": ".venv/bin/python research/benchmarks/run_criteo.py --stage validation"
+  },
+  "config": {
+    "batch_size": 8192,
+    "epochs": {
+      "deep_hashed_mlp": 3,
+      "numeric_logreg": 2,
+      "wide_logreg_hashed": 3
+    },
+    "features": {
+      "means": [
+        2.3248042244984735,
+        5.128726099180548,
+        1.6863956482611793,
+        3.520953784572461,
+        2.141538767820171,
+        0.4056452264010084,
+        0.05985569504436365,
+        2.294122476910081,
+        1.7502449969997194,
+        0.18910542093462157,
+        1.2988788140589227,
+        7.555080393583042,
+        1.7873570400658416
+      ],
+      "n_features": 27,
+      "stds": [
+        1.2495659156317294,
+        1.59103513405483,
+        0.8958704138574095,
+        1.7004901621632391,
+        1.2272029087075451,
+        0.7901955790004987,
+        0.2800766578017945,
+        2.1119647604524387,
+        1.230255698228567,
+        0.3397459698730145,
+        0.7216929179977041,
+        2.792505923077952,
+        0.9588282166102945
+      ],
+      "transform": "log1p(max(x,0)), train mean/std, missing->0, clip [-5,5]; plus missing indicators and categorical missing count"
+    },
+    "lr": {
+      "deep_hashed_mlp": 0.002,
+      "numeric_logreg": 0.02,
+      "wide_logreg_hashed": 0.002
+    },
+    "seed": 20261224,
+    "stage": "validation"
+  },
+  "created_at": "2026-12-24T06:01:33.225094+00:00",
+  "dataset": {
+    "file": "research/cache/raw/criteo/day2015-02-15_shard000.parquet",
+    "id": "criteo-1tb-shard-day2015-02-15",
+    "license": "Criteo 1TB via Hugging Face criteo/CriteoClickLogs: cc-by-nc-sa-4.0 (non-commercial, share-alike)",
+    "scope": "single shard, day 2015-02-15, part-00015",
+    "sha256": "28e364447b86a1430431fe042a005effabd856348fe29c82ef4700f6ae8ceccc"
+  },
+  "environment": {
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "memory_total_kb": 8126620,
+    "numpy": "2.5.5",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "pyarrow": "27.0.0",
+    "python": "3.12.3",
+    "torch": "2.16.0+cpu",
+    "yaml": "6.0.5"
+  },
+  "experiment_id": "criteo-shard-validation-20261224",
+  "git": {
+    "branch": "freebuff/f3a691ddde0f7b623df581ce",
+    "commit": "21ead0a451691b83f379e683c47df5461321b338",
+    "dirty": true
+  },
+  "manifest_version": 1,
+  "notes": [
+    "Validation stage is a dry run; final test is consumed once through research/manifests/final_test_ledger.json.",
+    "Raw parquet is not committed; SHA-256 identifies the exact shard."
+  ],
+  "protocol": {
+    "block_bootstrap": {
+      "blocks": 50,
+      "resamples": 200,
+      "seed": 20261224
+    },
+    "calibration": "temperature scaling fit on validation split",
+    "family": "ctr_calibration",
+    "id": "criteo-shard-roworder-70-15-15-v1",
+    "models": [
+      "base_rate",
+      "numeric_logreg",
+      "wide_logreg_hashed",
+      "deep_hashed_mlp"
+    ],
+    "n_buckets": 262144,
+    "split": "row-index 70/15/15 (chronological proxy)"
+  },
+  "seeds": [
+    20261224
+  ],
+  "split": {
+    "row_order_split": {
+      "test": [
+        1299679,
+        1529035
+      ],
+      "train": [
+        0,
+        1070324
+      ],
+      "validation": [
+        1070324,
+        1299679
+      ]
+    },
+    "sha256": "6590b624c01aff18f12ac5f5ed9ce18c4063af5d7286bd9b1d4c02c6183c4af3"
+  }
+}

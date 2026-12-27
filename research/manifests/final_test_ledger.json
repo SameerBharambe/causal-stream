@@ -1,0 +1,302 @@
+{
+  "entries": [
+    {
+      "artifact_sha256": "b1883946d83942f363836519b55118c11527607e0009fa2706e7d5224e2b713b",
+      "consumed_at": "2026-12-24T05:56:27.871148+00:00",
+      "entry_hash": "6e34324da3f24d9e394bc2ac5993b875b00a16fad97c4ce6b8666eb0badceea9",
+      "experiment_id": "lastfm2k-final-20261224",
+      "key": "9f0da9523c270ae353f7a2da224fe365d719ee640ad2b1e92364eeb064133f37",
+      "key_payload": {
+        "benchmark_family": "general_recommendation",
+        "dataset_id": "hetrec2011-lastfm-2k",
+        "dataset_sha256": "ac0a17cd298461899bf1e785ae8e85807c77a41631e2e77e80c9cd99271bd0a8",
+        "protocol_id": "lastfm2k-group-holdout-full-v1",
+        "protocol_version": "1",
+        "split_sha256": "d2e6fb91272f18a4f8b515ba788c4de33da67d1363a47bf0626481367d79a0c6",
+        "stage": "final_test"
+      },
+      "metadata": {
+        "benchmark_family": "general_recommendation",
+        "dataset_id": "hetrec2011-lastfm-2k",
+        "protocol_id": "lastfm2k-group-holdout-full-v1"
+      },
+      "output_path": "research/experiments/lastfm2k-final-20261224/final.json",
+      "prev_hash": "genesis",
+      "sequence": 1
+    },
+    {
+      "artifact_sha256": "f6ff6b12701d669a0ab39c020959633c123a41702ea283b4da546f5d90a5059a",
+      "consumed_at": "2026-12-24T06:07:46.923735+00:00",
+      "entry_hash": "69cd1ddbb067751496f9a475321ea74f7798119fce53693f39062b065e95ebe7",
+      "experiment_id": "amazon-cross-category-final-20261224",
+      "key": "8fc61ae8563fdc51804f7da4d2f7e40c22ffd91527ddba6c5f0bb34702219f07",
+      "key_payload": {
+        "benchmark_family": "cross_domain_transfer",
+        "dataset_id": "amazon-reviews-2023-cross-category",
+        "dataset_sha256": "29041a969243fcdfb1f37898e04d04c6a2f9cfcdbca95203b544c9a94d98ad17",
+        "protocol_id": "amazon-cross-category-zeroshot-v1",
+        "protocol_version": "1",
+        "split_sha256": "b8922b422e1b37c431e11bd31846165a29cb50432046fccd332a60d4bda5d863",
+        "stage": "final_test"
+      },
+      "metadata": {
+        "benchmark_family": "cross_domain_transfer",
+        "dataset_id": "amazon-reviews-2023-cross-category",
+        "protocol_id": "amazon-cross-category-zeroshot-v1"
+      },
+      "output_path": "research/experiments/amazon-cross-category-final-20261224/final.json",
+      "prev_hash": "6e34324da3f24d9e394bc2ac5993b875b00a16fad97c4ce6b8666eb0badceea9",
+      "sequence": 2
+    },
+    {
+      "artifact_sha256": "2e60f0f45346a2c7cb9d4e8c200cf3a6f78178ae1b05fb2040ca415897e259b5",
+      "consumed_at": "2026-12-24T06:17:57.098991+00:00",
+      "entry_hash": "2b426bd71eafda9c418624f2580fbf16a5cd2d979ff8d34a068b375c206e0f6d",
+      "experiment_id": "open-bandit-men-final-20261224",
+      "key": "aeeab93fcb2c8d6d7466d6678eaee5cb948c308a1a420bff6a45b580399457ab",
+      "key_payload": {
+        "benchmark_family": "off_policy_evaluation",
+        "dataset_id": "open-bandit-dataset-men-v1",
+        "dataset_sha256": "8fded9a3b6ad3515e3549348cc7a0486c8a48540120471169415e465f0e523f5",
+        "protocol_id": "obd-men-offpolicy-v1",
+        "protocol_version": "1",
+        "split_sha256": "ef62e5ff47f2af960a716e854af07a32364c403fc66dfebf525e907f20447720",
+        "stage": "final_test"
+      },
+      "metadata": {
+        "benchmark_family": "off_policy_evaluation",
+        "dataset_id": "open-bandit-dataset-men-v1",
+        "protocol_id": "obd-men-offpolicy-v1"
+      },
+      "output_path": "research/experiments/open-bandit-men-final-20261224/final.json",
+      "prev_hash": "69cd1ddbb067751496f9a475321ea74f7798119fce53693f39062b065e95ebe7",
+      "sequence": 3
+    },
+    {
+      "artifact_sha256": "878f2d4fd4e52820eb1bac6e1bf002cb62696e9a70fd02ca44a8b5ac6d180223",
+      "consumed_at": "2026-12-24T06:21:25.510389+00:00",
+      "entry_hash": "ff3f5d3fbe4775d8026d50c39192e319719a26bd9a427d4799c957e9b7a80aaa",
+      "experiment_id": "amazon-subscription-boxes-2023-final-20261224",
+      "key": "467a9aaf5920ca9359187db77f00cf0cedc96c04e3673297e25126063f1a66ea",
+      "key_payload": {
+        "benchmark_family": "ecommerce_sessions",
+        "dataset_id": "amazon-subscription-boxes-2023",
+        "dataset_sha256": "89fcbea80d4ca4cc30f0c7c2d35c0103124b9b8a3e3c86d1b0c02d7b3306c96e",
+        "protocol_id": "amazon-2023-category-loo-v1",
+        "protocol_version": "1",
+        "split_sha256": "771731a8c6969284b52ee05fe09b2d436f3ffe79b38fb28ac112426307a7b817",
+        "stage": "final_test"
+      },
+      "metadata": {
+        "benchmark_family": "ecommerce_sessions",
+        "dataset_id": "amazon-subscription-boxes-2023",
+        "protocol_id": "amazon-2023-category-loo-v1"
+      },
+      "output_path": "research/experiments/amazon-subscription-boxes-2023-final-20261224/final.json",
+      "prev_hash": "2b426bd71eafda9c418624f2580fbf16a5cd2d979ff8d34a068b375c206e0f6d",
+      "sequence": 4
+    },
+    {
+      "artifact_sha256": "2dcf303bae8905cfcff43f5dec7b95100a811481817e5196e6b441d5a9f89da4",
+      "consumed_at": "2026-12-24T06:22:51.328513+00:00",
+      "entry_hash": "3ae0be13b577a24579d036b884624323f6ee831b29f170c3dce1c22361a7c0d9",
+      "experiment_id": "amazon-gift-cards-2023-final-20261224",
+      "key": "4770671dd3d063c51d7015040736da156b7fca11dda7c7ce9e6327a23028e61c",
+      "key_payload": {
+        "benchmark_family": "ecommerce_sessions",
+        "dataset_id": "amazon-gift-cards-2023",
+        "dataset_sha256": "1f2c76d30a211c5ff0ac2481e957bfda624a50a950a091b644c746ef6c596e0f",
+        "protocol_id": "amazon-2023-category-loo-v1",
+        "protocol_version": "1",
+        "split_sha256": "899bff9327b8de3cc921fbcc199b5b43e6ede1e57eaf2dedfd6aaf829aef5520",
+        "stage": "final_test"
+      },
+      "metadata": {
+        "benchmark_family": "ecommerce_sessions",
+        "dataset_id": "amazon-gift-cards-2023",
+        "protocol_id": "amazon-2023-category-loo-v1"
+      },
+      "output_path": "research/experiments/amazon-gift-cards-2023-final-20261224/final.json",
+      "prev_hash": "ff3f5d3fbe4775d8026d50c39192e319719a26bd9a427d4799c957e9b7a80aaa",
+      "sequence": 5
+    },
+    {
+      "artifact_sha256": "b9ff54873fdbd737b4468aba3e67d39110b7b09531cf8c68a3c5538daa535ddb",
+      "consumed_at": "2026-12-24T06:25:15.348844+00:00",
+      "entry_hash": "cb21f1fcc9b874676176cba7bee5225c9d221da9a22cc8d8a2d1441b0b45ff5a",
+      "experiment_id": "amazon-magazine-subscriptions-2023-final-20261224",
+      "key": "4cccf249c0e3aadd6f4f07eb3ed50031801cc93bd2a1c4a638cf27ded40008de",
+      "key_payload": {
+        "benchmark_family": "ecommerce_sessions",
+        "dataset_id": "amazon-magazine-subscriptions-2023",
+        "dataset_sha256": "61f6b898f8d26122bd1233550962d6a26cf724b299e0c09a694c6fe12cf920db",
+        "protocol_id": "amazon-2023-category-loo-v1",
+        "protocol_version": "1",
+        "split_sha256": "d4c4904a3152e000b5b76c854a6b624671c1cd58155466d3b73269743f940c73",
+        "stage": "final_test"
+      },
+      "metadata": {
+        "benchmark_family": "ecommerce_sessions",
+        "dataset_id": "amazon-magazine-subscriptions-2023",
+        "protocol_id": "amazon-2023-category-loo-v1"
+      },
+      "output_path": "research/experiments/amazon-magazine-subscriptions-2023-final-20261224/final.json",
+      "prev_hash": "3ae0be13b577a24579d036b884624323f6ee831b29f170c3dce1c22361a7c0d9",
+      "sequence": 6
+    },
+    {
+      "artifact_sha256": "2a32185c4e75815240e46bacd5323c09af0c10a36063af32eef45c72fdd4c240",
+      "consumed_at": "2026-12-24T06:32:09.607510+00:00",
+      "entry_hash": "fe21c536aec3beb0b5ce73d89bf1c45282148955ba6cc95ea790e8269ff227bc",
+      "experiment_id": "amazon-digital-music-2023-final-20261224",
+      "key": "403c9c81a87fef2caf6c006bcaec92c08310e0fcaa2f189d166e9f284f0a6641",
+      "key_payload": {
+        "benchmark_family": "ecommerce_sessions",
+        "dataset_id": "amazon-digital-music-2023",
+        "dataset_sha256": "eb37766cf683b2f06a5b9a46ae076cbef51086b93cc297b79a9a3efa81aa7022",
+        "protocol_id": "amazon-2023-category-loo-v1",
+        "protocol_version": "1",
+        "split_sha256": "5177c5bb85612a5c599c6d74f54b08e8008e6eff1c5efbc65ebb53b9bfbd1fbd",
+        "stage": "final_test"
+      },
+      "metadata": {
+        "benchmark_family": "ecommerce_sessions",
+        "dataset_id": "amazon-digital-music-2023",
+        "protocol_id": "amazon-2023-category-loo-v1"
+      },
+      "output_path": "research/experiments/amazon-digital-music-2023-final-20261224/final.json",
+      "prev_hash": "cb21f1fcc9b874676176cba7bee5225c9d221da9a22cc8d8a2d1441b0b45ff5a",
+      "sequence": 7
+    },
+    {
+      "artifact_sha256": "9c78841546ae15d6b2fb28c816d8e7c2faa5cd718e980d2cd80c4900350ae4df",
+      "consumed_at": "2026-12-24T06:50:25.943775+00:00",
+      "entry_hash": "b1f7ec49e30015966fd6fb0cfd632acbe12d887059318ad5eec7b8667e6b10b3",
+      "experiment_id": "kuairec-v2-final-20261224",
+      "key": "6bd284b24bbcb11bb7bc80c6a2b9f8bb983a5ab1c17272c6ecc2570e9776ef06",
+      "key_payload": {
+        "benchmark_family": "short_video_ranking",
+        "dataset_id": "kuairec-v2",
+        "dataset_sha256": "7b752087df4b56d86b4ea7eec87e3cade87e9952520a7adefde015f6034f72f6",
+        "protocol_id": "kuairec-v2-big-temporal-cohort-v1",
+        "protocol_version": "1",
+        "split_sha256": "9812225765479b6fb4037aa2c49d879ba5f0a6678e2946f03e3843dee8315be5",
+        "stage": "final_test"
+      },
+      "metadata": {
+        "benchmark_family": "short_video_ranking",
+        "dataset_id": "kuairec-v2",
+        "protocol_id": "kuairec-v2-big-temporal-cohort-v1"
+      },
+      "output_path": "research/experiments/kuairec-v2-final-20261224/final.json",
+      "prev_hash": "fe21c536aec3beb0b5ce73d89bf1c45282148955ba6cc95ea790e8269ff227bc",
+      "sequence": 8
+    },
+    {
+      "artifact_sha256": "c6baadd5128a5d00bed84a89dcaf7f4369988f87cc10956c12d72b2e82af1fb6",
+      "consumed_at": "2026-12-24T06:51:23.422267+00:00",
+      "entry_hash": "f37706d1501a175356ac2c74fbd6555dd8135b37081fbae8535dafea85d3328c",
+      "experiment_id": "criteo-shard-final-20261224",
+      "key": "1dd84535210e3655bb99052e0c768a5bf0841107bd7d565414275c58de4297dd",
+      "key_payload": {
+        "benchmark_family": "ctr_calibration",
+        "dataset_id": "criteo-1tb-shard-day2015-02-15",
+        "dataset_sha256": "28e364447b86a1430431fe042a005effabd856348fe29c82ef4700f6ae8ceccc",
+        "protocol_id": "criteo-shard-roworder-70-15-15-v1",
+        "protocol_version": "1",
+        "split_sha256": "6590b624c01aff18f12ac5f5ed9ce18c4063af5d7286bd9b1d4c02c6183c4af3",
+        "stage": "final_test"
+      },
+      "metadata": {
+        "benchmark_family": "ctr_calibration",
+        "dataset_id": "criteo-1tb-shard-day2015-02-15",
+        "protocol_id": "criteo-shard-roworder-70-15-15-v1"
+      },
+      "output_path": "research/experiments/criteo-shard-final-20261224/final.json",
+      "prev_hash": "b1f7ec49e30015966fd6fb0cfd632acbe12d887059318ad5eec7b8667e6b10b3",
+      "sequence": 9
+    },
+    {
+      "artifact_sha256": "c01ae110af59f7e2b63caccbdd77366ffbf3df998d73bedd5d3bcd21e2deff35",
+      "consumed_at": "2026-12-24T07:05:38.322071+00:00",
+      "entry_hash": "57c242f4f983b7a2b81404c533f3d82f56d26594955e50db3296fc49c0daed7b",
+      "experiment_id": "movielens32m-final-20261224",
+      "key": "b933f31550d0a3b50d0b6cf4b1f094f66bcecc6ce32acc3b284c3d9e0acb236d",
+      "key_payload": {
+        "benchmark_family": "general_recommendation",
+        "dataset_id": "movielens-32m",
+        "dataset_sha256": "fe7bf548a7b9ae7e5dce261ae020418697543bf65a1726dc31d0cf1d5ee14c5c",
+        "protocol_id": "movielens32m-per-user-temporal-cohort-v1",
+        "protocol_version": "1",
+        "split_sha256": "5be132bc8b9333f953106ced8137968d28cab347c68b706240ecdbe3c4e63b57",
+        "stage": "final_test"
+      },
+      "metadata": {
+        "benchmark_family": "general_recommendation",
+        "dataset_id": "movielens-32m",
+        "protocol_id": "movielens32m-per-user-temporal-cohort-v1"
+      },
+      "output_path": "research/experiments/movielens32m-final-20261224/final.json",
+      "prev_hash": "f37706d1501a175356ac2c74fbd6555dd8135b37081fbae8535dafea85d3328c",
+      "sequence": 10
+    },
+    {
+      "entry_hash": "8b2f07e9558161497e560f4486872db3ef7df52f25929e2216ea91b5f9132534",
+      "event": "reserved",
+      "experiment_id": "canonical-eval-v2-final-20261225",
+      "key": "5d1a4d062938aed22e47d397b3ceec955339ef58e34538b4a91d554bc85a0c40",
+      "key_payload": {
+        "benchmark_family": "canonical_temporal_recommendation_synthetic",
+        "dataset_id": "synthetic-canonical-recommendation",
+        "dataset_sha256": "56ef85e1e29109dfbbe0ef292b1554abe73ee172fcfd3e5814623c940b267d02",
+        "protocol_id": "causalstream-canonical-temporal-eval-v2",
+        "protocol_version": "2",
+        "split_sha256": "7163aab1e9c944f5be0344f97ac92900f7a8e3cebfb2153c06465a0520940bcb",
+        "stage": "final_test"
+      },
+      "manifest_sha256": "79a79b1747be032530dee86e5daf5027b158efbe6d0ee71bbe3b4fec3c1198f1",
+      "metadata": {
+        "benchmark_family": "canonical_temporal_recommendation_synthetic",
+        "dataset_id": "synthetic-canonical-recommendation",
+        "protocol_id": "causalstream-canonical-temporal-eval-v2",
+        "protocol_version": "2",
+        "schema_version": 2
+      },
+      "output_path": "research/experiments/canonical-eval-v2-final-20261225/final.json",
+      "prev_hash": "57c242f4f983b7a2b81404c533f3d82f56d26594955e50db3296fc49c0daed7b",
+      "reserved_at": "2026-12-25T01:50:45.561374+00:00",
+      "sequence": 11
+    },
+    {
+      "artifact_sha256": "b3375eb0a035d1c386b428ce20444ffa83df28f76399e0e642a0891672c639ac",
+      "consumed_at": "2026-12-25T01:51:15.808430+00:00",
+      "entry_hash": "91671674ee60291c032a0dbcbd54b2e439c3024a5d6060ba826f757c53beb039",
+      "event": "completed",
+      "experiment_id": "canonical-eval-v2-final-20261225",
+      "key": "5d1a4d062938aed22e47d397b3ceec955339ef58e34538b4a91d554bc85a0c40",
+      "key_payload": {
+        "benchmark_family": "canonical_temporal_recommendation_synthetic",
+        "dataset_id": "synthetic-canonical-recommendation",
+        "dataset_sha256": "56ef85e1e29109dfbbe0ef292b1554abe73ee172fcfd3e5814623c940b267d02",
+        "protocol_id": "causalstream-canonical-temporal-eval-v2",
+        "protocol_version": "2",
+        "split_sha256": "7163aab1e9c944f5be0344f97ac92900f7a8e3cebfb2153c06465a0520940bcb",
+        "stage": "final_test"
+      },
+      "manifest_sha256": "79a79b1747be032530dee86e5daf5027b158efbe6d0ee71bbe3b4fec3c1198f1",
+      "metadata": {
+        "benchmark_family": "canonical_temporal_recommendation_synthetic",
+        "dataset_id": "synthetic-canonical-recommendation",
+        "protocol_id": "causalstream-canonical-temporal-eval-v2",
+        "protocol_version": "2",
+        "schema_version": 2
+      },
+      "output_path": "research/experiments/canonical-eval-v2-final-20261225/final.json",
+      "prev_hash": "8b2f07e9558161497e560f4486872db3ef7df52f25929e2216ea91b5f9132534",
+      "reservation_entry_hash": "8b2f07e9558161497e560f4486872db3ef7df52f25929e2216ea91b5f9132534",
+      "reservation_sequence": 11,
+      "sequence": 12
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,361 @@
+{
+  "status": "REAL_DATA_VALIDATION_ONLY",
+  "dataset_id": "open-bandit-dataset-men-v1",
+  "protocol_id": "obd-men-offpolicy-v1+obp-reference-validation",
+  "obp_version": "0.4.1",
+  "obp_estimator_classes": [
+    "InverseProbabilityWeighting",
+    "SelfNormalizedInverseProbabilityWeighting",
+    "DirectMethod",
+    "DoublyRobust",
+    "DoublyRobustWithShrinkage"
+  ],
+  "obp_dr_os_lambda": 10.0,
+  "obp_dr_os_position": "Single-slot evaluation (action_dist third dimension 1; OBP default position slot 0); each logged row is evaluated at its own logged position's policy and Q value.",
+  "runtime_functions": {
+    "ips": "causal_stream.recsys_ranker.importance_weighted_policy_value",
+    "snips": "causal_stream.recsys_ranker.self_normalized_ips",
+    "dm": "inline mean target-policy direct value (no standalone runtime helper)",
+    "dr": "causal_stream.recsys_ranker.doubly_robust_policy_value (returns 4-decimal rounded value)",
+    "dr_os": "causal_stream.recsys_ranker.shrinkage_doubly_robust"
+  },
+  "eval_rows": 194057,
+  "eval_days": [
+    0,
+    1,
+    2
+  ],
+  "observed_ctr": 0.0052098094889645825,
+  "behavior_propensity_unique": [
+    0.029411764815449715
+  ],
+  "reward_model": "Beta(1,1)-smoothed position-action click rate fit on days 0-2 (no context)",
+  "max_abs_delta_all_methods": 5.204170427930421e-18,
+  "agreement": "identical formulas to floating-point tolerance",
+  "max_abs_delta_runtime_vs_obp": 4.668407253896438e-05,
+  "runtime_agreement": "runtime estimators agree with OBP within 5e-5; the DR runtime helper rounds to 4 decimals",
+  "rows": [
+    {
+      "clip_min": 0.01,
+      "policy": "uniform_random",
+      "causalstream": {
+        "ips": 0.00520980946955653,
+        "snips": 0.0052098094889645825,
+        "dm": 0.005740239284085921,
+        "dr": 0.005220654941444494
+      },
+      "causalstream_runtime": {
+        "ips": 0.00520980946955653,
+        "snips": 0.0052098094889645825,
+        "dm": 0.005740239284085921,
+        "dr": 0.0052,
+        "dr_os": 0.005267889881364689
+      },
+      "obp": {
+        "ips": 0.00520980946955653,
+        "snips": 0.0052098094889645825,
+        "dm": 0.005740239284085921,
+        "dr": 0.005220654941444494,
+        "dr_os": 0.005267889881364689
+      },
+      "delta_cs_minus_obp": {
+        "ips": 0.0,
+        "snips": 0.0,
+        "dm": 0.0,
+        "dr": 0.0
+      },
+      "delta_runtime_minus_obp": {
+        "ips": 0.0,
+        "snips": 0.0,
+        "dm": 0.0,
+        "dr": -2.065494144449457e-05,
+        "dr_os": 0.0
+      },
+      "support_violations": 0,
+      "ess_fraction": 1.0,
+      "max_weight": 0.9999999962747097
+    },
+    {
+      "clip_min": 0.01,
+      "policy": "empirical_greedy_eps",
+      "causalstream": {
+        "ips": 0.010573182066900185,
+        "snips": 0.011197129064402865,
+        "dm": 0.011897599223798292,
+        "dr": 0.011384487711428077
+      },
+      "causalstream_runtime": {
+        "ips": 0.010573182066900185,
+        "snips": 0.011197129064402865,
+        "dm": 0.011897599223798292,
+        "dr": 0.0114,
+        "dr_os": 0.011791674852609022
+      },
+      "obp": {
+        "ips": 0.010573182066900185,
+        "snips": 0.011197129064402865,
+        "dm": 0.01189759922379829,
+        "dr": 0.011384487711428071,
+        "dr_os": 0.011791674852609022
+      },
+      "delta_cs_minus_obp": {
+        "ips": 0.0,
+        "snips": 0.0,
+        "dm": 1.734723475976807e-18,
+        "dr": 5.204170427930421e-18
+      },
+      "delta_runtime_minus_obp": {
+        "ips": 0.0,
+        "snips": 0.0,
+        "dm": 1.734723475976807e-18,
+        "dr": 1.5512288571929017e-05,
+        "dr_os": 0.0
+      },
+      "support_violations": 0,
+      "ess_fraction": 0.04332215124457059,
+      "max_weight": 27.399999897927046
+    },
+    {
+      "clip_min": 0.02,
+      "policy": "uniform_random",
+      "causalstream": {
+        "ips": 0.00520980946955653,
+        "snips": 0.0052098094889645825,
+        "dm": 0.005740239284085921,
+        "dr": 0.005220654941444494
+      },
+      "causalstream_runtime": {
+        "ips": 0.00520980946955653,
+        "snips": 0.0052098094889645825,
+        "dm": 0.005740239284085921,
+        "dr": 0.0052,
+        "dr_os": 0.005267889881364689
+      },
+      "obp": {
+        "ips": 0.00520980946955653,
+        "snips": 0.0052098094889645825,
+        "dm": 0.005740239284085921,
+        "dr": 0.005220654941444494,
+        "dr_os": 0.005267889881364689
+      },
+      "delta_cs_minus_obp": {
+        "ips": 0.0,
+        "snips": 0.0,
+        "dm": 0.0,
+        "dr": 0.0
+      },
+      "delta_runtime_minus_obp": {
+        "ips": 0.0,
+        "snips": 0.0,
+        "dm": 0.0,
+        "dr": -2.065494144449457e-05,
+        "dr_os": 0.0
+      },
+      "support_violations": 0,
+      "ess_fraction": 1.0,
+      "max_weight": 0.9999999962747097
+    },
+    {
+      "clip_min": 0.02,
+      "policy": "empirical_greedy_eps",
+      "causalstream": {
+        "ips": 0.010573182066900185,
+        "snips": 0.011197129064402865,
+        "dm": 0.011897599223798292,
+        "dr": 0.011384487711428077
+      },
+      "causalstream_runtime": {
+        "ips": 0.010573182066900185,
+        "snips": 0.011197129064402865,
+        "dm": 0.011897599223798292,
+        "dr": 0.0114,
+        "dr_os": 0.011791674852609022
+      },
+      "obp": {
+        "ips": 0.010573182066900185,
+        "snips": 0.011197129064402865,
+        "dm": 0.01189759922379829,
+        "dr": 0.011384487711428071,
+        "dr_os": 0.011791674852609022
+      },
+      "delta_cs_minus_obp": {
+        "ips": 0.0,
+        "snips": 0.0,
+        "dm": 1.734723475976807e-18,
+        "dr": 5.204170427930421e-18
+      },
+      "delta_runtime_minus_obp": {
+        "ips": 0.0,
+        "snips": 0.0,
+        "dm": 1.734723475976807e-18,
+        "dr": 1.5512288571929017e-05,
+        "dr_os": 0.0
+      },
+      "support_violations": 0,
+      "ess_fraction": 0.04332215124457059,
+      "max_weight": 27.399999897927046
+    },
+    {
+      "clip_min": 0.05,
+      "policy": "uniform_random",
+      "causalstream": {
+        "ips": 0.003064593817037989,
+        "snips": 0.0052098094889645825,
+        "dm": 0.005740239284085921,
+        "dr": 0.005434601434334726
+      },
+      "causalstream_runtime": {
+        "ips": 0.003064593817037989,
+        "snips": 0.0052098094889645825,
+        "dm": 0.005740239284085921,
+        "dr": 0.0054,
+        "dr_os": 0.005444823435998647
+      },
+      "obp": {
+        "ips": 0.003064593817037989,
+        "snips": 0.005209809488964585,
+        "dm": 0.005740239284085921,
+        "dr": 0.005434601434334726,
+        "dr_os": 0.005444823435998647
+      },
+      "delta_cs_minus_obp": {
+        "ips": 0.0,
+        "snips": -2.6020852139652106e-18,
+        "dm": 0.0,
+        "dr": 0.0
+      },
+      "delta_runtime_minus_obp": {
+        "ips": 0.0,
+        "snips": -2.6020852139652106e-18,
+        "dm": 0.0,
+        "dr": -3.460143433472573e-05,
+        "dr_os": 0.0
+      },
+      "support_violations": 194057,
+      "ess_fraction": 0.9999999999999992,
+      "max_weight": 0.588235294117647
+    },
+    {
+      "clip_min": 0.05,
+      "policy": "empirical_greedy_eps",
+      "causalstream": {
+        "ips": 0.006219518886051976,
+        "snips": 0.011197129064402867,
+        "dm": 0.011897599223798292,
+        "dr": 0.01159576892127964
+      },
+      "causalstream_runtime": {
+        "ips": 0.006219518886051976,
+        "snips": 0.011197129064402867,
+        "dm": 0.011897599223798292,
+        "dr": 0.0116,
+        "dr_os": 0.0118293357306343
+      },
+      "obp": {
+        "ips": 0.006219518886051976,
+        "snips": 0.011197129064402865,
+        "dm": 0.01189759922379829,
+        "dr": 0.011595768921279639,
+        "dr_os": 0.0118293357306343
+      },
+      "delta_cs_minus_obp": {
+        "ips": 0.0,
+        "snips": 1.734723475976807e-18,
+        "dm": 1.734723475976807e-18,
+        "dr": 1.734723475976807e-18
+      },
+      "delta_runtime_minus_obp": {
+        "ips": 0.0,
+        "snips": 1.734723475976807e-18,
+        "dm": 1.734723475976807e-18,
+        "dr": 4.231078720360465e-06,
+        "dr_os": 0.0
+      },
+      "support_violations": 194057,
+      "ess_fraction": 0.043322151244570575,
+      "max_weight": 16.11764705882353
+    },
+    {
+      "clip_min": 0.1,
+      "policy": "uniform_random",
+      "causalstream": {
+        "ips": 0.0015322969085189945,
+        "snips": 0.0052098094889645825,
+        "dm": 0.005740239284085921,
+        "dr": 0.005587420359210325
+      },
+      "causalstream_runtime": {
+        "ips": 0.0015322969085189945,
+        "snips": 0.0052098094889645825,
+        "dm": 0.005740239284085921,
+        "dr": 0.0056,
+        "dr_os": 0.005588730984638074
+      },
+      "obp": {
+        "ips": 0.0015322969085189945,
+        "snips": 0.005209809488964585,
+        "dm": 0.005740239284085921,
+        "dr": 0.005587420359210325,
+        "dr_os": 0.005588730984638074
+      },
+      "delta_cs_minus_obp": {
+        "ips": 0.0,
+        "snips": -2.6020852139652106e-18,
+        "dm": 0.0,
+        "dr": 0.0
+      },
+      "delta_runtime_minus_obp": {
+        "ips": 0.0,
+        "snips": -2.6020852139652106e-18,
+        "dm": 0.0,
+        "dr": 1.2579640789675203e-05,
+        "dr_os": 0.0
+      },
+      "support_violations": 194057,
+      "ess_fraction": 0.9999999999999992,
+      "max_weight": 0.2941176470588235
+    },
+    {
+      "clip_min": 0.1,
+      "policy": "empirical_greedy_eps",
+      "causalstream": {
+        "ips": 0.003109759443025988,
+        "snips": 0.011197129064402867,
+        "dm": 0.011897599223798292,
+        "dr": 0.011746684072538965
+      },
+      "causalstream_runtime": {
+        "ips": 0.003109759443025988,
+        "snips": 0.011197129064402867,
+        "dm": 0.011897599223798292,
+        "dr": 0.0117,
+        "dr_os": 0.01185175385957372
+      },
+      "obp": {
+        "ips": 0.003109759443025988,
+        "snips": 0.011197129064402865,
+        "dm": 0.01189759922379829,
+        "dr": 0.011746684072538965,
+        "dr_os": 0.011851753859573717
+      },
+      "delta_cs_minus_obp": {
+        "ips": 0.0,
+        "snips": 1.734723475976807e-18,
+        "dm": 1.734723475976807e-18,
+        "dr": 0.0
+      },
+      "delta_runtime_minus_obp": {
+        "ips": 0.0,
+        "snips": 1.734723475976807e-18,
+        "dm": 1.734723475976807e-18,
+        "dr": -4.668407253896438e-05,
+        "dr_os": 3.469446951953614e-18
+      },
+      "support_violations": 194057,
+      "ess_fraction": 0.043322151244570575,
+      "max_weight": 8.058823529411764
+    }
+  ],
+  "distinction": "These estimators evaluate a target policy from logged bandit feedback (OPE). They are not treatment-effect estimators; DML and causal forests are not substituted here.",
+  "runtime_s": 6.8
+}

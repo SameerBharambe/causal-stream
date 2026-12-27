@@ -11,6 +11,8 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class NativeEvent:
+    """ctypes-friendly telemetry cell matching the C++ event struct layout."""
+
     cell_id: int
     timestamp_ns: int
     signal_score: float
@@ -63,9 +65,11 @@ class NativeSpscQueueBridge:
 
     @property
     def using_native_cpp(self) -> bool:
+        """Return whether the compiled C++ ring is active instead of the Python fallback."""
         return self._handle is not None
 
     def try_push(self, ev: NativeEvent) -> bool:
+        """Attempt to enqueue one event, returning False when the ring is full."""
         if self._lib is not None and self._handle is not None:
             return bool(
                 self._lib.causal_ring_push(
@@ -78,6 +82,7 @@ class NativeSpscQueueBridge:
         return True
 
     def try_pop(self) -> NativeEvent | None:
+        """Dequeue the oldest event, or return None when the ring is empty."""
         if self._lib is not None and self._handle is not None:
             cid = ctypes.c_uint64()
             ts = ctypes.c_uint64()
@@ -98,6 +103,7 @@ class NativeSpscQueueBridge:
         return self._fallback.popleft() if self._fallback else None
 
     def close(self) -> None:
+        """Release the native ring handle and library reference."""
         if self._lib is not None and self._handle is not None:
             self._lib.causal_ring_destroy(self._handle)
             self._handle = None

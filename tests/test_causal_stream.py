@@ -57,7 +57,48 @@ def test_walk_forward_forecasting_and_dml_causal_refutations() -> None:
     est = estimate_dml_cate(x, treat, y, spillover_treatment=spill)
     assert 1.5 < est.ate < 2.5
     assert est.refutation_passed is True
+    assert est.ate_se > 0.0
+    assert est.ate_ci_low < est.ate < est.ate_ci_high
+    assert est.n_clusters == n
     assert uplift_auuc(treat, y, est.cate) > 0.2
+    clusters = np.arange(n) % 25
+    clustered = estimate_dml_cate(
+        x, treat, y, spillover_treatment=spill, cluster_ids=clusters, confidence=0.9
+    )
+    assert clustered.n_clusters == 25
+    assert clustered.ate_se > 0.0
+    assert clustered.ate_ci_low < clustered.ate < clustered.ate_ci_high
+    with pytest.raises(ValueError, match="cluster_ids"):
+        estimate_dml_cate(x, treat, y, cluster_ids=np.arange(3))
+    with pytest.raises(ValueError, match="confidence"):
+        estimate_dml_cate(x, treat, y, confidence=1.5)
+
+
+def test_dml_standard_error_matches_sampling_variability() -> None:
+    rng = np.random.default_rng(2026)
+    ates: list[float] = []
+    ses: list[float] = []
+    cluster_ates: list[float] = []
+    cluster_ses: list[float] = []
+    for rep in range(24):
+        n = 800
+        clusters = np.repeat(np.arange(40), n // 40)
+        shock = rng.normal(0.0, 1.0, size=40)[clusters]
+        x = rng.normal(0.0, 1.0, size=(n, 2)) + 0.5 * shock[:, None]
+        propensity = 1.0 / (1.0 + np.exp(-(0.4 * x[:, 0] + 0.4 * shock)))
+        treat = rng.binomial(1, propensity).astype(float)
+        y = 1.2 * x[:, 0] - 0.4 * x[:, 1] + 1.5 * treat + shock + rng.normal(0.0, 0.5, n)
+        est = estimate_dml_cate(x, treat, y, seed=rep)
+        clustered = estimate_dml_cate(x, treat, y, cluster_ids=clusters, seed=rep)
+        ates.append(est.ate)
+        ses.append(est.ate_se)
+        cluster_ates.append(clustered.ate)
+        cluster_ses.append(clustered.ate_se)
+    ratio = float(np.mean(ses) / np.std(ates, ddof=1))
+    cluster_ratio = float(np.mean(cluster_ses) / np.std(cluster_ates, ddof=1))
+    assert 0.6 < ratio < 1.6
+    assert 0.6 < cluster_ratio < 1.6
+    assert abs(float(np.mean(ates)) - 1.5) < 0.3
 
 
 def test_two_stage_recsys_and_eval_metrics() -> None:

@@ -1,0 +1,28 @@
+{
+  "acquisition_commands": [],
+  "acquisition_status": "not_acquired_terms_and_size_not_pursued",
+  "blocked_reason": "Not pursued within the local budget (terms/size).",
+  "checksums": {
+    "processed": [],
+    "raw": []
+  },
+  "citation": "Zhongxiang Sun et al. 2023. KuaiSAR: A Unified Search And Recommendation Dataset. CIKM 2023.",
+  "commercial_claim_allowed": false,
+  "dataset_id": "kuaisar",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "KuaiSAR terms (see repository)",
+  "license_flag": "Terms/size not pursued within the local budget.",
+  "local_paths": {
+    "processed": [],
+    "raw": []
+  },
+  "name": "KuaiSAR (search and recommendation unified)",
+  "official_page": "https://github.com/xiangyu-mm/KuaiSAR",
+  "publisher": "Kuaishou Technology / KuaiSAR authors",
+  "raw_data_committed": false,
+  "scale": {
+    "interactions": "unknown",
+    "items": "unknown",
+    "users": "unknown"
+  }
+}

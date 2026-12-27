@@ -1,0 +1,19 @@
+{{- $root := . -}}
+{{- range $component, $cfg := dict "customer" .Values.customer "ops" .Values.ops }}
+{{- if and $root.Values.podDisruptionBudget.enabled (gt (int $cfg.replicas) 1) }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "causalstream.fullname" $root }}-{{ $component }}
+  namespace: {{ $root.Release.Namespace }}
+  labels:
+    {{- include "causalstream.labels" $root | nindent 4 }}
+    app.kubernetes.io/component: {{ $component }}
+spec:
+  minAvailable: {{ $root.Values.podDisruptionBudget.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "causalstream.selectorLabels" (dict "root" $root "component" $component) | nindent 6 }}
+---
+{{- end }}
+{{- end }}

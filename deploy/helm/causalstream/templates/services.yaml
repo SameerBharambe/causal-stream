@@ -1,0 +1,21 @@
+{{- $root := . -}}
+{{- range $component, $cfg := dict "customer" .Values.customer "ops" .Values.ops }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "causalstream.fullname" $root }}-{{ $component }}
+  namespace: {{ $root.Release.Namespace }}
+  labels:
+    {{- include "causalstream.labels" $root | nindent 4 }}
+    app.kubernetes.io/component: {{ $component }}
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "causalstream.selectorLabels" (dict "root" $root "component" $component) | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ $cfg.port }}
+      targetPort: http
+      protocol: TCP
+---
+{{- end }}

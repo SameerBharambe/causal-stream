@@ -1,0 +1,223 @@
+{
+  "status": "REAL_CATALOG_METADATA_BENCHMARK",
+  "dataset_id": "movielens-32m-content-metadata",
+  "catalog_items": 87585,
+  "embedding_dim": 19,
+  "queries": 100,
+  "engine_calls": 30,
+  "k": 100,
+  "hardware": "CPU-only cloud sandbox, 4 vCPU, 16 GB RAM, no GPU",
+  "note": "Latency measured single-process on CPU; genre embeddings are real MovieLens-32M metadata, not a trained semantic encoder.",
+  "backends": {
+    "exact_numpy": {
+      "build_seconds": 0.0,
+      "latency_ms": {
+        "p50": 1.8930952500022613,
+        "p95": 1.8930952500022613,
+        "p99": 1.8930952500022613,
+        "mean": 1.8930952500022613,
+        "min": 1.8930952500022613,
+        "max": 1.8930952500022613
+      },
+      "batch_seconds_per_query_ms": 1.8930952500022613,
+      "throughput_qps": 528.2354387603083,
+      "recall_at_k": 1.0,
+      "tie_aware_recall_at_k": 1.0,
+      "top1_agreement": 1.0,
+      "tie_aware_top1_agreement": 1.0
+    },
+    "faiss_flat": {
+      "build_seconds": 0.19261916699997528,
+      "latency_ms": {
+        "p50": 2.532282600000144,
+        "p95": 2.532282600000144,
+        "p99": 2.532282600000144,
+        "mean": 2.532282600000144,
+        "min": 2.532282600000144,
+        "max": 2.532282600000144
+      },
+      "batch_seconds_per_query_ms": 2.532282600000144,
+      "throughput_qps": 394.90063233856404,
+      "recall_at_k": 0.7088,
+      "tie_aware_recall_at_k": 1.0,
+      "top1_agreement": 0.35,
+      "tie_aware_top1_agreement": 1.0,
+      "health": {
+        "backend": "faiss:flat",
+        "n_items": 87585,
+        "dim": 19,
+        "exact": true,
+        "faiss_version": "1.16.1"
+      }
+    },
+    "faiss_hnsw": {
+      "build_seconds": 0.6271975260001454,
+      "latency_ms": {
+        "p50": 0.1757829500002117,
+        "p95": 0.1757829500002117,
+        "p99": 0.1757829500002117,
+        "mean": 0.1757829500002117,
+        "min": 0.1757829500002117,
+        "max": 0.1757829500002117
+      },
+      "batch_seconds_per_query_ms": 0.1757829500002117,
+      "throughput_qps": 5688.833871537573,
+      "recall_at_k": 0.0473,
+      "tie_aware_recall_at_k": 0.1439,
+      "top1_agreement": 0.01,
+      "tie_aware_top1_agreement": 0.08,
+      "health": {
+        "backend": "faiss:hnsw",
+        "n_items": 87585,
+        "dim": 19,
+        "exact": false,
+        "faiss_version": "1.16.1"
+      }
+    },
+    "faiss_ivf": {
+      "build_seconds": 0.8907516250001208,
+      "latency_ms": {
+        "p50": 0.20577938000315044,
+        "p95": 0.20577938000315044,
+        "p99": 0.20577938000315044,
+        "mean": 0.20577938000315044,
+        "min": 0.20577938000315044,
+        "max": 0.20577938000315044
+      },
+      "batch_seconds_per_query_ms": 0.20577938000315044,
+      "throughput_qps": 4859.573393528011,
+      "recall_at_k": 0.5836,
+      "tie_aware_recall_at_k": 0.9192,
+      "top1_agreement": 0.34,
+      "tie_aware_top1_agreement": 0.91,
+      "health": {
+        "backend": "faiss:ivf",
+        "n_items": 87585,
+        "dim": 19,
+        "exact": false,
+        "faiss_version": "1.16.1"
+      }
+    }
+  },
+  "engine": {
+    "exact_numpy": {
+      "engine_init_and_first_call_seconds": 0.7588152200000877,
+      "recommend_latency_ms": {
+        "p50": 646.4008325001487,
+        "p95": 703.4360919500841,
+        "p99": 721.251428960104,
+        "mean": 642.0997888000178,
+        "min": 567.5980840001102,
+        "max": 726.7863619999844
+      },
+      "retrieval_only_latency_ms": {
+        "p50": 420.7039809998605,
+        "p95": 508.075724649916,
+        "p99": 520.563177769991,
+        "mean": 427.6792891666294,
+        "min": 370.6541820001803,
+        "max": 522.754094999982
+      },
+      "cold_start_latency_ms": {
+        "p50": 357.6142864999383,
+        "p95": 381.8313724001655,
+        "p99": 385.09851928022726,
+        "mean": 353.32778250003685,
+        "min": 317.6440669999465,
+        "max": 385.9153060002427
+      },
+      "funnel": {
+        "catalog": 87585,
+        "eligible_catalog": 87585,
+        "source_candidates": 170,
+        "deduped_candidates": 150,
+        "constraints_removed": 0,
+        "after_repetition": 150,
+        "ranked_candidates": 100,
+        "slate": 10
+      },
+      "candidate_sources": [
+        {
+          "source": "two_tower",
+          "candidates": 100,
+          "selected": 6
+        },
+        {
+          "source": "popularity",
+          "candidates": 50,
+          "selected": 4
+        },
+        {
+          "source": "cold_start",
+          "candidates": 20,
+          "selected": 0
+        }
+      ],
+      "peak_rss_mb": 599.4921875
+    },
+    "faiss_hnsw": {
+      "engine_init_and_first_call_seconds": 0.4985610639996594,
+      "recommend_latency_ms": {
+        "p50": 538.5857890000807,
+        "p95": 686.7715358496978,
+        "p99": 729.2576794601155,
+        "mean": 556.4593569666309,
+        "min": 474.2517330000737,
+        "max": 734.7125290002623
+      },
+      "retrieval_only_latency_ms": {
+        "p50": 296.4672679997875,
+        "p95": 358.5639578001292,
+        "p99": 363.3362714199575,
+        "mean": 296.12201926665875,
+        "min": 229.09801900004823,
+        "max": 364.2481769998085
+      },
+      "cold_start_latency_ms": {
+        "p50": 363.1802559998505,
+        "p95": 451.48492210009863,
+        "p99": 451.7992676200447,
+        "mean": 384.68460280000727,
+        "min": 341.02997600029994,
+        "max": 451.8778540000312
+      },
+      "funnel": {
+        "catalog": 87585,
+        "eligible_catalog": 87585,
+        "source_candidates": 170,
+        "deduped_candidates": 150,
+        "constraints_removed": 0,
+        "after_repetition": 150,
+        "ranked_candidates": 100,
+        "slate": 10
+      },
+      "candidate_sources": [
+        {
+          "source": "two_tower",
+          "candidates": 100,
+          "selected": 6
+        },
+        {
+          "source": "popularity",
+          "candidates": 50,
+          "selected": 4
+        },
+        {
+          "source": "cold_start",
+          "candidates": 20,
+          "selected": 0
+        }
+      ],
+      "peak_rss_mb": 599.4921875
+    }
+  },
+  "tie_diagnostics": {
+    "unique_embedding_rows": 1798,
+    "catalog_items": 87585,
+    "mean_tie_group_at_kth_score": 651.77,
+    "max_tie_group_at_kth_score": 12443,
+    "note": "Tie group = catalog items with exact cosine score >= kth-highest score - 1e-5."
+  },
+  "runtime_s": 76.0,
+  "peak_rss_mb": 599.4921875
+}

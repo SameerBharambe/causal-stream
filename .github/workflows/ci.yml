@@ -1,10 +1,11 @@
-name: CausalStream CI & C++20 Verification
+name: CausalStream CI
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,61 +16,189 @@ concurrency:
 
 jobs:
   lint-and-sast:
-    name: Lint, Format & SAST
+    name: Lint, Types, Lock & SAST
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: true
       - run: uv python install 3.12
-      - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
+      - name: Verify lockfile is current
+        run: uv lock --check
+      - name: Sync locked lint environment (dev + PostgreSQL driver)
+        run: uv sync --frozen --extra dev --extra postgres
       - name: Ruff lint check
-        run: uv run ruff check src tests benchmarks
+        run: uv run --frozen ruff check src tests benchmarks
       - name: Ruff format check
-        run: uv run ruff format --check src tests benchmarks
+        run: uv run --frozen ruff format --check src tests benchmarks
+      - name: Mypy type check
+        run: uv run --frozen mypy src/causal_stream
       - name: Shift-left SAST (Bandit)
-        run: uv run bandit -r src/ -ll
+        run: uv run --frozen bandit -r src/ -ll
 
   python-tests-and-bench:
-    name: Python Tests & Decision Benchmarks
+    name: Python Tests & Benchmarks (CPU)
     needs: lint-and-sast
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v6
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: true
       - run: uv python install 3.12
-      - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
+      - name: Sync locked test environment (dev + PostgreSQL driver)
+        run: uv sync --frozen --extra dev --extra postgres
       - name: Install CPU PyTorch for Two-Tower MMoE verification
-        run: uv pip install --index-url https://download.pytorch.org/whl/cpu torch
-      - name: Pytest suite with coverage
-        run: uv run pytest -v --cov=causal_stream --cov-report=term-missing
+        run: uv pip install --python .venv/bin/python --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Install pinned test-only pgserver for embedded PostgreSQL tests
+        run: uv pip install --python .venv/bin/python pgserver==0.1.4
+      - name: Pytest suite with coverage gate (85%, embedded PostgreSQL)
+        env:
+          CAUSALSTREAM_TEST_POSTGRES_EMBEDDED: "1"
+        run: uv run --no-sync pytest -q --cov=causal_stream --cov-report=term-missing
       - name: Run streaming causal, OPE & 10K RecSys benchmark
-        run: uv run python benchmarks/run_bench.py
+        run: uv run --no-sync python benchmarks/run_bench.py
+      - name: Synthetic public-eval smoke (CPU-safe default)
+        run: |
+          uv run --no-sync python benchmarks/run_recsys_public_eval.py \
+            --dataset synthetic --max-rows 4000 --seed 7 --n-bootstrap 25 \
+            --json-out /tmp/recsys-synthetic.json
+          uv run --no-sync python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("/tmp/recsys-synthetic.json").read_text())
+          assert data["status"] == "SYNTHETIC"
+          assert data["seed"] == 7
+          assert "metrics" in data and len(data["metrics"]) == 5
+          print("synthetic benchmark schema OK")
+          PY
+      - name: Verify frozen benchmark artifacts
+        run: uv run --no-sync python research/benchmarks/verify_artifacts.py
+
+  frontends:
+    name: Studio & Ops Frontends (typecheck + build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            frontend-ops/package-lock.json
+      - name: Studio install, typecheck, build, design check
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          node scripts/design-check.mjs
+      - name: Ops install, typecheck, build
+        working-directory: frontend-ops
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
 
   cpp20-sanitizers-and-bench:
-    name: C++20 Lock-Free Ring (ASan/UBSan + Release Bench)
+    name: C++20 Lock-Free Ring (ASan/UBSan + Release)
     needs: lint-and-sast
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
-      - name: Build & verify under ASan + UBSan
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Configure, build and test under ASan + UBSan
         run: |
           cmake -S cpp_engine -B build-asan -DENABLE_SANITIZERS=ON
           cmake --build build-asan -j
-          ./build-asan/bench_ring
-      - name: Build Release (-O3), verify C++/Python bridge & measure contention
+          ctest --test-dir build-asan --output-on-failure
+          ASAN_OPTIONS=detect_leaks=0 ./build-asan/test_ring
+          ASAN_OPTIONS=detect_leaks=0 ./build-asan/bench_ring
+      - name: Build Release (-O3), run tests, verify C++/Python bridge
         run: |
           cmake -S cpp_engine -B build-rel -DCMAKE_BUILD_TYPE=Release
           cmake --build build-rel -j
+          ctest --test-dir build-rel --output-on-failure
+          ./build-rel/test_ring
           ./build-rel/bench_ring
-          python3 -c "
-          import os, sys
-          sys.path.insert(0, 'src')
+          python3 - <<'PY'
+          import sys
+
+          sys.path.insert(0, "src")
           from causal_stream.native_ring import NativeEvent, NativeSpscQueueBridge
-          b = NativeSpscQueueBridge()
-          assert b.using_native_cpp, 'Expected compiled libcausal_ring_c.so'
-          assert b.try_push(NativeEvent(7, 999, 0.9, 0.3))
-          out = b.try_pop()
+
+          bridge = NativeSpscQueueBridge()
+          assert bridge.using_native_cpp, "Expected compiled libcausal_ring_c.so"
+          assert bridge.try_push(NativeEvent(7, 999, 0.9, 0.3))
+          out = bridge.try_pop()
           assert out is not None and out.cell_id == 7
-          b.close()
-          print('C++20 ctypes shared library verified OK')
-          "
+          bridge.close()
+          print("C++20 ctypes shared library verified OK")
+          PY
+
+  deploy-config:
+    name: Helm & Terraform validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+        with:
+          version: v3.16.4
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.9.8"
+      - name: Lint and render chart
+        run: |
+          helm lint deploy/helm/causalstream
+          helm template causalstream deploy/helm/causalstream > /tmp/causalstream-rendered.yaml
+          wc -l /tmp/causalstream-rendered.yaml
+      - name: Format check and validate Terraform
+        run: |
+          terraform fmt -check -recursive deploy/terraform
+          terraform -chdir=deploy/terraform init -backend=false -input=false
+          terraform -chdir=deploy/terraform validate
+
+  docker-image:
+    name: Docker Image Build & Import Smoke
+    needs: lint-and-sast
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build API image
+        run: docker build -t causalstream:ci .
+      - name: Verify container builds both apps and loads the native C++ bridge
+        run: |
+          docker run --rm -i causalstream:ci python - <<'PY'
+          from causal_stream.api import build_customer_app
+          from causal_stream.internal_api import build_ops_app
+          from causal_stream.native_ring import NativeSpscQueueBridge
+
+          build_customer_app(bootstrap_env=False)
+          build_ops_app(ops_api_key="ci-ops-key-123", bootstrap_env=False)
+          bridge = NativeSpscQueueBridge()
+          assert bridge.using_native_cpp, "Expected compiled libcausal_ring_c.so"
+          bridge.close()
+          print("container import and native bridge OK")
+          PY

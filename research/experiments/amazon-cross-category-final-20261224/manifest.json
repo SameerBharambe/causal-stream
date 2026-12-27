@@ -1,0 +1,108 @@
+{
+  "code_sha256": {
+    "research/benchmarks/csbench/engine_bridge.py": "5ad59e7ff5b22c6797f667cbfc078c0c59e9443760c038e1301a5eec61fcbd04",
+    "research/benchmarks/csbench/lock.py": "1239d092e1b84c0782f8874f038238b9b9c9faefb84b9a645957f5ff654023b6",
+    "research/benchmarks/csbench/metrics.py": "5352beb4da40f185de76c50b5bc03c78b3e7a62db68f6d0e5a5a6e3265b03d74",
+    "research/benchmarks/csbench/stats.py": "3a7d2047c23fb469a6b7d0b60db333f6b8b93736cdc6319bb9eda9d4fc810d9b",
+    "research/benchmarks/run_cross_category.py": "2a3c6edde13da7939d1d5536921844fc8e04004ed6ea8ea81a932447f222b321",
+    "src/causal_stream/recommendation.py": "474cf19256fc29b95b5f7714af0e279e6af13df085b4c98f19e415257904d5f5"
+  },
+  "commands": {
+    "run": ".venv/bin/python research/benchmarks/run_cross_category.py --stage final"
+  },
+  "config": {
+    "k": 10,
+    "min_train_support": 5,
+    "n_negatives": 99,
+    "ridge_alpha": 5.0,
+    "source_scaler": {
+      "mean": [
+        1.0,
+        4.55239466021767,
+        2.1074524108461907,
+        3.2223920724356923,
+        3.438797401451851
+      ],
+      "median": [
+        1.0,
+        4.800000190734863,
+        1.3862943611198906,
+        3.2148677881505927,
+        3.4657359027997265
+      ],
+      "std": [
+        1.0,
+        0.6956320727356311,
+        1.725735047187925,
+        0.7101539974666556,
+        0.7372034358943891
+      ]
+    },
+    "stage": "final"
+  },
+  "created_at": "2026-12-24T06:07:44.998985+00:00",
+  "dataset": {
+    "files_sha256": {
+      "digital-music_content": "a5934b645350b32a9e257a3a1e33fd4917768249e6c0f1ca9cae4446b29d2c82",
+      "digital-music_interactions": "eb37766cf683b2f06a5b9a46ae076cbef51086b93cc297b79a9a3efa81aa7022",
+      "gift-cards_content": "b165325c1af8a7d3584f0ec709d1a2eec6bb361e84dfa078f8f77f2d191ca49a",
+      "gift-cards_interactions": "1f2c76d30a211c5ff0ac2481e957bfda624a50a950a091b644c746ef6c596e0f",
+      "magazine-subscriptions_content": "55e869a8140b0bcda386820f1a42fa7aee3d4ddc0763d3d1cdaa71cb8952ff01",
+      "magazine-subscriptions_interactions": "61f6b898f8d26122bd1233550962d6a26cf724b299e0c09a694c6fe12cf920db"
+    },
+    "id": "amazon-reviews-2023-cross-category",
+    "license": "Amazon Reviews 2023: no explicit license in README; research terms only, no commercial claims",
+    "source": "digital-music",
+    "targets": [
+      "gift-cards",
+      "magazine-subscriptions"
+    ]
+  },
+  "environment": {
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "memory_total_kb": 8126620,
+    "numpy": "2.5.5",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "pyarrow": "27.0.0",
+    "python": "3.12.3",
+    "torch": "2.16.0+cpu",
+    "yaml": "6.0.5"
+  },
+  "experiment_id": "amazon-cross-category-final-20261224",
+  "git": {
+    "branch": "freebuff/f3a691ddde0f7b623df581ce",
+    "commit": "21ead0a451691b83f379e683c47df5461321b338",
+    "dirty": true
+  },
+  "manifest_version": 1,
+  "notes": [
+    "Final test is consumed once through research/manifests/final_test_ledger.json."
+  ],
+  "protocol": {
+    "candidate_policy": "test truth + 99 unseen target negatives per user (shared)",
+    "cohort_limit": 300,
+    "cohort_seed": 7,
+    "family": "cross_domain_transfer",
+    "id": "amazon-cross-category-zeroshot-v1",
+    "k": 10,
+    "seeds": [
+      7,
+      13,
+      42
+    ]
+  },
+  "seeds": [
+    7,
+    13,
+    42
+  ],
+  "split": {
+    "cohorts": {
+      "gift-cards": 25,
+      "magazine-subscriptions": 66
+    },
+    "sha256": "b8922b422e1b37c431e11bd31846165a29cb50432046fccd332a60d4bda5d863"
+  }
+}

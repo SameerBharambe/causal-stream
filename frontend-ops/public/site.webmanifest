@@ -1,0 +1,14 @@
+{
+  "name": "CausalStream Ops",
+  "short_name": "CausalStream Ops",
+  "description": "Internal control plane for tenants, streams, incidents and audit.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#091116",
+  "theme_color": "#091116",
+  "icons": [
+    { "src": "/app-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/app-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/app-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "acquisition_commands": [],
+  "acquisition_status": "blocked_http_403_and_terms",
+  "blocked_reason": "Download returned HTTP 403 and the dataset requires accepting Yelp's license/usage terms.",
+  "checksums": {
+    "processed": [],
+    "raw": []
+  },
+  "citation": "Yelp Open Dataset, https://www.yelp.com/dataset",
+  "commercial_claim_allowed": false,
+  "dataset_id": "yelp-open-dataset",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "Yelp Dataset License Agreement / academic and research terms",
+  "license_flag": "Yelp academic/usage terms and automated download returned HTTP 403; not pursued.",
+  "local_paths": {
+    "processed": [],
+    "raw": []
+  },
+  "name": "Yelp Open Dataset / Yelp Dataset Challenge",
+  "official_page": "https://www.yelp.com/dataset",
+  "publisher": "Yelp Inc.",
+  "raw_data_committed": false,
+  "scale": {
+    "interactions": "unknown",
+    "items": "unknown",
+    "users": "unknown"
+  }
+}

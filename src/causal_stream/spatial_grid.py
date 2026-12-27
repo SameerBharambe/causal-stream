@@ -8,7 +8,7 @@ from collections.abc import Iterable
 import numpy as np
 
 try:
-    import h3 as _h3  # type: ignore
+    import h3 as _h3
 except ImportError:  # pragma: no cover - optional extra
     _h3 = None
 

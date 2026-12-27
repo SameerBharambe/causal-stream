@@ -1,0 +1,621 @@
+{
+  "artifact_sha256_pre_lock": "2e60f0f45346a2c7cb9d4e8c200cf3a6f78178ae1b05fb2040ca415897e259b5",
+  "benchmark_family": "off_policy_evaluation",
+  "dataset_files": {
+    "bts_men": "research/cache/processed/obd_bts_men.npz",
+    "bts_men_sha256": "54aaf2253703f5578642645453f6955e9d693058fc835ae963d5d990177d82ae",
+    "random_men": "research/cache/processed/obd_random_men.npz",
+    "random_men_sha256": "7ede858bd1ea536eebf648dfd7a1585a2e2e7ee043d0d75a548acc4551bcd019"
+  },
+  "dataset_id": "open-bandit-dataset-men-v1",
+  "dataset_sha256": "8fded9a3b6ad3515e3549348cc7a0486c8a48540120471169415e465f0e523f5",
+  "experiment_id": "open-bandit-men-final-20261224",
+  "final_test_lock": {
+    "artifact_sha256": "2e60f0f45346a2c7cb9d4e8c200cf3a6f78178ae1b05fb2040ca415897e259b5",
+    "entry_hash": "2b426bd71eafda9c418624f2580fbf16a5cd2d979ff8d34a068b375c206e0f6d",
+    "key": "aeeab93fcb2c8d6d7466d6678eaee5cb948c308a1a420bff6a45b580399457ab",
+    "registry": "research/manifests/final_test_ledger.json",
+    "sequence": 3
+  },
+  "limitations": [
+    "Target policies are research policies with known stochastic propensities; they are not claims about production ZOZOTOWN policies.",
+    "The reward model is a context-free position-action smoothed click rate; contextual DR/DRos was not evaluated.",
+    "Only the men campaign is used; results do not generalize to the all or women campaigns.",
+    "The BTS on-policy CTR is descriptive and is not ground truth for the empirical target policy.",
+    "Impression-cluster and day-block intervals rely on exchangeability of clusters; 4 evaluation days are a very coarse temporal check.",
+    "OPE validity requires positivity and unconfoundedness for the behavior log; diagnostics are reported but cannot prove those assumptions.",
+    "Open Bandit Dataset terms (CC BY 4.0 per the paper; cite Saito et al. 2020) apply."
+  ],
+  "protocol_id": "obd-men-offpolicy-v1",
+  "results": {
+    "data": {
+      "actions_per_position": 34,
+      "behavior_policy": "random/men",
+      "behavior_propensity_unique": [
+        0.029411764815449715
+      ],
+      "bts_on_policy_reference": {
+        "ctr_by_position": [
+          0.007000735490859361,
+          0.006951729341181213,
+          0.006036308291008975
+        ],
+        "eval_days": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "macro_ctr": 0.0066629243743498495,
+        "note": "Descriptive on-policy CTR of the separate BTS log; not ground truth for the target policies below.",
+        "policy": "bts/men",
+        "rows_by_position": [
+          773633,
+          774052,
+          773983
+        ]
+      },
+      "clicks_eval": 1310,
+      "eval_days": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "eval_impressions": 74476,
+      "eval_rows": 258892,
+      "observed_ctr_eval": 0.005060025029742132,
+      "reward_model": "Beta(1,1)-smoothed position-action click rate fit on days 0-2 (no context)",
+      "reward_model_train_clicks": [
+        371,
+        335,
+        305
+      ],
+      "reward_model_train_rows": [
+        64670,
+        64697,
+        64690
+      ],
+      "rows_total": 452949,
+      "support_floor": 0.01,
+      "support_violations": 0,
+      "train_days": [
+        0,
+        1,
+        2
+      ]
+    },
+    "policies": {
+      "empirical_greedy_eps": {
+        "cluster_bootstrap_95ci_macro": {
+          "dm": {
+            "bootstrap_mean": 0.011897641534483971,
+            "ci_high": 0.011897641534483971,
+            "ci_low": 0.011897641534483966,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          },
+          "dr": {
+            "bootstrap_mean": 0.006033698995468479,
+            "ci_high": 0.007426183518225854,
+            "ci_low": 0.004564483872788482,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          },
+          "dros": {
+            "bootstrap_mean": 0.011721041325957868,
+            "ci_high": 0.011777855026191204,
+            "ci_low": 0.011661415058653816,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          },
+          "ips": {
+            "bootstrap_mean": 0.005841964797126658,
+            "ci_high": 0.007230018558761054,
+            "ci_low": 0.004398521332046972,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          },
+          "snips": {
+            "bootstrap_mean": 0.00593390350252261,
+            "ci_high": 0.007335923151983548,
+            "ci_low": 0.004464115665630087,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          },
+          "switch": {
+            "bootstrap_mean": 0.011796387015332406,
+            "ci_high": 0.011851012136574208,
+            "ci_low": 0.011741937264763459,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          }
+        },
+        "day_block_sensitivity": {
+          "dm": {
+            "days": 4,
+            "max": 0.01189764153448397,
+            "min": 0.01189764153448397,
+            "per_day_macro": [
+              0.01189764153448397,
+              0.01189764153448397,
+              0.01189764153448397,
+              0.01189764153448397
+            ]
+          },
+          "dr": {
+            "days": 4,
+            "max": 0.008056522199231711,
+            "min": 0.005124330892130795,
+            "per_day_macro": [
+              0.005299742511587584,
+              0.005124330892130795,
+              0.008056522199231711,
+              0.005827690111709482
+            ]
+          },
+          "dros": {
+            "days": 4,
+            "max": 0.012049537966500939,
+            "min": 0.011513207854777443,
+            "per_day_macro": [
+              0.011513207854777443,
+              0.011770640314234847,
+              0.011561789626462447,
+              0.012049537966500939
+            ]
+          },
+          "ips": {
+            "days": 4,
+            "max": 0.008341520120750711,
+            "min": 0.004656363747754431,
+            "per_day_macro": [
+              0.004914122072509217,
+              0.004656363747754431,
+              0.008341520120750711,
+              0.0056635366703576065
+            ]
+          },
+          "snips": {
+            "days": 4,
+            "max": 0.008380905886990057,
+            "min": 0.004810013625826875,
+            "per_day_macro": [
+              0.004972484088902194,
+              0.004810013625826875,
+              0.008380905886990057,
+              0.005651426341465662
+            ]
+          },
+          "switch": {
+            "days": 4,
+            "max": 0.012133363600346789,
+            "min": 0.01159474737077871,
+            "per_day_macro": [
+              0.01159474737077871,
+              0.011859012113710937,
+              0.011607307095622571,
+              0.012133363600346789
+            ]
+          }
+        },
+        "ess_fraction_macro": 0.04468257051435859,
+        "max_weight_macro": 27.399999897927046,
+        "point_estimates": {
+          "macro_average": {
+            "dm": 0.011897641534483968,
+            "dr": 0.006038779030241634,
+            "dros": 0.011722966411421733,
+            "ips": 0.005845128444142988,
+            "snips": 0.005984567337019001,
+            "switch": 0.011798277710372045
+          },
+          "per_position": {
+            "position_1": {
+              "behavior_probability_max": 0.029411764815449715,
+              "behavior_probability_min": 0.029411764815449715,
+              "ess": 3693.7993053717933,
+              "ess_fraction": 0.0428187154310133,
+              "estimates": {
+                "dm": 0.011918532880216905,
+                "dr": 0.00794949990211596,
+                "dros": 0.011655713215046944,
+                "ips": 0.0070131917296060945,
+                "snips": 0.007546764994985455,
+                "switch": 0.011704214135749659
+              },
+              "fraction_weight_gt_switch_threshold": 0.026812417406626016,
+              "max_weight": 27.399999897927046,
+              "min_weight": 0.19999999925494194,
+              "rows": 86266,
+              "support_violations": 0,
+              "target_probability_max": 0.8058823529411765,
+              "target_probability_min": 0.0058823529411764705
+            },
+            "position_2": {
+              "behavior_probability_max": 0.029411764815449715,
+              "behavior_probability_min": 0.029411764815449715,
+              "ess": 3913.4559652980975,
+              "ess_fraction": 0.04534133500131035,
+              "estimates": {
+                "dm": 0.01078437613224203,
+                "dr": 0.005734884451637129,
+                "dros": 0.010674239917095235,
+                "ips": 0.005786052741129056,
+                "snips": 0.005763455950070053,
+                "switch": 0.010739851570355485
+              },
+              "fraction_weight_gt_switch_threshold": 0.029555908285154846,
+              "max_weight": 27.399999897927046,
+              "min_weight": 0.19999999925494194,
+              "rows": 86311,
+              "support_violations": 0,
+              "target_probability_max": 0.8058823529411765,
+              "target_probability_min": 0.0058823529411764705
+            },
+            "position_3": {
+              "behavior_probability_max": 0.029411764815449715,
+              "behavior_probability_min": 0.029411764815449715,
+              "ess": 3960.7934687745674,
+              "ess_fraction": 0.0458876611107521,
+              "estimates": {
+                "dm": 0.01299001559099297,
+                "dr": 0.004431952736971812,
+                "dros": 0.012838946102123022,
+                "ips": 0.004736140861693812,
+                "snips": 0.004643481066001495,
+                "switch": 0.012950767425010992
+              },
+              "fraction_weight_gt_switch_threshold": 0.030145397671320164,
+              "max_weight": 27.399999897927046,
+              "min_weight": 0.19999999925494194,
+              "rows": 86315,
+              "support_violations": 0,
+              "target_probability_max": 0.8058823529411765,
+              "target_probability_min": 0.0058823529411764705
+            }
+          }
+        }
+      },
+      "uniform_random": {
+        "cluster_bootstrap_95ci_macro": {
+          "dm": {
+            "bootstrap_mean": 0.0057402982569376305,
+            "ci_high": 0.005740298256937632,
+            "ci_low": 0.005740298256937631,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          },
+          "dr": {
+            "bootstrap_mean": 0.0050237085801628865,
+            "ci_high": 0.005297368827856556,
+            "ci_low": 0.004743065041838963,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          },
+          "dros": {
+            "bootstrap_mean": 0.0050888530957920765,
+            "ci_high": 0.005337635139318464,
+            "ci_low": 0.004833722606233886,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          },
+          "ips": {
+            "bootstrap_mean": 0.005050268223316508,
+            "ci_high": 0.005326035616356717,
+            "ci_low": 0.004769579791202506,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          },
+          "snips": {
+            "bootstrap_mean": 0.005050268242130222,
+            "ci_high": 0.005326035636197746,
+            "ci_low": 0.004769579808970576,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          },
+          "switch": {
+            "bootstrap_mean": 0.0050237085801628865,
+            "ci_high": 0.005297368827856556,
+            "ci_low": 0.004743065041838963,
+            "resamples": 400,
+            "seed": 20261224,
+            "unit": "impression (timestamp) cluster bootstrap, joint across positions, macro average"
+          }
+        },
+        "day_block_sensitivity": {
+          "dm": {
+            "days": 4,
+            "max": 0.005740298256937632,
+            "min": 0.005740298256937632,
+            "per_day_macro": [
+              0.005740298256937632,
+              0.005740298256937632,
+              0.005740298256937632,
+              0.005740298256937632
+            ]
+          },
+          "dr": {
+            "days": 4,
+            "max": 0.006688774517323366,
+            "min": 0.003996082735521157,
+            "per_day_macro": [
+              0.003996082735521157,
+              0.0053013598676133365,
+              0.004159035372981348,
+              0.006688774517323366
+            ]
+          },
+          "dros": {
+            "days": 4,
+            "max": 0.00660254940332687,
+            "min": 0.004154647781848653,
+            "per_day_macro": [
+              0.004154647781848653,
+              0.005341263357281633,
+              0.004302786543276438,
+              0.00660254940332687
+            ]
+          },
+          "ips": {
+            "days": 4,
+            "max": 0.0067305857440521375,
+            "min": 0.004019474477820123,
+            "per_day_macro": [
+              0.004019474477820123,
+              0.005303142729324865,
+              0.0042016004508750055,
+              0.0067305857440521375
+            ]
+          },
+          "snips": {
+            "days": 4,
+            "max": 0.006730585769125524,
+            "min": 0.004019474492793832,
+            "per_day_macro": [
+              0.004019474492793832,
+              0.005303142749080611,
+              0.004201600466527187,
+              0.006730585769125524
+            ]
+          },
+          "switch": {
+            "days": 4,
+            "max": 0.006688774517323366,
+            "min": 0.003996082735521157,
+            "per_day_macro": [
+              0.003996082735521157,
+              0.0053013598676133365,
+              0.004159035372981348,
+              0.006688774517323366
+            ]
+          }
+        },
+        "ess_fraction_macro": 1.0,
+        "estimate_minus_on_policy": {
+          "dr": -2.676005504741695e-05,
+          "dros": 3.751447200052438e-05,
+          "ips": -1.8850113310542316e-11,
+          "snips": -8.673617379884035e-19,
+          "switch": -2.676005504741695e-05
+        },
+        "max_weight_macro": 0.9999999962747097,
+        "on_policy_macro_ctr": 0.005060038509668849,
+        "point_estimates": {
+          "macro_average": {
+            "dm": 0.005740298256937632,
+            "dr": 0.005033278454621432,
+            "dros": 0.005097552981669373,
+            "ips": 0.005060038490818736,
+            "snips": 0.005060038509668848,
+            "switch": 0.005033278454621432
+          },
+          "per_position": {
+            "position_1": {
+              "behavior_probability_max": 0.029411764815449715,
+              "behavior_probability_min": 0.029411764815449715,
+              "ess": 86266.0,
+              "ess_fraction": 1.0,
+              "estimates": {
+                "dm": 0.0062916347221020855,
+                "dr": 0.00508300763357485,
+                "dros": 0.005192882822696749,
+                "ips": 0.005112095128522789,
+                "snips": 0.005112095147566828,
+                "switch": 0.00508300763357485
+              },
+              "fraction_weight_gt_switch_threshold": 0.0,
+              "max_weight": 0.9999999962747097,
+              "min_weight": 0.9999999962747097,
+              "rows": 86266,
+              "support_violations": 0,
+              "target_probability_max": 0.029411764705882353,
+              "target_probability_min": 0.029411764705882353
+            },
+            "position_2": {
+              "behavior_probability_max": 0.029411764815449715,
+              "behavior_probability_min": 0.029411764815449715,
+              "ess": 86311.0,
+              "ess_fraction": 1.0,
+              "estimates": {
+                "dm": 0.005680674631059384,
+                "dr": 0.005275388788096796,
+                "dros": 0.005312232955389293,
+                "ips": 0.005294805972559029,
+                "snips": 0.005294805992283718,
+                "switch": 0.005275388788096796
+              },
+              "fraction_weight_gt_switch_threshold": 0.0,
+              "max_weight": 0.9999999962747097,
+              "min_weight": 0.9999999962747097,
+              "rows": 86311,
+              "support_violations": 0,
+              "target_probability_max": 0.029411764705882353,
+              "target_probability_min": 0.029411764705882353
+            },
+            "position_3": {
+              "behavior_probability_max": 0.029411764815449715,
+              "behavior_probability_min": 0.029411764815449715,
+              "ess": 86315.0,
+              "ess_fraction": 1.0,
+              "estimates": {
+                "dm": 0.005248585417651427,
+                "dr": 0.004741438942192649,
+                "dros": 0.0047875431669220795,
+                "ips": 0.004773214371374389,
+                "snips": 0.004773214389155999,
+                "switch": 0.004741438942192649
+              },
+              "fraction_weight_gt_switch_threshold": 0.0,
+              "max_weight": 0.9999999962747097,
+              "min_weight": 0.9999999962747097,
+              "rows": 86315,
+              "support_violations": 0,
+              "target_probability_max": 0.029411764705882353,
+              "target_probability_min": 0.029411764705882353
+            }
+          }
+        }
+      }
+    },
+    "split_sha256": "ef62e5ff47f2af960a716e854af07a32364c403fc66dfebf525e907f20447720",
+    "target_policies": {
+      "empirical_greedy_eps": {
+        "best_action_by_position": {
+          "position_1": 23,
+          "position_2": 27,
+          "position_3": 31
+        },
+        "epsilon": 0.2,
+        "smoothed_click_rate_table": [
+          [
+            0.009174311926605505,
+            0.006564551422319475,
+            0.008977556109725686,
+            0.003707627118644068,
+            0.006197183098591549,
+            0.0032876712328767125,
+            0.011247443762781187,
+            0.005504587155963303,
+            0.002857142857142857,
+            0.00399800099950025,
+            0.004532577903682719,
+            0.004739336492890996,
+            0.007202216066481994,
+            0.005970149253731343,
+            0.00522344747533372,
+            0.0025471217524197657,
+            0.008319467554076539,
+            0.010406811731315043,
+            0.007206208425720621,
+            0.004543160020191822,
+            0.006528835690968444,
+            0.005744125326370757,
+            0.0018075011296882061,
+            0.013325257419745608,
+            0.0055,
+            0.0041797283176593526,
+            0.007359705611775529,
+            0.012244897959183673,
+            0.0028768699654775605,
+            0.006221719457013574,
+            0.003791982665222102,
+            0.011134676564156946,
+            0.007149666348903718,
+            0.003844041735310269
+          ],
+          [
+            0.0050200803212851405,
+            0.002531645569620253,
+            0.002818489289740699,
+            0.00676730869338886,
+            0.0036515388628064684,
+            0.009085746734809767,
+            0.006042296072507553,
+            0.005777563793933558,
+            0.004931506849315068,
+            0.003767491926803014,
+            0.008210180623973728,
+            0.006134969325153374,
+            0.0011031439602868175,
+            0.0070838252656434475,
+            0.01166747690811862,
+            0.004726890756302521,
+            0.0014756517461878996,
+            0.005891016200294551,
+            0.0031746031746031746,
+            0.008726899383983572,
+            0.00641025641025641,
+            0.008638211382113821,
+            0.011800923550538737,
+            0.004496908375491849,
+            0.005136986301369863,
+            0.0023992322456813818,
+            0.005169442848937392,
+            0.012060301507537688,
+            0.006694129763130793,
+            0.004455445544554455,
+            0.004177545691906005,
+            0.007688083470620538,
+            0.0021645021645021645,
+            0.0032626427406199023
+          ],
+          [
+            0.004366812227074236,
+            0.0034522439585730723,
+            0.006010171058714748,
+            0.005738132498695879,
+            0.0022766078542970974,
+            0.00625,
+            0.0030534351145038168,
+            0.005456349206349206,
+            0.006087437742114001,
+            0.006082108464267613,
+            0.004990642545227698,
+            0.004766444232602479,
+            0.013326499231163505,
+            0.010259179265658747,
+            0.006060606060606061,
+            0.003852504127682994,
+            0.0010309278350515464,
+            0.0032275416890801506,
+            0.004364694471387003,
+            0.004087889626980072,
+            0.004617752693689072,
+            0.00506842372022301,
+            0.0077279752704791345,
+            0.007238883143743537,
+            0.004221635883905013,
+            0.007522567703109328,
+            0.0032310177705977385,
+            0.005453644025780862,
+            0.00267379679144385,
+            0.002730748225013654,
+            0.0036382536382536385,
+            0.014925373134328358,
+            0.002587991718426501,
+            0.002073613271124935
+          ]
+        ]
+      },
+      "uniform_random": "pi_e(a|pos) = 1/34 for all actions and positions"
+    }
+  },
+  "runtime_s": 10.0,
+  "seeds": [
+    20261224
+  ],
+  "stage": "final_test",
+  "status": "REAL_DATA"
+}

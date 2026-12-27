@@ -1,0 +1,28 @@
+{
+  "acquisition_commands": [],
+  "acquisition_status": "blocked_license_acceptance_required",
+  "blocked_reason": "Requires accepting the Microsoft Research License; accounts/agreements cannot be accepted on the user's behalf.",
+  "checksums": {
+    "processed": [],
+    "raw": []
+  },
+  "citation": "Fangzhao Wu et al. 2020. MIND: A Large-scale Dataset for News Recommendation. ACL 2020.",
+  "commercial_claim_allowed": false,
+  "dataset_id": "mind-news-recommendation",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "Microsoft Research License Terms (requires explicit acceptance)",
+  "license_flag": "MSR license requires acceptance by the user; not bypassed. The GitHub page links an unofficial Hugging Face mirror which was not used.",
+  "local_paths": {
+    "processed": [],
+    "raw": []
+  },
+  "name": "MIND (Microsoft News Dataset)",
+  "official_page": "https://msnews.github.io/",
+  "publisher": "Microsoft Research",
+  "raw_data_committed": false,
+  "scale": {
+    "interactions": "unknown",
+    "items": "unknown",
+    "users": "unknown"
+  }
+}

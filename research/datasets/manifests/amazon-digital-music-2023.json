@@ -1,0 +1,65 @@
+{
+  "acquisition_commands": [
+    "# Files Amazon_Digital_Music.jsonl and Amazon_meta_Digital_Music.jsonl downloaded from Hugging Face McAuley-Lab/Amazon-Reviews-2023",
+    ".venv/bin/python research/datasets/scripts/prepare_datasets.py --only amazon"
+  ],
+  "acquisition_status": "acquired_processed",
+  "blocked_reason": null,
+  "checksums": {
+    "processed": [
+      {
+        "bytes": 24296832,
+        "exists": true,
+        "path": "research/cache/processed/amazon-digital-music-2023.npz",
+        "sha256": "eb37766cf683b2f06a5b9a46ae076cbef51086b93cc297b79a9a3efa81aa7022"
+      },
+      {
+        "bytes": 10225625,
+        "exists": true,
+        "path": "research/cache/processed/amazon-digital-music-2023_content.npz",
+        "sha256": "a5934b645350b32a9e257a3a1e33fd4917768249e6c0f1ca9cae4446b29d2c82"
+      }
+    ],
+    "raw": [
+      {
+        "bytes": 78823304,
+        "exists": true,
+        "path": "research/cache/raw/Amazon_Digital_Music.jsonl",
+        "sha256": "9ac137137e55e34fce290670fdf44acee5afa2ffae541f4f3b366a835930a7c3"
+      },
+      {
+        "bytes": 67097002,
+        "exists": true,
+        "path": "research/cache/raw/Amazon_meta_Digital_Music.jsonl",
+        "sha256": "7f5387e99b70631d919c87005269c555e8886ae9a60c4c59a9b6ed7881acbbec"
+      }
+    ]
+  },
+  "citation": "Yupeng Hou, Jiacheng Li, Zhankui He, An Yan, Xiaming Chen, Julian McAuley. 2024. Bridging Language and Items for Retrieval and Recommendation. arXiv:2403.03952.",
+  "commercial_claim_allowed": false,
+  "dataset_id": "amazon-digital-music-2023",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "No explicit license field in the Amazon Reviews 2023 README/dataset card at acquisition time",
+  "license_flag": "No explicit license in README/dataset card; research terms only; no commercial claims.",
+  "local_paths": {
+    "processed": [
+      "research/cache/processed/amazon-digital-music-2023.npz",
+      "research/cache/processed/amazon-digital-music-2023_content.npz",
+      "research/cache/processed/amazon-digital-music-2023_meta.json"
+    ],
+    "raw": [
+      "research/cache/raw/Amazon_Digital_Music.jsonl",
+      "research/cache/raw/Amazon_meta_Digital_Music.jsonl"
+    ]
+  },
+  "name": "Amazon Reviews 2023 - Digital_Music",
+  "official_page": "https://amazon-reviews-2023.github.io/",
+  "publisher": "McAuley Lab, University of California San Diego (Amazon Reviews 2023)",
+  "raw_data_committed": false,
+  "scale": {
+    "extra": "items_with_metadata=70511; duplicate (user,item) rows exist in raw reviews and are collapsed to the latest review in the leave-one-out protocol.",
+    "interactions": 130434,
+    "items": 70511,
+    "users": 100952
+  }
+}

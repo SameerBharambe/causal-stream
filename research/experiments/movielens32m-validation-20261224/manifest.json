@@ -1,0 +1,90 @@
+{
+  "code_sha256": {
+    "research/benchmarks/csbench/engine_bridge.py": "5ad59e7ff5b22c6797f667cbfc078c0c59e9443760c038e1301a5eec61fcbd04",
+    "research/benchmarks/csbench/lock.py": "1239d092e1b84c0782f8874f038238b9b9c9faefb84b9a645957f5ff654023b6",
+    "research/benchmarks/csbench/metrics.py": "5352beb4da40f185de76c50b5bc03c78b3e7a62db68f6d0e5a5a6e3265b03d74",
+    "research/benchmarks/csbench/models.py": "c654033dfd0f71cab42d140f58d857a160d54b7313c074db33f771fb703d691a",
+    "research/benchmarks/csbench/stats.py": "3a7d2047c23fb469a6b7d0b60db333f6b8b93736cdc6319bb9eda9d4fc810d9b",
+    "research/benchmarks/run_movielens.py": "7848773303c46ed339fc6ec7c217d9bd1a40e0feb63fcf792a253c4b28df42af",
+    "src/causal_stream/recommendation.py": "474cf19256fc29b95b5f7714af0e279e6af13df085b4c98f19e415257904d5f5"
+  },
+  "commands": {
+    "run": ".venv/bin/python research/benchmarks/run_movielens.py --stage validation"
+  },
+  "config": {
+    "bpr_mf": {
+      "batch_size": 4096,
+      "dim": 64,
+      "lr": 0.003,
+      "negatives": 4,
+      "steps": 1000
+    },
+    "cs_engine": {
+      "full_pipeline_users": 50,
+      "k": 10,
+      "profile_half_life_days": 180,
+      "retrieval_k": 50
+    },
+    "item_knn": {
+      "binary": true,
+      "similarity": "cosine"
+    },
+    "time_popularity": {
+      "half_life_days": 180
+    }
+  },
+  "created_at": "2026-12-24T06:33:31.247376+00:00",
+  "dataset": {
+    "file": "research/cache/processed/movielens32m.npz",
+    "id": "movielens-32m",
+    "license": "GroupLens MovieLens usage license: research only; no commercial/revenue-bearing use; acknowledge GroupLens",
+    "ratings_md5": "cf12b74f9ad4b94a011f079e26d4270a",
+    "raw_sha256": "e4a68655d7386b8f95f2f2424b2ff975dfdd15ffd59e0d864a14dca43e99d6ee",
+    "sha256": "fe7bf548a7b9ae7e5dce261ae020418697543bf65a1726dc31d0cf1d5ee14c5c"
+  },
+  "environment": {
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "memory_total_kb": 8126620,
+    "numpy": "2.5.5",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "pyarrow": "27.0.0",
+    "python": "3.12.3",
+    "torch": "2.16.0+cpu",
+    "yaml": "6.0.5"
+  },
+  "experiment_id": "movielens32m-validation-20261224",
+  "git": {
+    "branch": "freebuff/f3a691ddde0f7b623df581ce",
+    "commit": "21ead0a451691b83f379e683c47df5461321b338",
+    "dirty": true
+  },
+  "manifest_version": 1,
+  "notes": [
+    "Final test is consumed once through research/manifests/final_test_ledger.json."
+  ],
+  "protocol": {
+    "candidate_policy": "all positives + 99 sampled negatives per user (shared)",
+    "cohort_seed": 7,
+    "cohort_size": 600,
+    "family": "general_recommendation",
+    "id": "movielens32m-per-user-temporal-cohort-v1",
+    "k": 10,
+    "seeds": [
+      7,
+      13,
+      42
+    ],
+    "split": "per-user chronological three-band split with strict timestamp bands"
+  },
+  "seeds": [
+    7,
+    13,
+    42
+  ],
+  "split": {
+    "evaluable_users": 200669,
+    "sha256": "5be132bc8b9333f953106ced8137968d28cab347c68b706240ecdbe3c4e63b57"
+  }
+}

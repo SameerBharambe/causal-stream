@@ -1,0 +1,254 @@
+{
+  "status": "REAL_DATA_VALIDATION_ONLY",
+  "dataset_id": "kuairec-v2",
+  "protocol_id": "kuairec-v2-big-temporal-cohort-v1+upgrade-validation-seed7",
+  "seed": 7,
+  "cohort_size": 600,
+  "n_items": 10728,
+  "fit_pairs": 822005,
+  "note": "Validation band only. No final-test key was consumed; final-test artifacts are unchanged.",
+  "retrieval": {
+    "popularity": {
+      "recall_at_50": 0.01706754479896131,
+      "recall_at_100": 0.024863418292652956,
+      "recall_at_500": 0.07893471362328845,
+      "recall_at_1000": 0.11296574757399543,
+      "ndcg_at_10": 0.006591516646739037,
+      "users_evaluated": 600,
+      "seconds_per_user": 0.004068179889998949
+    },
+    "time_popularity": {
+      "recall_at_50": 0.02398502196791877,
+      "recall_at_100": 0.03770231703358257,
+      "recall_at_500": 0.08640068739300434,
+      "recall_at_1000": 0.12585716460456922,
+      "ndcg_at_10": 0.012975437878269122,
+      "users_evaluated": 600,
+      "seconds_per_user": 0.004223677591665667
+    },
+    "content_categories": {
+      "recall_at_50": 0.010961191203103775,
+      "recall_at_100": 0.02038426680382197,
+      "recall_at_500": 0.15879199486777498,
+      "recall_at_1000": 0.3408842113171319,
+      "ndcg_at_10": 0.0017638578392767594,
+      "users_evaluated": 600,
+      "seconds_per_user": 0.00562469226166589
+    },
+    "item_knn": {
+      "recall_at_50": 0.014507181608575425,
+      "recall_at_100": 0.02099263607401226,
+      "recall_at_500": 0.0533214761267689,
+      "recall_at_1000": 0.09267202970086257,
+      "ndcg_at_10": 0.010724790472057108,
+      "users_evaluated": 600,
+      "seconds_per_user": 0.013124928738332832
+    },
+    "bpr_mf": {
+      "recall_at_50": 0.016601168902594506,
+      "recall_at_100": 0.02990588156695142,
+      "recall_at_500": 0.11165027686835996,
+      "recall_at_1000": 0.18773137192324885,
+      "ndcg_at_10": 0.0046543141492960275,
+      "users_evaluated": 600,
+      "seconds_per_user": 0.13372600867166662
+    },
+    "lightgcn": {
+      "recall_at_50": 0.007151560003465134,
+      "recall_at_100": 0.019493161432662696,
+      "recall_at_500": 0.07500753437490235,
+      "recall_at_1000": 0.11809631315803022,
+      "ndcg_at_10": 0.0030938801987275577,
+      "users_evaluated": 600,
+      "train_seconds": 47.55482432400004,
+      "seconds_per_user_scoring": 0.0
+    },
+    "gru4rec": {
+      "recall_at_50": 0.008263410130901429,
+      "recall_at_100": 0.013315277868606881,
+      "recall_at_500": 0.07008190517282055,
+      "recall_at_1000": 0.13408481355916219,
+      "ndcg_at_10": 0.004323815258174697,
+      "users_evaluated": 600,
+      "train_seconds": 17.352975820999745,
+      "seconds_per_user_scoring": 0.0010602832900000673
+    },
+    "bert4rec": {
+      "recall_at_50": 0.013174670132578446,
+      "recall_at_100": 0.020955459683497976,
+      "recall_at_500": 0.08657984597758099,
+      "recall_at_1000": 0.15283485199819705,
+      "ndcg_at_10": 0.004131207104593938,
+      "users_evaluated": 600,
+      "train_seconds": 22.477969421000125,
+      "seconds_per_user_scoring": 0.001182001011666216
+    },
+    "rrf_hybrid": {
+      "recall_at_50": 0.02148951777021493,
+      "recall_at_100": 0.03494723565966536,
+      "recall_at_500": 0.09211120262813385,
+      "recall_at_1000": 0.14994631924715024,
+      "ndcg_at_10": 0.007613401213138923,
+      "users_evaluated": 600,
+      "seconds_per_user": 0.010384094303332555,
+      "fusion_weights": {
+        "item_knn": 1.0,
+        "bpr_mf": 1.0,
+        "lightgcn": 1.0,
+        "gru4rec": 1.0,
+        "bert4rec": 1.0,
+        "popularity": 0.25
+      }
+    }
+  },
+  "full_pipeline": {
+    "prior_engine": {
+      "users_evaluated": 50,
+      "ndcg_at_10": 0.0018957672873910155,
+      "retrieval_recall_at_50": 0.002584082584082584,
+      "repetition_violations_all_time": 301,
+      "slate_positions": 500,
+      "fallback_users": 0,
+      "latency_ms": {
+        "p50": 199.990894000166,
+        "p95": 260.4838591000316,
+        "p99": 394.16261821956124,
+        "mean": 209.65061333996346
+      },
+      "retrieval_index_version": null
+    },
+    "upgraded_engine": {
+      "users_evaluated": 50,
+      "ndcg_at_10": 0.013006745485989674,
+      "retrieval_recall_at_50": 0.025048838558429348,
+      "repetition_violations_all_time": 0,
+      "slate_positions": 500,
+      "fallback_users": 0,
+      "latency_ms": {
+        "p50": 265.3161060002276,
+        "p95": 363.6412324503453,
+        "p99": 522.714819149969,
+        "mean": 275.566696019996
+      },
+      "retrieval_index_version": "kuairec-train-seed7-v1",
+      "index_build_seconds": 2.284488528000111,
+      "index_health": {
+        "format": "causalstream.retrieval_index.v1",
+        "version": "kuairec-train-seed7-v1",
+        "backend": "numpy_csr",
+        "n_items": 10728,
+        "item_item_edges": 536400,
+        "transition_edges": 95356,
+        "built_at": 1798104820.7663317,
+        "age_seconds": 14.494085311889648,
+        "source_sha256": null,
+        "metadata": {
+          "protocol": "kuairec-validation-upgrade",
+          "embedding": "bpr_mf_dim64"
+        }
+      },
+      "candidate_sources": [
+        {
+          "source": "two_tower",
+          "quota": 100,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "source": "item_item",
+          "quota": 100,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "source": "session",
+          "quota": 50,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "source": "popularity",
+          "quota": 50,
+          "weight": 1.0,
+          "params": {
+            "time_aware": true
+          }
+        },
+        {
+          "source": "cold_start",
+          "quota": 20,
+          "weight": 1.0,
+          "params": {}
+        }
+      ],
+      "rerank": {
+        "diversity_mode": "mmr",
+        "diversity_lambda": 0.15,
+        "novelty_weight": 0.0,
+        "freshness_weight": 0.0,
+        "suppress_repeated": true,
+        "repetition_policy": "suppress_consumed",
+        "repetition_window_s": null,
+        "repetition_decay_half_life_s": 2592000.0,
+        "repetition_penalty": 0.25,
+        "separate_sponsored": true,
+        "sponsored_positions": [],
+        "xquad_redundancy_scale": 1.0
+      }
+    },
+    "users": [
+      20,
+      22,
+      32,
+      48,
+      74,
+      93,
+      94,
+      109,
+      139,
+      146,
+      164,
+      181,
+      199,
+      204,
+      225,
+      243,
+      259,
+      266,
+      274,
+      311,
+      317,
+      337,
+      338,
+      345,
+      354,
+      356,
+      365,
+      383,
+      386,
+      398,
+      418,
+      450,
+      460,
+      490,
+      525,
+      547,
+      576,
+      577,
+      584,
+      589,
+      602,
+      605,
+      610,
+      614,
+      620,
+      629,
+      633,
+      638,
+      658,
+      674
+    ],
+    "note": "Prior engine uses category multi-hot embeddings and suppress_recent; upgraded engine uses BPR embeddings, versioned retrieval index and suppress_consumed."
+  },
+  "runtime_s": 277.3
+}

@@ -15,18 +15,25 @@ target_link_libraries(bench_ring PRIVATE Threads::Threads)
 add_library(causal_ring_c SHARED ring_c_api.cpp)
 set_target_properties(causal_ring_c PROPERTIES OUTPUT_NAME "causal_ring_c")
 
+add_executable(test_ring test_ring.cpp)
+target_link_libraries(test_ring PRIVATE causal_ring_c Threads::Threads)
+
+enable_testing()
+add_test(NAME cpp20_ring_tests COMMAND test_ring)
+
+set(CS_CPP_TARGETS bench_ring causal_ring_c test_ring)
+
 if(ENABLE_SANITIZERS AND NOT MSVC)
-    target_compile_options(bench_ring PRIVATE -O1 -g -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined)
-    target_link_options(bench_ring PRIVATE -fsanitize=address,undefined)
-    target_compile_options(causal_ring_c PRIVATE -O1 -g -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined)
-    target_link_options(causal_ring_c PRIVATE -fsanitize=address,undefined)
+    set_tests_properties(cpp20_ring_tests PROPERTIES ENVIRONMENT "ASAN_OPTIONS=detect_leaks=0")
+    foreach(target IN LISTS CS_CPP_TARGETS)
+        target_compile_options(${target} PRIVATE -O1 -g -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined)
+        target_link_options(${target} PRIVATE -fsanitize=address,undefined)
+    endforeach()
 else()
-    target_compile_options(bench_ring PRIVATE
-        $<$<CXX_COMPILER_ID:GNU,Clang>:-O3 -Wall -Wextra -Wpedantic>
-        $<$<CXX_COMPILER_ID:MSVC>:/O2 /W4>
-    )
-    target_compile_options(causal_ring_c PRIVATE
-        $<$<CXX_COMPILER_ID:GNU,Clang>:-O3 -Wall -Wextra -Wpedantic>
-        $<$<CXX_COMPILER_ID:MSVC>:/O2 /W4>
-    )
+    foreach(target IN LISTS CS_CPP_TARGETS)
+        target_compile_options(${target} PRIVATE
+            $<$<CXX_COMPILER_ID:GNU,Clang>:-O3 -Wall -Wextra -Wpedantic>
+            $<$<CXX_COMPILER_ID:MSVC>:/O2 /W4>
+        )
+    endforeach()
 endif()

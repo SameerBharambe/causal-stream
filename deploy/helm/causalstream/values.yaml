@@ -1,0 +1,81 @@
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  repository: causalstream
+  tag: "0.2.0"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+# Existing Secret holding credentials. The chart does not create or ship secrets.
+# Required keys for the Ops deployment: CAUSALSTREAM_OPS_API_KEY (min 8 chars).
+# Optional keys: CAUSALSTREAM_API_KEYS, CAUSALSTREAM_TENANTS_JSON,
+# CAUSALSTREAM_REDIS_URL, CAUSALSTREAM_OPS_TOTP_SECRET.
+existingSecret: causalstream-secrets
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+
+# Control-plane state is process-local in this chart (no shared state env is
+# wired); keep 1 replica per component. A PostgreSQL control-plane store exists
+# in the application, but multi-writer conflict handling is not implemented yet,
+# so do not scale replicas until a conflict-safe shared state backend is wired.
+customer:
+  replicas: 1
+  port: 8000
+  env:
+    CAUSALSTREAM_RANK_TIMEOUT_MS: "20"
+    CAUSALSTREAM_CORS_ORIGINS: "https://studio.example.com"
+    CAUSALSTREAM_OTEL_SERVICE_NAME: "causalstream-api"
+  ingress:
+    enabled: true
+    className: nginx
+    annotations: {}
+    host: api.causalstream.example.com
+    path: /
+    pathType: Prefix
+    tlsSecretName: ""
+
+ops:
+  replicas: 1
+  port: 8001
+  env:
+    CAUSALSTREAM_OPS_CORS_ORIGINS: "https://ops.example.com"
+    CAUSALSTREAM_OTEL_SERVICE_NAME: "causalstream-ops"
+  ingress:
+    enabled: true
+    className: nginx
+    annotations:
+      # Ops is an internal surface. Restrict to corporate/VPN ranges at the ingress.
+      nginx.ingress.kubernetes.io/whitelist-source-range: "10.0.0.0/8,192.168.0.0/16"
+    host: ops-api.causalstream.example.com
+    path: /
+    pathType: Prefix
+    tlsSecretName: ""
+
+# NetworkPolicy defaults: allow ingress only from the in-cluster ingress
+# controller namespace and from pods in this namespace; allow DNS, outbound TLS
+# and (if configured) PostgreSQL/Redis data-store CIDRs. Set enabled=false only
+# if another NetworkPolicy controller already enforces equivalent rules.
+networkPolicy:
+  enabled: true
+  allowedIngressNamespaces:
+    - ingress-nginx
+  serviceEgressCidrs: []
+
+# A PodDisruptionBudget is rendered only when a component runs more than one
+# replica (the chart defaults to one replica because state is process-local).
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+podAnnotations: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
