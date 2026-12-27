@@ -1,0 +1,47 @@
+# Trivy configuration for local supply-chain scans of the CausalStream repository.
+# Scans source dependency manifests/lockfiles, IaC and secrets. Build artifacts,
+# caches, vendored node_modules and large evidence/media files are skipped.
+scan:
+  scanners:
+    - vuln
+    - secret
+    - misconfig
+  skip-dirs:
+    - .git
+    - .venv
+    - build-asan
+    - build-rel
+    - cpp_engine/build
+    - node_modules
+    - frontend/node_modules
+    - frontend-ops/node_modules
+    - frontend/dist
+    - frontend-ops/dist
+    - .mypy_cache
+    - .pytest_cache
+    - .ruff_cache
+    - .agents
+    - .claude
+    - .21st
+    - docs
+    - research/cache
+    - research/experiments
+    - research/references
+    - research/_inspect
+    - src/causal_stream.egg-info
+    - deploy/terraform/.terraform
+  skip-files:
+    - "**/*.png"
+    - "**/*.jpg"
+    - "**/*.jpeg"
+    - "**/*.gif"
+    - "**/*.mp4"
+    - "**/*.pdf"
+    - "**/*.pyc"
+    - "**/__pycache__/**"
+vulnerability:
+  ignore-unfixed: false
+secret:
+  config: ""
+misconfiguration:
+  include-non-failures: false

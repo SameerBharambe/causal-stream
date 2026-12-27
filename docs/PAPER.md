@@ -4,6 +4,8 @@
 **License:** All Rights Reserved (Source-Available Evaluation Only)  
 **Source & Benchmarks:** [`src/causal_stream/`](../src/causal_stream/) · [`cpp_engine/`](../cpp_engine/) · [`benchmarks/`](../benchmarks/) · [`LaTeX Source (paper.tex)`](paper.tex)
 
+> **Scope note (December 2026):** This document is the original research write-up. Its benchmark numbers come from earlier synthetic or historical runs and the C++ figures differ from the local VM rerun in the README. Current product positioning, paired OPE gate details, bitemporal features, verified checks and remaining gaps are recorded in [`README.md`](../README.md), [`docs/OPE_EVALUATION.md`](OPE_EVALUATION.md) and [`docs/RELEASE_READINESS.md`](RELEASE_READINESS.md). Do not cite these historical numbers as current production evidence.
+
 ---
 
 ## Abstract

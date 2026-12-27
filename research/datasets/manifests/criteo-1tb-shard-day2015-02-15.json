@@ -1,0 +1,40 @@
+{
+  "acquisition_commands": [
+    "# One parquet shard obtained from Hugging Face criteo/CriteoClickLogs (day 2015-02-15 shard 000); full 1 TB not downloaded"
+  ],
+  "acquisition_status": "acquired_partial_one_shard",
+  "blocked_reason": null,
+  "checksums": {
+    "processed": [],
+    "raw": [
+      {
+        "bytes": 97084253,
+        "exists": true,
+        "path": "research/cache/raw/criteo/day2015-02-15_shard000.parquet",
+        "sha256": "28e364447b86a1430431fe042a005effabd856348fe29c82ef4700f6ae8ceccc"
+      }
+    ]
+  },
+  "citation": "Criteo 1TB Click Logs dataset, Criteo AI Lab. https://ailab.criteo.com/download-criteo-1tb-click-logs/",
+  "commercial_claim_allowed": false,
+  "dataset_id": "criteo-1tb-shard-day2015-02-15",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "cc-by-nc-sa-4.0 (per Hugging Face criteo/CriteoClickLogs dataset card)",
+  "license_flag": "CC BY-NC-SA 4.0; partial scope (one shard of one day); no full-dataset claims.",
+  "local_paths": {
+    "processed": [],
+    "raw": [
+      "research/cache/raw/criteo/day2015-02-15_shard000.parquet"
+    ]
+  },
+  "name": "Criteo 1TB Click Logs - one shard (day 2015-02-15, part-00015)",
+  "official_page": "https://ailab.criteo.com/download-criteo-1tb-click-logs/",
+  "publisher": "Criteo AI Lab",
+  "raw_data_committed": false,
+  "scale": {
+    "extra": "PARTIAL SCOPE: 1,529,035 rows of one 93 MB shard; the full dataset is ~1 TB and was not acquired (local disk constraint).",
+    "interactions": 1529035,
+    "items": "not applicable (ad impressions)",
+    "users": "not identified (anonymized impressions)"
+  }
+}

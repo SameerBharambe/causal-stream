@@ -1,0 +1,20 @@
+# Isolated benchmark / reference-only extras. NEVER install into runtime images.
+# Licenses:
+#   RecBole==1.2.1: MIT LICENSE/setup.py classifier, README states academic purposes;
+#     use only for isolated offline head-to-head baselines (SASRecCPR, GRU4RecCPR,
+#     AsymKNN, time-based ratio splits) until legal review clears runtime use.
+#   torchrec==1.10.0: BSD-3-Clause; optional [neural] GPU research extra only.
+#   sentence-transformers==6.3.0: Apache-2.0; optional [neural] research extra only.
+#   sb-obp==0.5.10: Apache-2.0; Open Bandit Dataset OPE parity verification only
+#     (research/benchmarks/verify_obd_reference_parity.py). Its package metadata
+#     pins numpy<2 while the locked environment uses numpy 2.x, so it stays out
+#     of pyproject.toml/uv.lock; install it only in the research environment.
+#   catboost==1.2.10: Apache-2.0; optional CPU YetiRank baseline for
+#     research/benchmarks/run_competitive_uplift.py; never a runtime dependency.
+# k6 (grafana/k6, AGPL-3.0) is CI/dev load-testing tooling only and is never bundled
+# in runtime images; the k6 binary is not a Python package.
+recbole==1.2.1
+sb-obp==0.5.10
+catboost==1.2.10
+# torchrec==1.10.0
+# sentence-transformers==6.3.0

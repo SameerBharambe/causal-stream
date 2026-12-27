@@ -1,0 +1,427 @@
+{
+  "aggregate": {
+    "gift-cards": {
+      "cohort_users": 25,
+      "cs_engine_default_zeroshot": {
+        "ndcg_at_10_mean_seeds": 0.2861309182171179,
+        "ndcg_at_10_std_seeds": 0.0,
+        "seed_ndcg_at_10": [
+          0.2861309182171179
+        ]
+      },
+      "cs_engine_relevance_zeroshot": {
+        "ndcg_at_10_mean_seeds": 0.09424828748432088,
+        "ndcg_at_10_std_seeds": 0.0,
+        "seed_ndcg_at_10": [
+          0.09424828748432088
+        ]
+      },
+      "seeds": [
+        7
+      ],
+      "target_popularity": {
+        "ndcg_at_10_mean_seeds": 0.8101656950744465,
+        "ndcg_at_10_std_seeds": 0.0,
+        "seed_ndcg_at_10": [
+          0.8101656950744465
+        ]
+      },
+      "transfer_content_cosine": {
+        "ndcg_at_10_mean_seeds": 0.04,
+        "ndcg_at_10_std_seeds": 0.0,
+        "seed_ndcg_at_10": [
+          0.04
+        ]
+      },
+      "transfer_ridge_quality": {
+        "ndcg_at_10_mean_seeds": 0.09872791941456512,
+        "ndcg_at_10_std_seeds": 0.0,
+        "seed_ndcg_at_10": [
+          0.09872791941456512
+        ]
+      }
+    },
+    "magazine-subscriptions": {
+      "cohort_users": 66,
+      "cs_engine_default_zeroshot": {
+        "ndcg_at_10_mean_seeds": 0.11734409732667934,
+        "ndcg_at_10_std_seeds": 0.0,
+        "seed_ndcg_at_10": [
+          0.11734409732667934
+        ]
+      },
+      "cs_engine_relevance_zeroshot": {
+        "ndcg_at_10_mean_seeds": 0.04630056226394837,
+        "ndcg_at_10_std_seeds": 0.0,
+        "seed_ndcg_at_10": [
+          0.04630056226394837
+        ]
+      },
+      "seeds": [
+        7
+      ],
+      "target_popularity": {
+        "ndcg_at_10_mean_seeds": 0.3169188508218952,
+        "ndcg_at_10_std_seeds": 0.0,
+        "seed_ndcg_at_10": [
+          0.3169188508218952
+        ]
+      },
+      "transfer_content_cosine": {
+        "ndcg_at_10_mean_seeds": 0.052175610242957866,
+        "ndcg_at_10_std_seeds": 0.0,
+        "seed_ndcg_at_10": [
+          0.052175610242957866
+        ]
+      },
+      "transfer_ridge_quality": {
+        "ndcg_at_10_mean_seeds": 0.0170060327219882,
+        "ndcg_at_10_std_seeds": 0.0,
+        "seed_ndcg_at_10": [
+          0.0170060327219882
+        ]
+      }
+    }
+  },
+  "artifact_sha256_pre_lock": "d3c7ad5d61acb13fdb04d80fd2eab833e2c2a94d16c9e1df8ba62d2a55c1add8",
+  "benchmark_family": "cross_domain_transfer",
+  "cohort_limit": 80,
+  "dataset_files_sha256": {
+    "digital-music_content": "a5934b645350b32a9e257a3a1e33fd4917768249e6c0f1ca9cae4446b29d2c82",
+    "digital-music_interactions": "eb37766cf683b2f06a5b9a46ae076cbef51086b93cc297b79a9a3efa81aa7022",
+    "gift-cards_content": "b165325c1af8a7d3584f0ec709d1a2eec6bb361e84dfa078f8f77f2d191ca49a",
+    "gift-cards_interactions": "1f2c76d30a211c5ff0ac2481e957bfda624a50a950a091b644c746ef6c596e0f",
+    "magazine-subscriptions_content": "55e869a8140b0bcda386820f1a42fa7aee3d4ddc0763d3d1cdaa71cb8952ff01",
+    "magazine-subscriptions_interactions": "61f6b898f8d26122bd1233550962d6a26cf724b299e0c09a694c6fe12cf920db"
+  },
+  "dataset_id": "amazon-reviews-2023-cross-category",
+  "dataset_sha256": "29041a969243fcdfb1f37898e04d04c6a2f9cfcdbca95203b544c9a94d98ad17",
+  "experiment_id": "amazon-cross-category-validation-20261224",
+  "limitations": [
+    "Subscription_Boxes is not evaluated for user-level transfer: only 1 shared eligible user exists (the category has 641 items and 199 shared users overall, but almost no cross-category history depth).",
+    "Shared-user overlap is a pilot: 25 eligible users for Gift_Cards and 66 for Magazine_Subscriptions; paired bootstrap intervals are wide and the result is exploratory.",
+    "Source users require >=2 unique-item pairs (source history excludes the latest source item) and target users require >=2; no item-support filter is applied because metadata content exists for every item in these target categories.",
+    "Only four Amazon Reviews 2023 categories were acquired; transfer to other categories is untested.",
+    "Source-category metadata is used to fit the content transfer model; target-category metadata features are used without target labels or target distribution statistics, but target item metadata is from the same snapshot.",
+    "Target popularity is an in-domain baseline that uses target train data; it is not a transfer method and sets a strong reference.",
+    "Users are anonymized reviewer IDs shared across categories; transfer cohorts are shared users only and not representative of cold users.",
+    "Amazon Reviews 2023 does not state an explicit license in its README; treat as research terms only, with no commercial claims.",
+    "Validation stage is a dry run on an 80-user subset and does not consume the final-test lock."
+  ],
+  "not_evaluated_targets": {
+    "Subscription_Boxes": {
+      "shared_users_with_source_history_and_target_history": 1
+    }
+  },
+  "protocol_id": "amazon-cross-category-zeroshot-v1",
+  "runtime_s": 7.6,
+  "seeds": [
+    7
+  ],
+  "source_category": "Digital_Music",
+  "source_feature_scaler": {
+    "mean": [
+      1.0,
+      4.55239466021767,
+      2.1074524108461907,
+      3.2223920724356923,
+      3.438797401451851
+    ],
+    "median": [
+      1.0,
+      4.800000190734863,
+      1.3862943611198906,
+      3.2148677881505927,
+      3.4657359027997265
+    ],
+    "std": [
+      1.0,
+      0.6956320727356311,
+      1.725735047187925,
+      0.7101539974666556,
+      0.7372034358943891
+    ]
+  },
+  "stage": "validation",
+  "status": "REAL_DATA",
+  "target_categories": [
+    "Gift_Cards",
+    "Magazine_Subscriptions"
+  ],
+  "targets": {
+    "gift-cards": {
+      "cohort_users": 25,
+      "label": "Gift_Cards",
+      "n_source_items": 70511,
+      "n_target_items": 1137,
+      "runtime_s": 3.0,
+      "seed_results": [
+        {
+          "comparisons": {
+            "cs_engine_default_zeroshot_vs_target_popularity": {
+              "ci_high": -0.3837136973064955,
+              "ci_low": -0.6704464744321456,
+              "clusters": 25,
+              "confidence": 0.95,
+              "delta": -0.5240347768573286,
+              "effect_size_cohen_dz": -1.3716943408895959,
+              "excludes_zero": true,
+              "p_value_two_sided": 0.0009995002498750624,
+              "resamples": 2000,
+              "rows": 25,
+              "seed": 20261231
+            },
+            "cs_engine_relevance_vs_cs_engine_default": {
+              "ci_high": -0.08529300319620679,
+              "ci_low": -0.30689109808388176,
+              "clusters": 25,
+              "confidence": 0.95,
+              "delta": -0.191882630732797,
+              "effect_size_cohen_dz": -0.65886571308345,
+              "excludes_zero": true,
+              "p_value_two_sided": 0.0009995002498750624,
+              "resamples": 2000,
+              "rows": 25,
+              "seed": 20261231
+            },
+            "cs_engine_relevance_zeroshot_vs_target_popularity": {
+              "ci_high": -0.567934653113702,
+              "ci_low": -0.8534531551243315,
+              "clusters": 25,
+              "confidence": 0.95,
+              "delta": -0.7159174075901256,
+              "effect_size_cohen_dz": -1.897563961376271,
+              "excludes_zero": true,
+              "p_value_two_sided": 0.0009995002498750624,
+              "resamples": 2000,
+              "rows": 25,
+              "seed": 20261231
+            },
+            "transfer_content_cosine_vs_target_popularity": {
+              "ci_high": -0.6369183771116655,
+              "ci_low": -0.8996913147887298,
+              "clusters": 25,
+              "confidence": 0.95,
+              "delta": -0.7701656950744464,
+              "effect_size_cohen_dz": -2.1833479343722546,
+              "excludes_zero": true,
+              "p_value_two_sided": 0.0009995002498750624,
+              "resamples": 2000,
+              "rows": 25,
+              "seed": 20261231
+            },
+            "transfer_ridge_quality_vs_target_popularity": {
+              "ci_high": -0.5991162644708845,
+              "ci_low": -0.8165845903387705,
+              "clusters": 25,
+              "confidence": 0.95,
+              "delta": -0.7114377756598813,
+              "effect_size_cohen_dz": -2.469380090669714,
+              "excludes_zero": true,
+              "p_value_two_sided": 0.0009995002498750624,
+              "resamples": 2000,
+              "rows": 25,
+              "seed": 20261231
+            }
+          },
+          "models": {
+            "cs_engine_default_zeroshot": {
+              "candidate_auc": 0.7757575757575758,
+              "catalog_coverage_at_10": 0.18293755496921724,
+              "hit_rate_at_10": 0.44,
+              "mean_engine_scoring_ms_per_user": 5.2418649200171785,
+              "mean_top1_popularity_percentile": 0.576056338028169,
+              "ndcg_at_10": 0.2861309182171179,
+              "recall_at_10": 0.44,
+              "users_evaluated": 25
+            },
+            "cs_engine_relevance_zeroshot": {
+              "candidate_auc": 0.5793939393939395,
+              "catalog_coverage_at_10": 0.19525065963060687,
+              "hit_rate_at_10": 0.12,
+              "mean_engine_scoring_ms_per_user": 5.2418649200171785,
+              "mean_top1_popularity_percentile": 0.4177112676056338,
+              "ndcg_at_10": 0.09424828748432088,
+              "recall_at_10": 0.12,
+              "users_evaluated": 25
+            },
+            "target_popularity": {
+              "candidate_auc": 0.9537373737373737,
+              "catalog_coverage_at_10": 0.10993843447669305,
+              "hit_rate_at_10": 0.92,
+              "mean_top1_popularity_percentile": 0.9929225352112675,
+              "ndcg_at_10": 0.8101656950744465,
+              "recall_at_10": 0.92,
+              "users_evaluated": 25
+            },
+            "transfer_content_cosine": {
+              "candidate_auc": 0.5680808080808081,
+              "catalog_coverage_at_10": 0.1961301671064204,
+              "hit_rate_at_10": 0.04,
+              "mean_top1_popularity_percentile": 0.4192253521126761,
+              "ndcg_at_10": 0.04,
+              "recall_at_10": 0.04,
+              "users_evaluated": 25
+            },
+            "transfer_ridge_quality": {
+              "candidate_auc": 0.7890909090909092,
+              "catalog_coverage_at_10": 0.10554089709762533,
+              "hit_rate_at_10": 0.32,
+              "mean_top1_popularity_percentile": 0.22045774647887323,
+              "ndcg_at_10": 0.09872791941456512,
+              "recall_at_10": 0.32,
+              "users_evaluated": 25
+            }
+          },
+          "seed": 7
+        }
+      ],
+      "seeds": [
+        7
+      ],
+      "shared_eligible_users": 25,
+      "target_category": "gift-cards"
+    },
+    "magazine-subscriptions": {
+      "cohort_users": 66,
+      "label": "Magazine_Subscriptions",
+      "n_source_items": 70511,
+      "n_target_items": 3391,
+      "runtime_s": 3.9,
+      "seed_results": [
+        {
+          "comparisons": {
+            "cs_engine_default_zeroshot_vs_target_popularity": {
+              "ci_high": -0.12352557954708449,
+              "ci_low": -0.27847673783508103,
+              "clusters": 66,
+              "confidence": 0.95,
+              "delta": -0.1995747534952159,
+              "effect_size_cohen_dz": -0.6155567195154904,
+              "excludes_zero": true,
+              "p_value_two_sided": 0.0009995002498750624,
+              "resamples": 2000,
+              "rows": 66,
+              "seed": 20261231
+            },
+            "cs_engine_relevance_vs_cs_engine_default": {
+              "ci_high": -0.025491442681267833,
+              "ci_low": -0.12546107054093086,
+              "clusters": 66,
+              "confidence": 0.95,
+              "delta": -0.07104353506273098,
+              "effect_size_cohen_dz": -0.3351531281262589,
+              "excludes_zero": true,
+              "p_value_two_sided": 0.0009995002498750624,
+              "resamples": 2000,
+              "rows": 66,
+              "seed": 20261231
+            },
+            "cs_engine_relevance_zeroshot_vs_target_popularity": {
+              "ci_high": -0.1851114146254108,
+              "ci_low": -0.357062344184702,
+              "clusters": 66,
+              "confidence": 0.95,
+              "delta": -0.2706182885579469,
+              "effect_size_cohen_dz": -0.7621918081619746,
+              "excludes_zero": true,
+              "p_value_two_sided": 0.0009995002498750624,
+              "resamples": 2000,
+              "rows": 66,
+              "seed": 20261231
+            },
+            "transfer_content_cosine_vs_target_popularity": {
+              "ci_high": -0.1782155407327394,
+              "ci_low": -0.3549840070377139,
+              "clusters": 66,
+              "confidence": 0.95,
+              "delta": -0.2647432405789374,
+              "effect_size_cohen_dz": -0.7260547718878273,
+              "excludes_zero": true,
+              "p_value_two_sided": 0.0009995002498750624,
+              "resamples": 2000,
+              "rows": 66,
+              "seed": 20261231
+            },
+            "transfer_ridge_quality_vs_target_popularity": {
+              "ci_high": -0.21397833086404697,
+              "ci_low": -0.38782293813714286,
+              "clusters": 66,
+              "confidence": 0.95,
+              "delta": -0.299912818099907,
+              "effect_size_cohen_dz": -0.812352256439865,
+              "excludes_zero": true,
+              "p_value_two_sided": 0.0009995002498750624,
+              "resamples": 2000,
+              "rows": 66,
+              "seed": 20261231
+            }
+          },
+          "models": {
+            "cs_engine_default_zeroshot": {
+              "candidate_auc": 0.6258034894398531,
+              "catalog_coverage_at_10": 0.1695664995576526,
+              "hit_rate_at_10": 0.19696969696969696,
+              "mean_engine_scoring_ms_per_user": 7.991047787892526,
+              "mean_top1_popularity_percentile": 0.7399481541074463,
+              "ndcg_at_10": 0.11734409732667934,
+              "recall_at_10": 0.19696969696969696,
+              "users_evaluated": 66
+            },
+            "cs_engine_relevance_zeroshot": {
+              "candidate_auc": 0.5795837159473524,
+              "catalog_coverage_at_10": 0.17428487171925686,
+              "hit_rate_at_10": 0.12121212121212122,
+              "mean_engine_scoring_ms_per_user": 7.991047787892526,
+              "mean_top1_popularity_percentile": 0.5415705729865021,
+              "ndcg_at_10": 0.04630056226394837,
+              "recall_at_10": 0.12121212121212122,
+              "users_evaluated": 66
+            },
+            "target_popularity": {
+              "candidate_auc": 0.8047138047138045,
+              "catalog_coverage_at_10": 0.09584193453258626,
+              "hit_rate_at_10": 0.5454545454545454,
+              "mean_top1_popularity_percentile": 0.9915839814069902,
+              "ndcg_at_10": 0.3169188508218952,
+              "recall_at_10": 0.5454545454545454,
+              "users_evaluated": 66
+            },
+            "transfer_content_cosine": {
+              "candidate_auc": 0.605754514845424,
+              "catalog_coverage_at_10": 0.17782365084046003,
+              "hit_rate_at_10": 0.13636363636363635,
+              "mean_top1_popularity_percentile": 0.5171225529632609,
+              "ndcg_at_10": 0.052175610242957866,
+              "recall_at_10": 0.13636363636363635,
+              "users_evaluated": 66
+            },
+            "transfer_ridge_quality": {
+              "candidate_auc": 0.5742271196816651,
+              "catalog_coverage_at_10": 0.09879091713358891,
+              "hit_rate_at_10": 0.045454545454545456,
+              "mean_top1_popularity_percentile": 0.37087244122642354,
+              "ndcg_at_10": 0.0170060327219882,
+              "recall_at_10": 0.045454545454545456,
+              "users_evaluated": 66
+            }
+          },
+          "seed": 7
+        }
+      ],
+      "seeds": [
+        7
+      ],
+      "shared_eligible_users": 66,
+      "target_category": "magazine-subscriptions"
+    }
+  },
+  "total_leakage": 0,
+  "transferable_features": [
+    "has_meta",
+    "avg_rating",
+    "log1p(rating_number)",
+    "log1p(price)",
+    "log1p(title_len)"
+  ]
+}

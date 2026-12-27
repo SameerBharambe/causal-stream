@@ -1,0 +1,1032 @@
+schema_version: 1
+generated_at_utc: '2026-12-24T06:16:56Z'
+generator: research/datasets/scripts/build_registry.py
+policy:
+  performance_claims: Only real published/lawfully obtained datasets may support performance claims; synthetic data
+    is limited to tests, failure injection, debugging, stress and explicit simulations and is kept separate.
+  verification: Each acquired dataset was checksummed locally; official READMEs/pages were checked for license and
+    known restrictions before use.
+  license_acceptance: No license agreement was accepted, no account was registered, and no restricted dataset was
+    accessed on the user's behalf.
+  raw_data: Raw archives and processed arrays remain in gitignored research/cache/ and are not committed.
+  commercial_claims: Datasets flagged commercial_claim_allowed=false must not be used in commercial or revenue-bearing
+    marketing claims.
+  partial_scopes: Partial scopes (e.g., one Criteo shard, one Open Bandit campaign, four Amazon categories) are
+    labeled explicitly and never presented as full-dataset results.
+required_fields:
+- publisher
+- paper
+- official_page
+- repository
+- release_version
+- collection_period
+- domain
+- task_families
+- scale
+- fields
+- event_types
+- timestamp_quality
+- exposure_and_propensity
+- missing_data
+- known_biases
+- official_splits
+- license
+- commercial_restrictions
+- redistribution_restrictions
+- citation
+- checksums
+- acquisition_status
+- local_paths
+- acquisition_commands
+- license_flag
+- commercial_claim_allowed
+datasets:
+- dataset_id: movielens-32m
+  name: MovieLens 32M
+  publisher: GroupLens Research, University of Minnesota
+  paper: 'Harper, F. M. and Konstan, J. A. (2015). The MovieLens Datasets: History and Context. ACM TiiS 5(4). DOI
+    10.1145/2827872 (dataset release ml-32m, 2023)'
+  official_page: https://grouplens.org/datasets/movielens/32m/
+  repository: https://files.grouplens.org/datasets/movielens/ml-32m.zip
+  release_version: ml-32m (README dated 2023-10-13 bundle)
+  collection_period: Ratings timestamped (seconds since 1970 UTC in the original ratings.csv; processed file stores
+    offset from 1995-01-01 = 788,918,400). See README for collection notes.
+  domain: movies / general recommendation
+  task_families:
+  - general_recommendation
+  - sequential_ranking
+  - content_cold_start
+  scale:
+    users: 200948
+    items: 87585
+    interactions: 32000204
+    extra: 2,000,072 tag applications and 585,384 tag genome values exist in the archive but were not used.
+  fields: 'ratings.csv: userId, movieId, rating (0.5-5.0), timestamp; movies.csv: movieId, title, genres; tags.csv,
+    tag-genome scores available in raw archive.'
+  event_types: explicit 0.5-5.0 star ratings (binary implicit positive used for ranking in this program).
+  timestamp_quality: Per-rating Unix timestamps (second resolution); processed as int32 offset from 788,918,400;
+    no missing timestamps observed in the prepared file.
+  exposure_and_propensity: No exposure log, no propensities, no randomized recommendations. Logged ratings are self-selected;
+    not valid for OPE without additional assumptions.
+  missing_data: Item metadata available for all 87,585 items in the prepared content file; rating values complete;
+    no missing timestamps.
+  known_biases: Self-selection and popularity bias; demographic skew; ratings are influenced by interface and community
+    effects; non-random missingness.
+  official_splits: ml-32m ships ratings.csv only with no official train/test split; our protocol uses per-user chronological
+    three-band split with strict timestamp bands and a 600-user cohort (seed 7).
+  license: GroupLens MovieLens usage license (research only)
+  commercial_restrictions: Forbids commercial or revenue-bearing use without prior permission from GroupLens; acknowledgment
+    of GroupLens required.
+  redistribution_restrictions: Do not redistribute raw ratings; keep raw archive out of the repository; cite the
+    dataset and README terms.
+  citation: 'F. Maxwell Harper and Joseph A. Konstan. 2015. The MovieLens Datasets: History and Context. ACM Transactions
+    on Interactive Intelligent Systems 5, 4 (2015). DOI: 10.1145/2827872'
+  checksums:
+    raw:
+    - path: research/cache/raw/ml-32m.zip
+      exists: true
+      bytes: 238950008
+      sha256: e4a68655d7386b8f95f2f2424b2ff975dfdd15ffd59e0d864a14dca43e99d6ee
+    processed:
+    - path: research/cache/processed/movielens32m.npz
+      exists: true
+      bytes: 418312804
+      sha256: fe7bf548a7b9ae7e5dce261ae020418697543bf65a1726dc31d0cf1d5ee14c5c
+    - path: research/cache/processed/movielens32m_content.npz
+      exists: true
+      bytes: 17868962
+      sha256: ab0ce3c74a565fc6177ef805056eb7e919f34f520c833d16eea710001c1e74f4
+    source_validation:
+      ratings_csv_md5_from_readme: cf12b74f9ad4b94a011f079e26d4270a
+      ratings_csv_md5_verified: cf12b74f9ad4b94a011f079e26d4270a (verified against README during preparation)
+  acquisition_status: acquired_processed
+  local_paths:
+    raw:
+    - research/cache/raw/ml-32m.zip
+    processed:
+    - research/cache/processed/movielens32m.npz
+    - research/cache/processed/movielens32m_content.npz
+    - research/cache/processed/movielens32m_meta.json
+  acquisition_commands:
+  - curl -L -o research/cache/raw/ml-32m.zip https://files.grouplens.org/datasets/movielens/ml-32m.zip
+  - .venv/bin/python research/datasets/scripts/prepare_datasets.py --only movielens
+  license_flag: Research only; no commercial/revenue-bearing use without GroupLens permission; acknowledge GroupLens.
+  commercial_claim_allowed: false
+- dataset_id: hetrec2011-lastfm-2k
+  name: HetRec 2011 Last.fm 2K
+  publisher: GroupLens / HetRec 2011 workshop organizers (Cantador, Brusilovsky, Kuflik)
+  paper: Cantador, I., Brusilovsky, P., Kuflik, T. (2011). 2nd Workshop on Information Heterogeneity and Fusion
+    in Recommender Systems (HetRec 2011). RecSys 2011.
+  official_page: https://grouplens.org/datasets/hetrec-2011/
+  repository: https://files.grouplens.org/datasets/hetrec2011/hetrec2011-lastfm-2k.zip
+  release_version: HetRec 2011 release (lastfm-2k)
+  collection_period: Not stated in files; no timestamps present.
+  domain: music / social tagging
+  task_families:
+  - general_recommendation
+  - cold_start_content
+  scale:
+    users: 1892
+    items: 17632
+    interactions: 92834
+    extra: Original file lists 17,634 artists including artists without user_artists rows; 17,632 artists were kept
+      after joining user_artists. Artist tags and friend relations exist in the archive but were not used by the
+      validated protocol.
+  fields: 'user_artists.dat: userID, artistID, weight (listening count); artists.dat: id, name, url, pictureURL;
+    tags.dat / user_taggedartists.dat / user_friends.dat available in raw archive.'
+  event_types: Implicit listening counts (weight) aggregated per user-artist pair; no per-event timestamps.
+  timestamp_quality: No timestamps for listening events; grouped non-temporal per-user 80/10/10 split is used (documented
+    limitation).
+  exposure_and_propensity: No exposure log or propensities; listening counts are observational and self-selected.
+  missing_data: No missing weights in user_artists.dat; artist tag coverage is partial in the archive and unused.
+  known_biases: Popularity bias; social-network and tagging population skew; no negative feedback; static snapshot.
+  official_splits: No official split; our protocol uses grouped non-temporal per-user 80/10/10 splits over 3 seeds
+    with a fixed 1,200-user cohort.
+  license: HetRec 2011 dataset terms (research use; cite the workshop paper and follow the bundled README)
+  commercial_restrictions: Research-only terms as stated by the dataset README; no commercial claims without separate
+    permission.
+  redistribution_restrictions: Do not redistribute raw files; cite the workshop paper.
+  citation: I. Cantador, P. Brusilovsky, and T. Kuflik. 2011. Second Workshop on Information Heterogeneity and Fusion
+    in Recommender Systems (HetRec2011). In RecSys '11, pp. 387-388.
+  checksums:
+    raw:
+    - path: research/cache/raw/hetrec2011-lastfm-2k.zip
+      exists: true
+      bytes: 2589075
+      sha256: 6738f48195667ff03caaab4d32ca9a3133d8cc026b7c3cdaf6ce1010e913c59c
+    processed:
+    - path: research/cache/processed/lastfm2k.npz
+      exists: true
+      bytes: 5785506
+      sha256: ac0a17cd298461899bf1e785ae8e85807c77a41631e2e77e80c9cd99271bd0a8
+  acquisition_status: acquired_processed
+  local_paths:
+    raw:
+    - research/cache/raw/hetrec2011-lastfm-2k.zip
+    processed:
+    - research/cache/processed/lastfm2k.npz
+    - research/cache/processed/lastfm2k_meta.json
+  acquisition_commands:
+  - curl -L -o research/cache/raw/hetrec2011-lastfm-2k.zip https://files.grouplens.org/datasets/hetrec2011/hetrec2011-lastfm-2k.zip
+  - .venv/bin/python research/datasets/scripts/prepare_datasets.py --only lastfm
+  license_flag: Research terms only; cite HetRec 2011; no commercial claims.
+  commercial_claim_allowed: false
+- dataset_id: kuairec-v2
+  name: KuaiRec v2.0
+  publisher: Kuaishou Technology / Tsinghua University (KuaiRec authors)
+  paper: 'Gao, C., Li, S., Zhang, Y., Chen, J., Li, B., Lei, W., Jiang, P., He, X. (2022). KuaiRec: A Fully-observed
+    Dataset and Insights for Evaluating Recommender Systems. CIKM 2022. arXiv:2202.10842'
+  official_page: https://kuairec.com/
+  repository: https://github.com/kuairec/KuaiRec (code and caption/category CSV); https://zenodo.org/records/18164998
+    (data archive)
+  release_version: KuaiRec v2.0 (Zenodo record 18164998; archive named KuaiRec.zip)
+  collection_period: Big matrix timestamps span 2020-06-23 to 2020-09-10 UTC (derived from the prepared timestamp
+    column).
+  domain: short video / micro-video recommendation
+  task_families:
+  - short_video_ranking
+  - exposure_shift_dense_evaluation
+  - watch_ratio_graded_ranking
+  scale:
+    users: 7176
+    items: 10728
+    interactions: 12530806
+    extra: 'big_matrix: 12,530,806 rows, 7,176 users, 10,728 videos (16.3% dense; natural exposure); small_matrix:
+      4,676,570 rows, 1,411 users, 3,327 videos (99.6% dense; near-complete exposure).'
+  fields: user_id, item_id, timestamp, watch_ratio (play_duration/video_duration, clipped at 5 in processed file),
+    play_duration, video_duration (small matrix); video categories and caption-derived category embeddings from
+    kuairec_caption_category.csv (31 anonymous categories).
+  event_types: Video impressions with watch_ratio; binary relevance label watch_ratio >= 2 (common KuaiRec convention)
+    and graded gain min(watch_ratio, 5)/5.
+  timestamp_quality: Big matrix has complete numeric timestamps (no NaN). Small matrix has 181,992 NaN timestamps
+    out of 4,676,570 rows (3.9%); small matrix is used only for the exposure-shift diagnostic, not timestamp-based
+    splitting.
+  exposure_and_propensity: Big matrix records natural logged exposure without propensities. Small matrix is near-complete
+    (99.6% dense) exposure for its user-item grid, making it suitable for exposure-shift diagnostics; it is not
+    randomized.
+  missing_data: 'Big matrix: no missing timestamps or watch_ratio. Small matrix: 181,992 missing timestamps; watch_ratio
+    complete. Content categories cover 10,728 items with 1-4 categories per item.'
+  known_biases: Natural exposure bias in the big matrix; dense small matrix is a subset of users/items with near-complete
+    exposure and may reflect collection-window artifacts; short-video popularity skew.
+  official_splits: No official single split; KuaiRec papers use random-exposure and temporal protocols. This program
+    uses global 80/90-percentile timestamp cutoffs with a 600-user cohort (seed 7) and a small-matrix dense diagnostic
+    (seed 7).
+  license: Repository LICENSE is CC BY-SA 4.0; Zenodo API metadata lists CC BY 4.0 (discrepancy noted; treated conservatively
+    as CC BY-SA 4.0)
+  commercial_restrictions: CC BY-SA 4.0 permits commercial use with attribution and share-alike; the research program
+    makes no commercial claims and treats the stricter repository license as controlling.
+  redistribution_restrictions: Attribution required; derivative data distributed under the same CC BY-SA 4.0 terms;
+    raw archive is not committed.
+  citation: 'Chongming Gao, Shijun Li, Yuan Zhang, Jiawei Chen, Biao Li, Wenqiang Lei, Peng Jiang, Xiangnan He.
+    2022. KuaiRec: A Fully-observed Dataset and Insights for Evaluating Recommender Systems. CIKM 2022.'
+  checksums:
+    raw:
+    - path: research/cache/raw/KuaiRec.zip
+      exists: true
+      bytes: 431964858
+      sha256: c23f211cf109c7a060a25a4afe9e8c681b1ccbbc816cca921d87ad37dd11c70c
+    - path: research/cache/raw/kuairec_caption_category.csv
+      exists: true
+      bytes: 1964578
+      sha256: 08f6ec40059c5a7ecdcebf615d080d9cf8f59f9497f6d66e8d5ccabdc7cab2d9
+    processed:
+    - path: research/cache/processed/kuairec_big.npz
+      exists: true
+      bytes: 250760870
+      sha256: 7b752087df4b56d86b4ea7eec87e3cade87e9952520a7adefde015f6034f72f6
+    - path: research/cache/processed/kuairec_small.npz
+      exists: true
+      bytes: 130983900
+      sha256: 70a267c3cd08a526682d6488f94a92d54c8b3ac47ca13bafa003dddfc364e895
+    - path: research/cache/processed/kuairec_content.npz
+      exists: true
+      bytes: 2061320
+      sha256: 2d1db661e46c761b00b8f90ddb63129ec2752b9dc1850ab1deb9136e4dad52ce
+  acquisition_status: acquired_processed
+  local_paths:
+    raw:
+    - research/cache/raw/KuaiRec.zip
+    - research/cache/raw/kuairec_caption_category.csv
+    processed:
+    - research/cache/processed/kuairec_big.npz
+    - research/cache/processed/kuairec_small.npz
+    - research/cache/processed/kuairec_content.npz
+    - research/cache/processed/kuairec_meta.json
+  acquisition_commands:
+  - '# KuaiRec.zip obtained from Zenodo record 18164998; caption/category CSV from the KuaiRec GitHub repository'
+  - .venv/bin/python research/datasets/scripts/prepare_datasets.py --only kuairec
+  license_flag: 'CC BY-SA 4.0 (repository) vs CC BY 4.0 (Zenodo metadata): treated as CC BY-SA 4.0.'
+  commercial_claim_allowed: true
+- dataset_id: open-bandit-dataset-men-v1
+  name: Open Bandit Dataset (ZOZOTOWN, men campaign)
+  publisher: ZOZO Research / Saito et al.
+  paper: 'Saito, Y., Aihara, S., Matsutani, M., Narita, Y. (2020). Open Bandit Dataset and Pipeline: Towards Realistic
+    and Reproducible Off-Policy Evaluation. arXiv:2008.07146 (NeurIPS 2021 Datasets and Benchmarks Track).'
+  official_page: https://research.zozo.com/data.html
+  repository: https://github.com/st-tech/zr-obp
+  release_version: Open Bandit Dataset v1 (7-day logs, 2019-11)
+  collection_period: 7 consecutive days; processed timestamps span 2019-11-23 to 2019-11-30 UTC.
+  domain: fashion e-commerce / off-policy evaluation
+  task_families:
+  - off_policy_evaluation
+  - counterfactual_policy_value
+  scale:
+    users: not exposed (anonymized session logs)
+    items: 34
+    interactions: 4077727
+    extra: 'Campaign men only: random/men 452,949 rows with 2,321 clicks (uniform behavior propensity 1/34 per position);
+      bts/men 4,077,727 rows with 27,495 clicks. 3 positions, 34 actions per position, 129,920 unique random-policy
+      impressions.'
+  fields: timestamp (impression id in seconds), position (1-3), item_id (0-33 action index), click (0/1), propensity_score
+    (behavior policy probability). Raw logs also contain user/item context features not extracted by the prepared
+    files.
+  event_types: Impression-level binary clicks logged under a known stochastic behavior policy.
+  timestamp_quality: Complete; random/men spans 2019-11-23 to 2019-11-30; impression id = timestamp; 7 daily blocks.
+  exposure_and_propensity: 'Known logged propensities: random/men = 1/34 for every action/position; bts/men has
+    small variable propensities (down to 1e-6). Random policy log is used for OPE; BTS log is used only for a descriptive
+    on-policy CTR reference.'
+  missing_data: No missing fields in the extracted columns. Context features exist in the raw archive but were not
+    used (reward model is context-free position-action).
+  known_biases: Single campaign (men) and limited 7-day window; small click counts; synthetic-style target policies
+    are not production policies; overlap depends on the target policy (empirical greedy policy has low ESS).
+  official_splits: No official split; our protocol fits reward model and target policy on days 0-2 and evaluates
+    OPE on days 3-6 of random/men, with impression-cluster bootstrap and day-block sensitivity.
+  license: 'Open Bandit Dataset: CC BY 4.0 per the paper (ZOZO Research); code in zr-obp is Apache-2.0'
+  commercial_restrictions: None stated under CC BY 4.0; attribution required; no production ZOZOTOWN claims.
+  redistribution_restrictions: Attribution required under CC BY 4.0; raw archive not committed.
+  citation: 'Yuta Saito, Shunsuke Aihara, Megumi Matsutani, Yusuke Narita. 2020. Open Bandit Dataset and Pipeline:
+    Towards Realistic and Reproducible Off-Policy Evaluation. arXiv:2008.07146.'
+  checksums:
+    raw:
+    - path: research/cache/raw/open_bandit_dataset.zip
+      exists: true
+      bytes: 412931917
+      sha256: e8ec18196582a5937381a1776382ca940689b90a18d2dcd1fb635be6df614d78
+    processed:
+    - path: research/cache/processed/obd_random_men.npz
+      exists: true
+      bytes: 7248456
+      sha256: 7ede858bd1ea536eebf648dfd7a1585a2e2e7ee043d0d75a548acc4551bcd019
+    - path: research/cache/processed/obd_bts_men.npz
+      exists: true
+      bytes: 65244904
+      sha256: 54aaf2253703f5578642645453f6955e9d693058fc835ae963d5d990177d82ae
+    - path: research/cache/processed/obd_item_context.npz
+      exists: true
+      bytes: 27086
+      sha256: 2f78b6d584cbef13699dfd12f695812c40e49f97059b55b3c282e555e63e1a69
+  acquisition_status: acquired_processed
+  local_paths:
+    raw:
+    - research/cache/raw/open_bandit_dataset.zip
+    processed:
+    - research/cache/processed/obd_random_men.npz
+    - research/cache/processed/obd_bts_men.npz
+    - research/cache/processed/obd_item_context.npz
+    - research/cache/processed/open_bandit_meta.json
+  acquisition_commands:
+  - '# Archive obtained from the official ZOZO Research data page (research.zozo.com/data.html)'
+  - .venv/bin/python research/datasets/scripts/prepare_datasets.py --only open_bandit
+  license_flag: CC BY 4.0 per paper; cite Saito et al. 2020; only the men campaign was used; bts/all avoided (6.3
+    GB uncompressed).
+  commercial_claim_allowed: true
+- dataset_id: amazon-digital-music-2023
+  name: Amazon Reviews 2023 - Digital_Music
+  publisher: McAuley Lab, University of California San Diego (Amazon Reviews 2023)
+  paper: Hou, Y., Li, J., He, Z., Yan, A., Chen, X., McAuley, J. (2024). Bridging Language and Items for Retrieval
+    and Recommendation. arXiv:2403.03952 (Amazon Reviews 2023).
+  official_page: https://amazon-reviews-2023.github.io/
+  repository: https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023
+  release_version: Amazon Reviews 2023 release (Hugging Face dataset McAuley-Lab/Amazon-Reviews-2023)
+  collection_period: Review timestamps present per interaction (Unix seconds in processed file); see dataset card
+    for collection details.
+  domain: 'e-commerce reviews: Digital_Music'
+  task_families:
+  - ecommerce_sessions
+  - cross_domain_transfer
+  - content_cold_start
+  scale:
+    users: 100952
+    items: 70511
+    interactions: 130434
+    extra: items_with_metadata=70511; duplicate (user,item) rows exist in raw reviews and are collapsed to the latest
+      review in the leave-one-out protocol.
+  fields: 'Reviews JSONL: rating, title, text, images, asin (parent_asin), user_id, timestamp, verified_purchase,
+    helpful_vote (raw archive); metadata JSONL: main_category, title, average_rating, rating_number, features, description,
+    price, images, etc. Prepared arrays keep user_idx, item_idx, timestamp, rating, verified; content file keeps
+    has_meta, avg_rating, rating_number, price, main_category, title_len.'
+  event_types: Product reviews with 1-5 star ratings and verified-purchase flags; implicit positives = any review.
+  timestamp_quality: 'Per-review Unix timestamps, complete in prepared files; exact timestamp ties exist for a few
+    users (reported in validation artifacts: tie users counted, zero temporal violations).'
+  exposure_and_propensity: No exposure log or propensities; reviews are self-selected after purchase/use. Not valid
+    for OPE.
+  missing_data: Metadata fields (price, avg_rating, rating_number, title_len) are partially missing for some items;
+    prepared content uses median imputation (single-category protocol) or source-category imputation (cross-category
+    protocol) with a has_meta indicator.
+  known_biases: Review selection and purchase bias; verified-purchase mix; category-specific popularity concentration;
+    metadata snapshot includes post-split information (avg_rating/rating_number are full-snapshot aggregates).
+  official_splits: No official split; our leave-one-out protocol deduplicates (user,item) keeping the latest review,
+    keeps items with train support >= 5 (single-category protocol), and holds out each user's last two interactions
+    (validation, test). Evaluation cohort up to 400 users (seed 7).
+  license: No explicit license field in the Amazon Reviews 2023 README/dataset card at acquisition time
+  commercial_restrictions: Unclear license; treat as research/evaluation terms only; no commercial or revenue-bearing
+    claims; do not redistribute raw review text.
+  redistribution_restrictions: Do not redistribute raw review text or metadata; only derived aggregates and checksums
+    are committed.
+  citation: Yupeng Hou, Jiacheng Li, Zhankui He, An Yan, Xiaming Chen, Julian McAuley. 2024. Bridging Language and
+    Items for Retrieval and Recommendation. arXiv:2403.03952.
+  checksums:
+    raw:
+    - path: research/cache/raw/Amazon_Digital_Music.jsonl
+      exists: true
+      bytes: 78823304
+      sha256: 9ac137137e55e34fce290670fdf44acee5afa2ffae541f4f3b366a835930a7c3
+    - path: research/cache/raw/Amazon_meta_Digital_Music.jsonl
+      exists: true
+      bytes: 67097002
+      sha256: 7f5387e99b70631d919c87005269c555e8886ae9a60c4c59a9b6ed7881acbbec
+    processed:
+    - path: research/cache/processed/amazon-digital-music-2023.npz
+      exists: true
+      bytes: 24296832
+      sha256: eb37766cf683b2f06a5b9a46ae076cbef51086b93cc297b79a9a3efa81aa7022
+    - path: research/cache/processed/amazon-digital-music-2023_content.npz
+      exists: true
+      bytes: 10225625
+      sha256: a5934b645350b32a9e257a3a1e33fd4917768249e6c0f1ca9cae4446b29d2c82
+  acquisition_status: acquired_processed
+  local_paths:
+    raw:
+    - research/cache/raw/Amazon_Digital_Music.jsonl
+    - research/cache/raw/Amazon_meta_Digital_Music.jsonl
+    processed:
+    - research/cache/processed/amazon-digital-music-2023.npz
+    - research/cache/processed/amazon-digital-music-2023_content.npz
+    - research/cache/processed/amazon-digital-music-2023_meta.json
+  acquisition_commands:
+  - '# Files Amazon_Digital_Music.jsonl and Amazon_meta_Digital_Music.jsonl downloaded from Hugging Face McAuley-Lab/Amazon-Reviews-2023'
+  - .venv/bin/python research/datasets/scripts/prepare_datasets.py --only amazon
+  license_flag: No explicit license in README/dataset card; research terms only; no commercial claims.
+  commercial_claim_allowed: false
+  role_in_program: cross-category transfer source
+- dataset_id: amazon-gift-cards-2023
+  name: Amazon Reviews 2023 - Gift_Cards
+  publisher: McAuley Lab, University of California San Diego (Amazon Reviews 2023)
+  paper: Hou, Y., Li, J., He, Z., Yan, A., Chen, X., McAuley, J. (2024). Bridging Language and Items for Retrieval
+    and Recommendation. arXiv:2403.03952 (Amazon Reviews 2023).
+  official_page: https://amazon-reviews-2023.github.io/
+  repository: https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023
+  release_version: Amazon Reviews 2023 release (Hugging Face dataset McAuley-Lab/Amazon-Reviews-2023)
+  collection_period: Review timestamps present per interaction (Unix seconds in processed file); see dataset card
+    for collection details.
+  domain: 'e-commerce reviews: Gift_Cards'
+  task_families:
+  - ecommerce_sessions
+  - cross_domain_transfer
+  - content_cold_start
+  scale:
+    users: 132732
+    items: 1137
+    interactions: 152410
+    extra: items_with_metadata=1137; duplicate (user,item) rows exist in raw reviews and are collapsed to the latest
+      review in the leave-one-out protocol.
+  fields: 'Reviews JSONL: rating, title, text, images, asin (parent_asin), user_id, timestamp, verified_purchase,
+    helpful_vote (raw archive); metadata JSONL: main_category, title, average_rating, rating_number, features, description,
+    price, images, etc. Prepared arrays keep user_idx, item_idx, timestamp, rating, verified; content file keeps
+    has_meta, avg_rating, rating_number, price, main_category, title_len.'
+  event_types: Product reviews with 1-5 star ratings and verified-purchase flags; implicit positives = any review.
+  timestamp_quality: 'Per-review Unix timestamps, complete in prepared files; exact timestamp ties exist for a few
+    users (reported in validation artifacts: tie users counted, zero temporal violations).'
+  exposure_and_propensity: No exposure log or propensities; reviews are self-selected after purchase/use. Not valid
+    for OPE.
+  missing_data: Metadata fields (price, avg_rating, rating_number, title_len) are partially missing for some items;
+    prepared content uses median imputation (single-category protocol) or source-category imputation (cross-category
+    protocol) with a has_meta indicator.
+  known_biases: Review selection and purchase bias; verified-purchase mix; category-specific popularity concentration;
+    metadata snapshot includes post-split information (avg_rating/rating_number are full-snapshot aggregates).
+  official_splits: No official split; our leave-one-out protocol deduplicates (user,item) keeping the latest review,
+    keeps items with train support >= 5 (single-category protocol), and holds out each user's last two interactions
+    (validation, test). Evaluation cohort up to 400 users (seed 7).
+  license: No explicit license field in the Amazon Reviews 2023 README/dataset card at acquisition time
+  commercial_restrictions: Unclear license; treat as research/evaluation terms only; no commercial or revenue-bearing
+    claims; do not redistribute raw review text.
+  redistribution_restrictions: Do not redistribute raw review text or metadata; only derived aggregates and checksums
+    are committed.
+  citation: Yupeng Hou, Jiacheng Li, Zhankui He, An Yan, Xiaming Chen, Julian McAuley. 2024. Bridging Language and
+    Items for Retrieval and Recommendation. arXiv:2403.03952.
+  checksums:
+    raw:
+    - path: research/cache/raw/Amazon_Gift_Cards.jsonl
+      exists: true
+      bytes: 50231035
+      sha256: b7ceead0dd6378eebfc6f4736402f85cc08e8dcb328f813c95ca68fc62d9544e
+    - path: research/cache/raw/Amazon_meta_Gift_Cards.jsonl
+      exists: true
+      bytes: 2038189
+      sha256: 7909903c85f0690b4ff653981724af1ea6473e7b21a7e32c7adae5026240808f
+    processed:
+    - path: research/cache/processed/amazon-gift-cards-2023.npz
+      exists: true
+      bytes: 19880368
+      sha256: 1f2c76d30a211c5ff0ac2481e957bfda624a50a950a091b644c746ef6c596e0f
+    - path: research/cache/processed/amazon-gift-cards-2023_content.npz
+      exists: true
+      bytes: 166395
+      sha256: b165325c1af8a7d3584f0ec709d1a2eec6bb361e84dfa078f8f77f2d191ca49a
+  acquisition_status: acquired_processed
+  local_paths:
+    raw:
+    - research/cache/raw/Amazon_Gift_Cards.jsonl
+    - research/cache/raw/Amazon_meta_Gift_Cards.jsonl
+    processed:
+    - research/cache/processed/amazon-gift-cards-2023.npz
+    - research/cache/processed/amazon-gift-cards-2023_content.npz
+    - research/cache/processed/amazon-gift-cards-2023_meta.json
+  acquisition_commands:
+  - '# Files Amazon_Gift_Cards.jsonl and Amazon_meta_Gift_Cards.jsonl downloaded from Hugging Face McAuley-Lab/Amazon-Reviews-2023'
+  - .venv/bin/python research/datasets/scripts/prepare_datasets.py --only amazon
+  license_flag: No explicit license in README/dataset card; research terms only; no commercial claims.
+  commercial_claim_allowed: false
+  role_in_program: cross-category transfer source
+- dataset_id: amazon-magazine-subscriptions-2023
+  name: Amazon Reviews 2023 - Magazine_Subscriptions
+  publisher: McAuley Lab, University of California San Diego (Amazon Reviews 2023)
+  paper: Hou, Y., Li, J., He, Z., Yan, A., Chen, X., McAuley, J. (2024). Bridging Language and Items for Retrieval
+    and Recommendation. arXiv:2403.03952 (Amazon Reviews 2023).
+  official_page: https://amazon-reviews-2023.github.io/
+  repository: https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023
+  release_version: Amazon Reviews 2023 release (Hugging Face dataset McAuley-Lab/Amazon-Reviews-2023)
+  collection_period: Review timestamps present per interaction (Unix seconds in processed file); see dataset card
+    for collection details.
+  domain: 'e-commerce reviews: Magazine_Subscriptions'
+  task_families:
+  - ecommerce_sessions
+  - cross_domain_transfer
+  - content_cold_start
+  scale:
+    users: 60144
+    items: 3391
+    interactions: 71497
+    extra: items_with_metadata=3391; duplicate (user,item) rows exist in raw reviews and are collapsed to the latest
+      review in the leave-one-out protocol.
+  fields: 'Reviews JSONL: rating, title, text, images, asin (parent_asin), user_id, timestamp, verified_purchase,
+    helpful_vote (raw archive); metadata JSONL: main_category, title, average_rating, rating_number, features, description,
+    price, images, etc. Prepared arrays keep user_idx, item_idx, timestamp, rating, verified; content file keeps
+    has_meta, avg_rating, rating_number, price, main_category, title_len.'
+  event_types: Product reviews with 1-5 star ratings and verified-purchase flags; implicit positives = any review.
+  timestamp_quality: 'Per-review Unix timestamps, complete in prepared files; exact timestamp ties exist for a few
+    users (reported in validation artifacts: tie users counted, zero temporal violations).'
+  exposure_and_propensity: No exposure log or propensities; reviews are self-selected after purchase/use. Not valid
+    for OPE.
+  missing_data: Metadata fields (price, avg_rating, rating_number, title_len) are partially missing for some items;
+    prepared content uses median imputation (single-category protocol) or source-category imputation (cross-category
+    protocol) with a has_meta indicator.
+  known_biases: Review selection and purchase bias; verified-purchase mix; category-specific popularity concentration;
+    metadata snapshot includes post-split information (avg_rating/rating_number are full-snapshot aggregates).
+  official_splits: No official split; our leave-one-out protocol deduplicates (user,item) keeping the latest review,
+    keeps items with train support >= 5 (single-category protocol), and holds out each user's last two interactions
+    (validation, test). Evaluation cohort up to 400 users (seed 7).
+  license: No explicit license field in the Amazon Reviews 2023 README/dataset card at acquisition time
+  commercial_restrictions: Unclear license; treat as research/evaluation terms only; no commercial or revenue-bearing
+    claims; do not redistribute raw review text.
+  redistribution_restrictions: Do not redistribute raw review text or metadata; only derived aggregates and checksums
+    are committed.
+  citation: Yupeng Hou, Jiacheng Li, Zhankui He, An Yan, Xiaming Chen, Julian McAuley. 2024. Bridging Language and
+    Items for Retrieval and Recommendation. arXiv:2403.03952.
+  checksums:
+    raw:
+    - path: research/cache/raw/Amazon_Magazine_Subscriptions.jsonl
+      exists: true
+      bytes: 33297013
+      sha256: bf36b04bbfb41f43c49b4adbdc13969014311ffb2344f706d13c35cdea5662da
+    - path: research/cache/raw/Amazon_meta_Magazine_Subscriptions.jsonl
+      exists: true
+      bytes: 4096541
+      sha256: b325bc690a4b705338dfc3dd45ace5ec643dc6212cbb0c614a9b05f236ec12ab
+    processed:
+    - path: research/cache/processed/amazon-magazine-subscriptions-2023.npz
+      exists: true
+      bytes: 9421182
+      sha256: 61f6b898f8d26122bd1233550962d6a26cf724b299e0c09a694c6fe12cf920db
+    - path: research/cache/processed/amazon-magazine-subscriptions-2023_content.npz
+      exists: true
+      bytes: 493225
+      sha256: 55e869a8140b0bcda386820f1a42fa7aee3d4ddc0763d3d1cdaa71cb8952ff01
+  acquisition_status: acquired_processed
+  local_paths:
+    raw:
+    - research/cache/raw/Amazon_Magazine_Subscriptions.jsonl
+    - research/cache/raw/Amazon_meta_Magazine_Subscriptions.jsonl
+    processed:
+    - research/cache/processed/amazon-magazine-subscriptions-2023.npz
+    - research/cache/processed/amazon-magazine-subscriptions-2023_content.npz
+    - research/cache/processed/amazon-magazine-subscriptions-2023_meta.json
+  acquisition_commands:
+  - '# Files Amazon_Magazine_Subscriptions.jsonl and Amazon_meta_Magazine_Subscriptions.jsonl downloaded from Hugging
+    Face McAuley-Lab/Amazon-Reviews-2023'
+  - .venv/bin/python research/datasets/scripts/prepare_datasets.py --only amazon
+  license_flag: No explicit license in README/dataset card; research terms only; no commercial claims.
+  commercial_claim_allowed: false
+  role_in_program: cross-category transfer source
+- dataset_id: amazon-subscription-boxes-2023
+  name: Amazon Reviews 2023 - Subscription_Boxes
+  publisher: McAuley Lab, University of California San Diego (Amazon Reviews 2023)
+  paper: Hou, Y., Li, J., He, Z., Yan, A., Chen, X., McAuley, J. (2024). Bridging Language and Items for Retrieval
+    and Recommendation. arXiv:2403.03952 (Amazon Reviews 2023).
+  official_page: https://amazon-reviews-2023.github.io/
+  repository: https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023
+  release_version: Amazon Reviews 2023 release (Hugging Face dataset McAuley-Lab/Amazon-Reviews-2023)
+  collection_period: Review timestamps present per interaction (Unix seconds in processed file); see dataset card
+    for collection details.
+  domain: 'e-commerce reviews: Subscription_Boxes'
+  task_families:
+  - ecommerce_sessions
+  - cross_domain_transfer
+  - content_cold_start
+  scale:
+    users: 15237
+    items: 641
+    interactions: 16216
+    extra: items_with_metadata=641; duplicate (user,item) rows exist in raw reviews and are collapsed to the latest
+      review in the leave-one-out protocol.
+  fields: 'Reviews JSONL: rating, title, text, images, asin (parent_asin), user_id, timestamp, verified_purchase,
+    helpful_vote (raw archive); metadata JSONL: main_category, title, average_rating, rating_number, features, description,
+    price, images, etc. Prepared arrays keep user_idx, item_idx, timestamp, rating, verified; content file keeps
+    has_meta, avg_rating, rating_number, price, main_category, title_len.'
+  event_types: Product reviews with 1-5 star ratings and verified-purchase flags; implicit positives = any review.
+  timestamp_quality: 'Per-review Unix timestamps, complete in prepared files; exact timestamp ties exist for a few
+    users (reported in validation artifacts: tie users counted, zero temporal violations).'
+  exposure_and_propensity: No exposure log or propensities; reviews are self-selected after purchase/use. Not valid
+    for OPE.
+  missing_data: Metadata fields (price, avg_rating, rating_number, title_len) are partially missing for some items;
+    prepared content uses median imputation (single-category protocol) or source-category imputation (cross-category
+    protocol) with a has_meta indicator.
+  known_biases: Review selection and purchase bias; verified-purchase mix; category-specific popularity concentration;
+    metadata snapshot includes post-split information (avg_rating/rating_number are full-snapshot aggregates).
+  official_splits: No official split; our leave-one-out protocol deduplicates (user,item) keeping the latest review,
+    keeps items with train support >= 5 (single-category protocol), and holds out each user's last two interactions
+    (validation, test). Evaluation cohort up to 400 users (seed 7).
+  license: No explicit license field in the Amazon Reviews 2023 README/dataset card at acquisition time
+  commercial_restrictions: Unclear license; treat as research/evaluation terms only; no commercial or revenue-bearing
+    claims; do not redistribute raw review text.
+  redistribution_restrictions: Do not redistribute raw review text or metadata; only derived aggregates and checksums
+    are committed.
+  citation: Yupeng Hou, Jiacheng Li, Zhankui He, An Yan, Xiaming Chen, Julian McAuley. 2024. Bridging Language and
+    Items for Retrieval and Recommendation. arXiv:2403.03952.
+  checksums:
+    raw:
+    - path: research/cache/raw/Amazon_Subscription_Boxes.jsonl
+      exists: true
+      bytes: 8953020
+      sha256: 52e08112faa2b8769b35d364cbd3b8ac674ddd56621b171e7531a5a2071f460f
+    - path: research/cache/raw/Amazon_meta_Subscription_Boxes.jsonl
+      exists: true
+      bytes: 1399864
+      sha256: b29c7bb1e3ad1419c33142c76d39782a9b8ae2fcbe27641186b88a10e1f31575
+    processed:
+    - path: research/cache/processed/amazon-subscription-boxes-2023.npz
+      exists: true
+      bytes: 2326028
+      sha256: 89fcbea80d4ca4cc30f0c7c2d35c0103124b9b8a3e3c86d1b0c02d7b3306c96e
+    - path: research/cache/processed/amazon-subscription-boxes-2023_content.npz
+      exists: true
+      bytes: 94475
+      sha256: 99383f2e0c69b30d091bfe0fc7fa36c6f6a402005088d29156a86ca06ebf23cd
+  acquisition_status: acquired_processed
+  local_paths:
+    raw:
+    - research/cache/raw/Amazon_Subscription_Boxes.jsonl
+    - research/cache/raw/Amazon_meta_Subscription_Boxes.jsonl
+    processed:
+    - research/cache/processed/amazon-subscription-boxes-2023.npz
+    - research/cache/processed/amazon-subscription-boxes-2023_content.npz
+    - research/cache/processed/amazon-subscription-boxes-2023_meta.json
+  acquisition_commands:
+  - '# Files Amazon_Subscription_Boxes.jsonl and Amazon_meta_Subscription_Boxes.jsonl downloaded from Hugging Face
+    McAuley-Lab/Amazon-Reviews-2023'
+  - .venv/bin/python research/datasets/scripts/prepare_datasets.py --only amazon
+  license_flag: No explicit license in README/dataset card; research terms only; no commercial claims.
+  commercial_claim_allowed: false
+  role_in_program: within-category evaluation and cross-category overlap check (insufficient overlap for user-level
+    transfer)
+- dataset_id: criteo-1tb-shard-day2015-02-15
+  name: Criteo 1TB Click Logs - one shard (day 2015-02-15, part-00015)
+  publisher: Criteo AI Lab
+  paper: Criteo AI Lab (2014). Display Advertising Challenge / Criteo 1TB Click Logs dataset description.
+  official_page: https://ailab.criteo.com/download-criteo-1tb-click-logs/
+  repository: https://huggingface.co/datasets/criteo/CriteoClickLogs
+  release_version: Criteo 1TB (24 daily files, 2015-02-15 is the sample day); one parquet shard day2015-02-15_shard000.parquet
+  collection_period: Day 2015-02-15 only (one day of 24 in the full release).
+  domain: display advertising / CTR prediction and calibration
+  task_families:
+  - ctr_calibration
+  - probability_calibration
+  - tabular_click_prediction
+  scale:
+    users: not identified (anonymized impressions)
+    items: not applicable (ad impressions)
+    interactions: 1529035
+    extra: 'PARTIAL SCOPE: 1,529,035 rows of one 93 MB shard; the full dataset is ~1 TB and was not acquired (local
+      disk constraint).'
+  fields: label (click 0/1), 13 integer count features (integer_feature_1..13, missing values present), 26 categorical
+    string features (categorical_feature_1..26, hashed with FNV-1a into 262,144 buckets in our runner). No timestamp
+    column and no feature semantics are disclosed.
+  event_types: Ad impression with binary click label.
+  timestamp_quality: No timestamp column. Row order is assumed to preserve chronological ordering as a proxy; this
+    is not verifiable from the shard.
+  exposure_and_propensity: No propensities or exposure metadata; CTR prediction only, no policy-value claims.
+  missing_data: Missing values occur in integer and categorical features; prepared numeric features add missing
+    indicators and a categorical missing-count feature.
+  known_biases: Single day, single shard, anonymized features, positive/negative subsampling documented by Criteo,
+    possible unverified row ordering; not representative of full 1 TB results.
+  official_splits: No official split for the 1 TB release; our protocol uses row-index 70/15/15 train/validation/test
+    with fixed 2-3 epoch small models and validation-fit temperature scaling.
+  license: cc-by-nc-sa-4.0 (per Hugging Face criteo/CriteoClickLogs dataset card)
+  commercial_restrictions: Non-commercial use only; share-alike; no commercial claims may be derived.
+  redistribution_restrictions: Share-alike applies to derivatives; raw parquet not committed.
+  citation: Criteo 1TB Click Logs dataset, Criteo AI Lab. https://ailab.criteo.com/download-criteo-1tb-click-logs/
+  checksums:
+    raw:
+    - path: research/cache/raw/criteo/day2015-02-15_shard000.parquet
+      exists: true
+      bytes: 97084253
+      sha256: 28e364447b86a1430431fe042a005effabd856348fe29c82ef4700f6ae8ceccc
+    processed: []
+  acquisition_status: acquired_partial_one_shard
+  local_paths:
+    raw:
+    - research/cache/raw/criteo/day2015-02-15_shard000.parquet
+    processed: []
+  acquisition_commands:
+  - '# One parquet shard obtained from Hugging Face criteo/CriteoClickLogs (day 2015-02-15 shard 000); full 1 TB
+    not downloaded'
+  license_flag: CC BY-NC-SA 4.0; partial scope (one shard of one day); no full-dataset claims.
+  commercial_claim_allowed: false
+- dataset_id: mind-news-recommendation
+  name: MIND (Microsoft News Dataset)
+  publisher: Microsoft Research
+  paper: 'Wu, F. et al. (2020). MIND: A Large-scale Dataset for News Recommendation. ACL 2020. arXiv:2006.06599'
+  official_page: https://msnews.github.io/
+  repository: https://github.com/msnews/msnews.github.io
+  release_version: MIND large / small (not downloaded)
+  collection_period: Not acquired
+  domain: news recommendation
+  task_families:
+  - news_recommendation
+  - cold_start
+  scale:
+    users: unknown
+    items: unknown
+    interactions: unknown
+  fields: News metadata, impression logs, click labels (per paper).
+  event_types: Impression and click logs.
+  timestamp_quality: Unknown (not acquired).
+  exposure_and_propensity: Logged impressions; propensities not provided.
+  missing_data: Unknown.
+  known_biases: Unknown (not acquired).
+  official_splits: Official train/dev/test splits exist in the release (not used).
+  license: Microsoft Research License Terms (requires explicit acceptance)
+  commercial_restrictions: Requires accepting Microsoft Research License; non-commercial/research restrictions.
+  redistribution_restrictions: Do not redistribute; requires license acceptance.
+  citation: 'Fangzhao Wu et al. 2020. MIND: A Large-scale Dataset for News Recommendation. ACL 2020.'
+  checksums:
+    raw: []
+    processed: []
+  acquisition_status: blocked_license_acceptance_required
+  local_paths:
+    raw: []
+    processed: []
+  acquisition_commands: []
+  license_flag: MSR license requires acceptance by the user; not bypassed. The GitHub page links an unofficial Hugging
+    Face mirror which was not used.
+  commercial_claim_allowed: false
+  blocked_reason: Requires accepting the Microsoft Research License; accounts/agreements cannot be accepted on the
+    user's behalf.
+- dataset_id: yelp-open-dataset
+  name: Yelp Open Dataset / Yelp Dataset Challenge
+  publisher: Yelp Inc.
+  paper: Yelp Dataset Challenge (company dataset; no peer-reviewed dataset paper)
+  official_page: https://www.yelp.com/dataset
+  repository: https://www.yelp.com/dataset/download
+  release_version: Current release (not downloaded)
+  collection_period: Not acquired
+  domain: local business reviews / recommendation
+  task_families:
+  - recommendation
+  - review_ranking
+  scale:
+    users: unknown
+    items: unknown
+    interactions: unknown
+  fields: Reviews, users, businesses, check-ins, tips (per dataset page).
+  event_types: Reviews with star ratings, tips and check-ins.
+  timestamp_quality: Unknown (not acquired).
+  exposure_and_propensity: No exposure log or propensities.
+  missing_data: Unknown.
+  known_biases: Unknown (not acquired).
+  official_splits: None used.
+  license: Yelp Dataset License Agreement / academic and research terms
+  commercial_restrictions: Restricted academic/research use.
+  redistribution_restrictions: Do not redistribute without agreement.
+  citation: Yelp Open Dataset, https://www.yelp.com/dataset
+  checksums:
+    raw: []
+    processed: []
+  acquisition_status: blocked_http_403_and_terms
+  local_paths:
+    raw: []
+    processed: []
+  acquisition_commands: []
+  license_flag: Yelp academic/usage terms and automated download returned HTTP 403; not pursued.
+  commercial_claim_allowed: false
+  blocked_reason: Download returned HTTP 403 and the dataset requires accepting Yelp's license/usage terms.
+- dataset_id: criteo-1tb-full
+  name: Criteo 1TB Click Logs (full 24-day dataset)
+  publisher: Criteo AI Lab
+  paper: Criteo AI Lab (2014). Criteo 1TB Click Logs dataset description.
+  official_page: https://ailab.criteo.com/download-criteo-1tb-click-logs/
+  repository: https://huggingface.co/datasets/criteo/CriteoClickLogs
+  release_version: Full 1 TB, 24 daily files
+  collection_period: 24 days (full release)
+  domain: display advertising / CTR
+  task_families:
+  - ctr_calibration
+  scale:
+    users: not identified
+    items: not applicable
+    interactions: ~4.4 billion rows (full 1 TB)
+  fields: Same 40 columns as the acquired shard.
+  event_types: Ad impressions with clicks.
+  timestamp_quality: No timestamp column.
+  exposure_and_propensity: No propensities.
+  missing_data: Missing values in features.
+  known_biases: Anonymized features; subsampling documented by Criteo.
+  official_splits: No official split; full release not used.
+  license: cc-by-nc-sa-4.0
+  commercial_restrictions: Non-commercial only; share-alike.
+  redistribution_restrictions: Share-alike; do not commit raw data.
+  citation: Criteo 1TB Click Logs dataset, Criteo AI Lab.
+  checksums:
+    raw: []
+    processed: []
+  acquisition_status: blocked_size_only_one_shard_acquired
+  local_paths:
+    raw: []
+    processed: []
+  acquisition_commands: []
+  license_flag: Full 1 TB exceeds local disk (~5 GB free at acquisition start); only one 93 MB shard was acquired
+    and every Criteo result is labeled partial.
+  commercial_claim_allowed: false
+  blocked_reason: Full dataset is ~1 TB; local disk could not hold it. One shard is acquired and reported separately.
+- dataset_id: kuairand
+  name: KuaiRand (short video, randomized exposure)
+  publisher: Kuaishou Technology / KuaiRand authors
+  paper: 'Gao, C. et al. (2022). KuaiRand: An Unbiased Sequential Recommendation Dataset with Randomly Exposed Videos.
+    CIKM 2022. arXiv:2206.08753'
+  official_page: https://kuairand.com/
+  repository: https://github.com/KuaiRand/KuaiRand
+  release_version: Not downloaded
+  collection_period: Not acquired
+  domain: short video
+  task_families:
+  - short_video_ranking
+  - randomized_exposure
+  scale:
+    users: unknown
+    items: unknown
+    interactions: unknown
+  fields: Video logs with randomized exposure flags (per paper).
+  event_types: Video impressions and interactions.
+  timestamp_quality: Unknown (not acquired).
+  exposure_and_propensity: Randomized exposure subset exists in the release; not used here.
+  missing_data: Unknown.
+  known_biases: Unknown.
+  official_splits: Unknown.
+  license: KuaiRand dataset terms (see official page; registration/agreement)
+  commercial_restrictions: Unknown; registration/terms.
+  redistribution_restrictions: Do not redistribute.
+  citation: 'Chongming Gao et al. 2022. KuaiRand: An Unbiased Sequential Recommendation Dataset with Randomly Exposed
+    Videos. CIKM 2022.'
+  checksums:
+    raw: []
+    processed: []
+  acquisition_status: not_acquired_terms_and_size_not_pursued
+  local_paths:
+    raw: []
+    processed: []
+  acquisition_commands: []
+  license_flag: Download requires registration/terms acceptance; not pursued.
+  commercial_claim_allowed: false
+  blocked_reason: Registration/terms and size were not pursued within the local budget.
+- dataset_id: kuaisar
+  name: KuaiSAR (search and recommendation unified)
+  publisher: Kuaishou Technology / KuaiSAR authors
+  paper: 'Sun, Z. et al. (2023). KuaiSAR: A Unified Search And Recommendation Dataset. CIKM 2023.'
+  official_page: https://github.com/xiangyu-mm/KuaiSAR
+  repository: https://github.com/xiangyu-mm/KuaiSAR
+  release_version: Not downloaded
+  collection_period: Not acquired
+  domain: short video / search+recommendation
+  task_families:
+  - search_recommendation_joint
+  scale:
+    users: unknown
+    items: unknown
+    interactions: unknown
+  fields: Search and recommendation logs (per paper).
+  event_types: Search queries, impressions, clicks.
+  timestamp_quality: Unknown (not acquired).
+  exposure_and_propensity: Unknown.
+  missing_data: Unknown.
+  known_biases: Unknown.
+  official_splits: Unknown.
+  license: KuaiSAR terms (see repository)
+  commercial_restrictions: Unknown; terms required.
+  redistribution_restrictions: Do not redistribute.
+  citation: 'Zhongxiang Sun et al. 2023. KuaiSAR: A Unified Search And Recommendation Dataset. CIKM 2023.'
+  checksums:
+    raw: []
+    processed: []
+  acquisition_status: not_acquired_terms_and_size_not_pursued
+  local_paths:
+    raw: []
+    processed: []
+  acquisition_commands: []
+  license_flag: Terms/size not pursued within the local budget.
+  commercial_claim_allowed: false
+  blocked_reason: Not pursued within the local budget (terms/size).
+- dataset_id: yoochoose-recsys2015
+  name: YOOCHOOSE RecSys 2015 Challenge
+  publisher: YOOCHOOSE GmbH / ACM RecSys 2015
+  paper: RecSys 2015 Challenge dataset (Brodnicki et al.); see challenge page
+  official_page: https://recsys.acm.org/recsys15/challenge/
+  repository: https://recsys.acm.org/recsys15/challenge/
+  release_version: Not downloaded
+  collection_period: Not acquired
+  domain: e-commerce sessions / session-based recommendation
+  task_families:
+  - session_based_recommendation
+  scale:
+    users: unknown
+    items: unknown
+    interactions: unknown
+  fields: Session clicks (per challenge page).
+  event_types: Clicks in sessions.
+  timestamp_quality: Unknown (not acquired).
+  exposure_and_propensity: None.
+  missing_data: Unknown.
+  known_biases: Unknown.
+  official_splits: Unknown.
+  license: Challenge terms / registration
+  commercial_restrictions: Unknown.
+  redistribution_restrictions: Do not redistribute.
+  citation: YOOCHOOSE RecSys 2015 Challenge dataset.
+  checksums:
+    raw: []
+    processed: []
+  acquisition_status: not_acquired_terms_not_pursued
+  local_paths:
+    raw: []
+    processed: []
+  acquisition_commands: []
+  license_flag: Challenge terms/registration; not pursued.
+  commercial_claim_allowed: false
+  blocked_reason: Terms/registration and size not pursued within the local budget.
+- dataset_id: retailrocket-ecommerce
+  name: RetailRocket E-commerce Dataset
+  publisher: RetailRocket (Kaggle)
+  paper: No peer-reviewed dataset paper; Kaggle dataset description
+  official_page: https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset
+  repository: https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset
+  release_version: Not downloaded
+  collection_period: Not acquired
+  domain: e-commerce events
+  task_families:
+  - ecommerce_sessions
+  scale:
+    users: unknown
+    items: unknown
+    interactions: unknown
+  fields: Events (view, addtocart, transaction), item properties (per Kaggle description).
+  event_types: View / add-to-cart / transaction.
+  timestamp_quality: Unknown (not acquired).
+  exposure_and_propensity: None.
+  missing_data: Unknown.
+  known_biases: Unknown.
+  official_splits: Unknown.
+  license: Kaggle dataset terms (requires Kaggle account)
+  commercial_restrictions: Unknown; Kaggle terms.
+  redistribution_restrictions: Do not redistribute.
+  citation: RetailRocket E-commerce Dataset, Kaggle.
+  checksums:
+    raw: []
+    processed: []
+  acquisition_status: not_acquired_account_required
+  local_paths:
+    raw: []
+    processed: []
+  acquisition_commands: []
+  license_flag: Requires Kaggle account/login; not pursued.
+  commercial_claim_allowed: false
+  blocked_reason: Kaggle account/login required; not pursued.
+- dataset_id: netflix-prize
+  name: Netflix Prize Dataset
+  publisher: Netflix
+  paper: Bennett, J., Lanning, S. (2007). The Netflix Prize. KDD Cup and Workshop 2007.
+  official_page: https://www.kaggle.com/datasets/netflix-inc/netflix-prize-data
+  repository: https://www.kaggle.com/datasets/netflix-inc/netflix-prize-data
+  release_version: Not downloaded
+  collection_period: Not acquired
+  domain: movies / explicit ratings
+  task_families:
+  - general_recommendation
+  scale:
+    users: unknown
+    items: unknown
+    interactions: unknown
+  fields: User-movie ratings with dates (per dataset card).
+  event_types: Explicit 1-5 star ratings.
+  timestamp_quality: Unknown (not acquired).
+  exposure_and_propensity: None.
+  missing_data: Unknown.
+  known_biases: Unknown.
+  official_splits: Unknown.
+  license: Netflix Prize data terms (Kaggle distribution)
+  commercial_restrictions: Research/competition terms; no commercial claims.
+  redistribution_restrictions: Do not redistribute.
+  citation: J. Bennett and S. Lanning. 2007. The Netflix Prize. KDD Cup and Workshop 2007.
+  checksums:
+    raw: []
+    processed: []
+  acquisition_status: not_acquired_account_and_terms_not_pursued
+  local_paths:
+    raw: []
+    processed: []
+  acquisition_commands: []
+  license_flag: Account/terms and size not pursued; MovieLens-32M already covers movie ratings.
+  commercial_claim_allowed: false
+  blocked_reason: Account/terms not pursued; overlapping domain already covered.
+summary:
+  acquired:
+  - movielens-32m
+  - hetrec2011-lastfm-2k
+  - kuairec-v2
+  - open-bandit-dataset-men-v1
+  - amazon-digital-music-2023
+  - amazon-gift-cards-2023
+  - amazon-magazine-subscriptions-2023
+  - amazon-subscription-boxes-2023
+  - criteo-1tb-shard-day2015-02-15
+  blocked_or_partial_not_acquired:
+  - mind-news-recommendation
+  - yelp-open-dataset
+  - criteo-1tb-full
+  - kuairand
+  - kuaisar
+  - yoochoose-recsys2015
+  - retailrocket-ecommerce
+  - netflix-prize
+  counts:
+    acquired: 9
+    blocked_or_not_acquired: 8
+    total: 17

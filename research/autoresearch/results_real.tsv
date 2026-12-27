@@ -1,0 +1,2 @@
+timestamp_utc	dataset_id	protocol_id	metric	baseline_model	candidate_model	baseline_value	candidate_value	delta	ci_low	ci_high	decision	artifact	note
+2026-12-24T06:23:03Z	hetrec2011-lastfm-2k	lastfm2k-group-holdout-full-v1	ndcg_at_10_mean_seeds	cs_engine_default	cs_engine_relevance	0.696978	0.698567	0.001589	0.558972	0.779266	DISCARD (no confirmed improvement over baseline on validation)	research/experiments/lastfm2k-validation-20261224/validation.json	relevance-only objective vs default multi-objective (validation dry run)

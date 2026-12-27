@@ -1,0 +1,208 @@
+{
+  "artifact_sha256_pre_lock": "aff57089c80cc19f816a597defb7b3d6cb4972a8b8bb787ac48bb725410a690c",
+  "benchmark_family": "ctr_calibration",
+  "best_calibrated_model": "wide_logreg_hashed",
+  "dataset_file": "research/cache/raw/criteo/day2015-02-15_shard000.parquet",
+  "dataset_id": "criteo-1tb-shard-day2015-02-15",
+  "dataset_sha256": "28e364447b86a1430431fe042a005effabd856348fe29c82ef4700f6ae8ceccc",
+  "dataset_summary": {
+    "categorical_features": 26,
+    "columns": 40,
+    "hash_buckets": 262144,
+    "numeric_features": 27,
+    "rows": 1529035,
+    "split": {
+      "row_order_split": {
+        "test": [
+          1299679,
+          1529035
+        ],
+        "train": [
+          0,
+          1070324
+        ],
+        "validation": [
+          1070324,
+          1299679
+        ]
+      },
+      "test_click_rate": 0.03087776208165472,
+      "test_rows": 229356,
+      "train_click_rate": 0.03246680444426174,
+      "train_rows": 1070324,
+      "validation_click_rate": 0.03144470362538423,
+      "validation_rows": 229355
+    },
+    "timestamp_column_present": false
+  },
+  "evaluation_block_bootstrap": {
+    "auc": {
+      "bootstrap_mean": 0.7322745345100367,
+      "ci_high": 0.7376447300268988,
+      "ci_low": 0.7272422711296825,
+      "per_block_max": 0.7695915651388647,
+      "per_block_min": 0.6928404897839296,
+      "point": 0.7318645209670909
+    },
+    "brier": {
+      "bootstrap_mean": 0.02951300669277968,
+      "ci_high": 0.03011779400386826,
+      "ci_low": 0.028821762240685753,
+      "per_block_max": 0.03399926612190918,
+      "per_block_min": 0.024131600991406845,
+      "point": 0.029492566441417793
+    },
+    "ece_15": {
+      "bootstrap_mean": 0.0012374809028106407,
+      "ci_high": 0.0017532331016696435,
+      "ci_low": 0.0007005199722439421,
+      "per_block_max": 0.006972790166157571,
+      "per_block_min": 0.0012043270734517194,
+      "point": 0.004036209055986231
+    },
+    "log_loss": {
+      "bootstrap_mean": 0.12820233497983885,
+      "ci_high": 0.1304149152624576,
+      "ci_low": 0.12582764350525236,
+      "per_block_max": 0.14414011248138653,
+      "per_block_min": 0.10913139028339801,
+      "point": 0.12814159304613437
+    },
+    "n_blocks": 50,
+    "note": "Best calibrated model by evaluation log loss: wide_logreg_hashed",
+    "unit": "50 contiguous row blocks, 200 bootstrap resamples, seed 20261224",
+    "warning": "Validation stage evaluates on the same split used to fit temperature scaling; this is a diagnostic dry run, not a protected test result."
+  },
+  "evaluation_rows": 229355,
+  "evaluation_split": "validation (diagnostic)",
+  "experiment_id": "criteo-shard-validation-20261224",
+  "limitations": [
+    "PARTIAL DATASET: one 93 MB parquet shard of one day; results must not be presented as Criteo 1TB full-dataset benchmark results.",
+    "The original Criteo logs have no timestamp column; the 70/15/15 split follows row order as a chronological proxy and is not verified chronological.",
+    "Anonymized/undisclosed feature semantics prevent domain interpretation; only predictive and calibration metrics are reported.",
+    "Hashed categorical features use FNV-1a into 262,144 buckets; hash collisions are possible and not corrected.",
+    "Criteo license cc-by-nc-sa-4.0 applies: non-commercial use only, share-alike; no commercial claims may be derived.",
+    "Block bootstrap assumes exchangeability of 50 contiguous row blocks; serial correlation beyond block boundaries is not modeled.",
+    "Hyperparameters (2-3 epochs, batch 8192, Adam) were fixed a priori except for validation-split temperature scaling; no extensive tuning was done."
+  ],
+  "models": {
+    "base_rate": {
+      "calibrated": {
+        "auc": 0.5,
+        "brier": 0.030456978929379926,
+        "ece_15": 0.0010221008188775194,
+        "log_loss": 0.13974558315955152
+      },
+      "description": "constant train click-rate predictor",
+      "raw": {
+        "auc": 0.5,
+        "brier": 0.030456978929379926,
+        "ece_15": 0.0010221008188775194,
+        "log_loss": 0.13974558315955152
+      },
+      "temperature": {
+        "intercept": 0.0,
+        "slope": 1.0
+      },
+      "train_click_rate": 0.03246680444426174
+    },
+    "deep_hashed_mlp": {
+      "calibrated": {
+        "auc": 0.7184263779471658,
+        "brier": 0.029581444360050963,
+        "ece_15": 0.0017515380937039558,
+        "log_loss": 0.12956459448655422
+      },
+      "calibration_delta": {
+        "brier_improvement": 0.0001684266739617156,
+        "ece_improvement": 0.007378809242512072,
+        "log_loss_improvement": 0.003790094293080748
+      },
+      "raw": {
+        "auc": 0.7184263779471658,
+        "brier": 0.02974987103401268,
+        "ece_15": 0.009130347336216028,
+        "log_loss": 0.13335468877963497
+      },
+      "temperature": {
+        "fit_on": "validation split, LBFGS BCE",
+        "intercept": -1.1249032020568848,
+        "slope": 0.6000739336013794
+      },
+      "training": {
+        "batch_size": 8192,
+        "epochs": 3,
+        "lr": 0.002,
+        "steps_per_epoch": 131,
+        "train_s": 80.9
+      }
+    },
+    "numeric_logreg": {
+      "calibrated": {
+        "auc": 0.6006792925421673,
+        "brier": 0.030328309709863215,
+        "ece_15": 2.2494763181901104e-05,
+        "log_loss": 0.1378055866652547
+      },
+      "calibration_delta": {
+        "brier_improvement": 0.0018396690155409942,
+        "ece_improvement": 0.022546322619224155,
+        "log_loss_improvement": 0.011839603287787048
+      },
+      "raw": {
+        "auc": 0.6006792925421673,
+        "brier": 0.03216797872540421,
+        "ece_15": 0.022568817382406056,
+        "log_loss": 0.14964518995304174
+      },
+      "temperature": {
+        "fit_on": "validation split, LBFGS BCE",
+        "intercept": -2.3485500812530518,
+        "slope": 0.34445062279701233
+      },
+      "training": {
+        "batch_size": 8192,
+        "epochs": 2,
+        "lr": 0.02,
+        "steps_per_epoch": 131,
+        "train_s": 3.9
+      }
+    },
+    "wide_logreg_hashed": {
+      "calibrated": {
+        "auc": 0.7320921044999797,
+        "brier": 0.029492605831167397,
+        "ece_15": 0.0010395060743592726,
+        "log_loss": 0.1281417181625085
+      },
+      "calibration_delta": {
+        "brier_improvement": 9.214130103803175e-07,
+        "ece_improvement": 0.0011914147715184442,
+        "log_loss_improvement": 0.00021755319299304743
+      },
+      "raw": {
+        "auc": 0.7320921044999797,
+        "brier": 0.029493527244177777,
+        "ece_15": 0.0022309208458777168,
+        "log_loss": 0.12835927135550154
+      },
+      "temperature": {
+        "fit_on": "validation split, LBFGS BCE",
+        "intercept": 0.49410760402679443,
+        "slope": 1.1541250944137573
+      },
+      "training": {
+        "batch_size": 8192,
+        "epochs": 3,
+        "lr": 0.002,
+        "steps_per_epoch": 131,
+        "train_s": 29.2
+      }
+    }
+  },
+  "protocol_id": "criteo-shard-roworder-70-15-15-v1",
+  "runtime_s": 169.7,
+  "scope": "ONE parquet shard (1,529,035 rows) of Criteo 1TB day 2015-02-15; NOT the full dataset",
+  "stage": "validation",
+  "status": "REAL_DATA"
+}

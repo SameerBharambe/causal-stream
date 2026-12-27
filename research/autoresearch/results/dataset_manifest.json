@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-24T00:21:06.856921+00:00",
+  "status": "SYNTHETIC",
+  "protocol": {
+    "protocol": "causalstream-recsys-autoresearch-v1",
+    "dataset": "synthetic-recommendation-v1",
+    "dataset_status": "SYNTHETIC",
+    "generator": "benchmarks/run_recommendation_bench.py::_synthetic_dataset",
+    "users": 60,
+    "items": 120,
+    "embedding_dim": 8,
+    "categories": 6,
+    "k": 10,
+    "top_k_retrieve": 50,
+    "holdout_fraction": 0.25,
+    "template_id": "homepage_personalization",
+    "primary_metric": "ndcg_at_k",
+    "evaluation_seeds": [
+      7,
+      13,
+      42,
+      101,
+      2024
+    ],
+    "published_seed": 42,
+    "engine_model_version": "0.2.0",
+    "policy_version_id": "bench-policy-v1",
+    "serving_artifact_digest": "sha256:synthetic-benchmark-artifact",
+    "baselines": [
+      "popularity",
+      "full_catalog_cosine"
+    ],
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261224,
+    "compute_budget_seconds_per_run": 60
+  },
+  "generator_sha256": "86705b3ceb8464c03496da80e573dfe0a88d6638b7c79af57b9dc0e9682ef93a",
+  "seeds": [
+    {
+      "seed": 7,
+      "catalog_sha256": "6366e5343c5c57c1c1bbe97f28651f329eb2275b2587c13bfa7152fa48799c5d",
+      "events_sha256": "2085c21da2fd1b1c54c63d34f37b261f0fe17657db801b5472299ce3af5b63ea",
+      "events": 804,
+      "catalog_items": 120,
+      "users_with_positive_history": 60,
+      "eligible_users_for_eval": 60,
+      "holdout_users": 60,
+      "as_of_ts": 1700000000.0
+    },
+    {
+      "seed": 13,
+      "catalog_sha256": "5603764cbd523cd98d96ec8253a75272f4b3d2e5270faa053eee892165d7c3c3",
+      "events_sha256": "aab27c21ac3b6da40c753c2ce985f697895d1d635bf57af600d7ce3edd6c229c",
+      "events": 817,
+      "catalog_items": 120,
+      "users_with_positive_history": 60,
+      "eligible_users_for_eval": 60,
+      "holdout_users": 60,
+      "as_of_ts": 1700000000.0
+    },
+    {
+      "seed": 42,
+      "catalog_sha256": "aa01dcd3f0181763b650768c1ef31a5f260f15fdfc336e81518fe9a6fa58ac14",
+      "events_sha256": "76b6410bf378d29cf8a6c6bce5eda5186f73d834269e8b670075e76c715509e4",
+      "events": 825,
+      "catalog_items": 120,
+      "users_with_positive_history": 60,
+      "eligible_users_for_eval": 60,
+      "holdout_users": 60,
+      "as_of_ts": 1700000000.0
+    },
+    {
+      "seed": 101,
+      "catalog_sha256": "80ee1b9575238c4e23c92a3f51f6c84273bb6f4429048dd57417ff5d501ee593",
+      "events_sha256": "82380850fe8b632814d86bc025da498c75dc36b6af811fc10ace956c86aad587",
+      "events": 788,
+      "catalog_items": 120,
+      "users_with_positive_history": 60,
+      "eligible_users_for_eval": 60,
+      "holdout_users": 60,
+      "as_of_ts": 1700000000.0
+    },
+    {
+      "seed": 2024,
+      "catalog_sha256": "e5cf234661541b81640ad3e2e6c8b26a1a48c87bf0316c45ad69f3857407aef9",
+      "events_sha256": "4f408cf9f2f1a1d9c1e37456801c0dedad64a37f4399604270c6a35d1e914925",
+      "events": 791,
+      "catalog_items": 120,
+      "users_with_positive_history": 60,
+      "eligible_users_for_eval": 60,
+      "holdout_users": 60,
+      "as_of_ts": 1700000000.0
+    }
+  ]
+}

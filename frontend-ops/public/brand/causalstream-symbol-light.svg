@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="CausalStream symbol">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 10.5 H13.2 C18.6 10.5 18.4 20 24.2 20" stroke="#132A33" stroke-width="2.8"/>
+    <path d="M7 20 H21.5" stroke="#5E7B84" stroke-width="2.8"/>
+    <path d="M7 29.5 H13.2 C18.6 29.5 18.4 20 24.2 20" stroke="#087F77" stroke-width="2.8"/>
+  </g>
+  <rect x="28.2" y="16.4" width="7.2" height="7.2" rx="2.2" fill="#087F77"/>
+</svg>

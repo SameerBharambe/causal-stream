@@ -1,0 +1,40 @@
+# Copy to terraform.tfvars and fill in your own values. Never commit terraform.tfvars.
+aws_region  = "us-east-1"
+project     = "causalstream"
+environment = "prod"
+vpc_cidr    = "10.40.0.0/16"
+az_count    = 2
+
+customer_image = "123456789012.dkr.ecr.us-east-1.amazonaws.com/causalstream:0.2.0"
+ops_image      = "123456789012.dkr.ecr.us-east-1.amazonaws.com/causalstream:0.2.0"
+
+# Create this secret out of band with the keys documented in README.md.
+secrets_manager_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:causalstream/prod/app-AbCdEf"
+
+# Required ACM certificate ARN covering both API hostnames. Both ALBs serve
+# HTTPS only; port 80 redirects to HTTPS. Plain HTTP forwarding is not supported.
+certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/00000000-0000-0000-0000-000000000000"
+
+customer_allowed_cidrs = ["0.0.0.0/0"]
+ops_allowed_cidrs      = ["10.0.0.0/8"]
+
+customer_cors_origins = "https://studio.example.com"
+ops_cors_origins      = "https://ops.example.com"
+
+# Keep 1 customer task while the control-plane snapshot is single-writer.
+# See README.md "Scope note" before changing either count.
+customer_desired_count = 1
+ops_desired_count      = 1
+log_retention_days     = 30
+
+# Break-glass shell access is off by default.
+enable_ecs_exec = false
+
+# Optional: existing S3 bucket (with ELB access-log bucket policy) for ALB access logs.
+alb_access_logs_bucket = ""
+
+# Optional: KMS CMK ARN for CloudWatch log groups (otherwise AWS-owned encryption).
+log_kms_key_arn = ""
+
+# CIDRs reachable by tasks on PostgreSQL (5432) and Redis (6379).
+service_egress_cidrs = ["10.40.0.0/16"]

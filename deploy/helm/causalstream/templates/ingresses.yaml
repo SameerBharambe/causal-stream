@@ -1,0 +1,39 @@
+{{- $root := . -}}
+{{- range $component, $cfg := dict "customer" .Values.customer "ops" .Values.ops }}
+{{- if $cfg.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "causalstream.fullname" $root }}-{{ $component }}
+  namespace: {{ $root.Release.Namespace }}
+  labels:
+    {{- include "causalstream.labels" $root | nindent 4 }}
+    app.kubernetes.io/component: {{ $component }}
+  {{- with $cfg.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- if $cfg.ingress.className }}
+  ingressClassName: {{ $cfg.ingress.className }}
+  {{- end }}
+  {{- if $cfg.ingress.tlsSecretName }}
+  tls:
+    - hosts:
+        - {{ $cfg.ingress.host | quote }}
+      secretName: {{ $cfg.ingress.tlsSecretName }}
+  {{- end }}
+  rules:
+    - host: {{ $cfg.ingress.host | quote }}
+      http:
+        paths:
+          - path: {{ $cfg.ingress.path }}
+            pathType: {{ $cfg.ingress.pathType }}
+            backend:
+              service:
+                name: {{ include "causalstream.fullname" $root }}-{{ $component }}
+                port:
+                  name: http
+---
+{{- end }}
+{{- end }}

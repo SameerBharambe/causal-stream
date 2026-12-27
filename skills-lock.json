@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "21st": {
+      "commit": "3efd6cdaafebe328814eea1ac5f1f9d5036339b1",
+      "computedHash": "aa672a37b28d68704f5d0aea8e68cfa076cd00ac7dd3190da88fa409d06a899a",
+      "skillPath": "skills/21st/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-design-sync": {
+      "commit": "3efd6cdaafebe328814eea1ac5f1f9d5036339b1",
+      "computedHash": "d70e17791930c263b13e7cb52c03eab8c04d19b5d0553340b6a670ac770f75da",
+      "skillPath": "skills/21st-design-sync/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-registry": {
+      "commit": "3efd6cdaafebe328814eea1ac5f1f9d5036339b1",
+      "computedHash": "dffdbb485d3dd2eac6c414dec5b4b8622bfec34615d64c7f7d405b54da5db7b5",
+      "skillPath": "skills/21st-registry/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-video": {
+      "commit": "3efd6cdaafebe328814eea1ac5f1f9d5036339b1",
+      "computedHash": "40c56918ee9234831f4deb21ce62037d1660dba164e6a711ab6f591721d662ac",
+      "skillPath": "skills/21st-video/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "design-taste-frontend": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "computedHash": "885144af31d84c86a175239f5afed5a1873440fb5238efd2c8ea100b48f9d445",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

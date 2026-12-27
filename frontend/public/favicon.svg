@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="CausalStream">
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10" fill="#0B161C" stroke="#2B464D" stroke-width="1.5"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4">
+    <path d="M7 10.8 H12.8 C18.5 10.8 18.2 20 24.2 20" stroke="#E9F2F3"/>
+    <path d="M7 20 H20.8" stroke="#78949C"/>
+    <path d="M7 29.2 H12.8 C18.5 29.2 18.2 20 24.2 20" stroke="#63D8CC"/>
+  </g>
+  <rect x="27.4" y="15.8" width="7.8" height="7.8" rx="2.4" fill="#63D8CC"/>
+</svg>

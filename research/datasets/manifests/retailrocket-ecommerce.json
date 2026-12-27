@@ -1,0 +1,28 @@
+{
+  "acquisition_commands": [],
+  "acquisition_status": "not_acquired_account_required",
+  "blocked_reason": "Kaggle account/login required; not pursued.",
+  "checksums": {
+    "processed": [],
+    "raw": []
+  },
+  "citation": "RetailRocket E-commerce Dataset, Kaggle.",
+  "commercial_claim_allowed": false,
+  "dataset_id": "retailrocket-ecommerce",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "Kaggle dataset terms (requires Kaggle account)",
+  "license_flag": "Requires Kaggle account/login; not pursued.",
+  "local_paths": {
+    "processed": [],
+    "raw": []
+  },
+  "name": "RetailRocket E-commerce Dataset",
+  "official_page": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset",
+  "publisher": "RetailRocket (Kaggle)",
+  "raw_data_committed": false,
+  "scale": {
+    "interactions": "unknown",
+    "items": "unknown",
+    "users": "unknown"
+  }
+}

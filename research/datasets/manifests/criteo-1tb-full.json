@@ -1,0 +1,28 @@
+{
+  "acquisition_commands": [],
+  "acquisition_status": "blocked_size_only_one_shard_acquired",
+  "blocked_reason": "Full dataset is ~1 TB; local disk could not hold it. One shard is acquired and reported separately.",
+  "checksums": {
+    "processed": [],
+    "raw": []
+  },
+  "citation": "Criteo 1TB Click Logs dataset, Criteo AI Lab.",
+  "commercial_claim_allowed": false,
+  "dataset_id": "criteo-1tb-full",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "cc-by-nc-sa-4.0",
+  "license_flag": "Full 1 TB exceeds local disk (~5 GB free at acquisition start); only one 93 MB shard was acquired and every Criteo result is labeled partial.",
+  "local_paths": {
+    "processed": [],
+    "raw": []
+  },
+  "name": "Criteo 1TB Click Logs (full 24-day dataset)",
+  "official_page": "https://ailab.criteo.com/download-criteo-1tb-click-logs/",
+  "publisher": "Criteo AI Lab",
+  "raw_data_committed": false,
+  "scale": {
+    "interactions": "~4.4 billion rows (full 1 TB)",
+    "items": "not applicable",
+    "users": "not identified"
+  }
+}

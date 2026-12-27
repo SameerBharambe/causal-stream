@@ -1,0 +1,65 @@
+{
+  "acquisition_commands": [
+    "# Files Amazon_Gift_Cards.jsonl and Amazon_meta_Gift_Cards.jsonl downloaded from Hugging Face McAuley-Lab/Amazon-Reviews-2023",
+    ".venv/bin/python research/datasets/scripts/prepare_datasets.py --only amazon"
+  ],
+  "acquisition_status": "acquired_processed",
+  "blocked_reason": null,
+  "checksums": {
+    "processed": [
+      {
+        "bytes": 19880368,
+        "exists": true,
+        "path": "research/cache/processed/amazon-gift-cards-2023.npz",
+        "sha256": "1f2c76d30a211c5ff0ac2481e957bfda624a50a950a091b644c746ef6c596e0f"
+      },
+      {
+        "bytes": 166395,
+        "exists": true,
+        "path": "research/cache/processed/amazon-gift-cards-2023_content.npz",
+        "sha256": "b165325c1af8a7d3584f0ec709d1a2eec6bb361e84dfa078f8f77f2d191ca49a"
+      }
+    ],
+    "raw": [
+      {
+        "bytes": 50231035,
+        "exists": true,
+        "path": "research/cache/raw/Amazon_Gift_Cards.jsonl",
+        "sha256": "b7ceead0dd6378eebfc6f4736402f85cc08e8dcb328f813c95ca68fc62d9544e"
+      },
+      {
+        "bytes": 2038189,
+        "exists": true,
+        "path": "research/cache/raw/Amazon_meta_Gift_Cards.jsonl",
+        "sha256": "7909903c85f0690b4ff653981724af1ea6473e7b21a7e32c7adae5026240808f"
+      }
+    ]
+  },
+  "citation": "Yupeng Hou, Jiacheng Li, Zhankui He, An Yan, Xiaming Chen, Julian McAuley. 2024. Bridging Language and Items for Retrieval and Recommendation. arXiv:2403.03952.",
+  "commercial_claim_allowed": false,
+  "dataset_id": "amazon-gift-cards-2023",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "No explicit license field in the Amazon Reviews 2023 README/dataset card at acquisition time",
+  "license_flag": "No explicit license in README/dataset card; research terms only; no commercial claims.",
+  "local_paths": {
+    "processed": [
+      "research/cache/processed/amazon-gift-cards-2023.npz",
+      "research/cache/processed/amazon-gift-cards-2023_content.npz",
+      "research/cache/processed/amazon-gift-cards-2023_meta.json"
+    ],
+    "raw": [
+      "research/cache/raw/Amazon_Gift_Cards.jsonl",
+      "research/cache/raw/Amazon_meta_Gift_Cards.jsonl"
+    ]
+  },
+  "name": "Amazon Reviews 2023 - Gift_Cards",
+  "official_page": "https://amazon-reviews-2023.github.io/",
+  "publisher": "McAuley Lab, University of California San Diego (Amazon Reviews 2023)",
+  "raw_data_committed": false,
+  "scale": {
+    "extra": "items_with_metadata=1137; duplicate (user,item) rows exist in raw reviews and are collapsed to the latest review in the leave-one-out protocol.",
+    "interactions": 152410,
+    "items": 1137,
+    "users": 132732
+  }
+}

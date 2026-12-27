@@ -1,0 +1,46 @@
+# Gitleaks configuration for CausalStream.
+# Usage:
+#   gitleaks git . --config deploy/security/gitleaks.toml --redact \
+#     --report-format json --report-path <report.json>
+#   gitleaks dir . --config deploy/security/gitleaks.toml --redact \
+#     --report-format json --report-path <report.json>
+#
+# The default ruleset is kept. The allowlist below covers only known,
+# non-credential values in this repository:
+#   - test/demo API key literals used by unit tests and documentation examples.
+#     The production key prefix `cs_live` and `ops_live` are intentionally NOT
+#     allowlisted; do not add them or generic high-entropy literals here.
+#   - the non-secret audit key identifier/fingerprint `key_<12 hex>`.
+#   - deterministic 64-hex final-test protocol lock keys in immutable research
+#     ledger/experiment evidence and local cache logs, which are public
+#     commitments, not credentials.
+title = "CausalStream gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known non-secret test, demo and protocol-lock values"
+paths = [
+  '''^research/manifests/final_test_ledger\.json$''',
+  '''^research/experiments/[^/]+/final\.json$''',
+  '''^research/cache/logs/[^/]+\.log$''',
+  '''^docs/acceptance/[^/]+/[^/]+\.log$''',
+  '''^docs/acceptance/[^/]+/[^/]+\.json$''',
+  # Scanner-generated reports under evidence/security can quote redacted or
+  # historical fixture findings; they are reports, not credentials.
+  '''^docs/acceptance/[^/]+/security/gitleaks-[^/]+\.(json|log)$''',
+]
+regexes = [
+  '''(?i)^cs_(test|tamper|durable|integration|ops|ops_ingest|demo|idem|corrupt|gamma|failure|env|valid|rate|rate_limited|quota|quota_limited|body|oidc|sod)_[a-z0-9_]*$''',
+  '''(?i)^ops_(test|ingest|durable|rotation|demo|integration)[a-z0-9_]*$''',
+  '''(?i)^ops_totp_secret_key_[0-9]+$''',
+  '''^ops_key_long_enough$''',
+  '''(?i)^(replace|choose)-[a-z0-9-]+$''',
+  '''(?i)^integration-signing-key-[0-9]+$''',
+  '''(?i)^oidc-integration-test-secret-[a-z0-9]+$''',
+  '''^0123456789abcdef0123456789abcdef$''',
+  '''^key_[0-9a-f]{12}$''',
+  '''^wrong-key-[0-9]+$''',
+  '''^TWENTYFIRST_TOKEN$''',
+]

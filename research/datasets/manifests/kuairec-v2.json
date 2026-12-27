@@ -1,0 +1,72 @@
+{
+  "acquisition_commands": [
+    "# KuaiRec.zip obtained from Zenodo record 18164998; caption/category CSV from the KuaiRec GitHub repository",
+    ".venv/bin/python research/datasets/scripts/prepare_datasets.py --only kuairec"
+  ],
+  "acquisition_status": "acquired_processed",
+  "blocked_reason": null,
+  "checksums": {
+    "processed": [
+      {
+        "bytes": 250760870,
+        "exists": true,
+        "path": "research/cache/processed/kuairec_big.npz",
+        "sha256": "7b752087df4b56d86b4ea7eec87e3cade87e9952520a7adefde015f6034f72f6"
+      },
+      {
+        "bytes": 130983900,
+        "exists": true,
+        "path": "research/cache/processed/kuairec_small.npz",
+        "sha256": "70a267c3cd08a526682d6488f94a92d54c8b3ac47ca13bafa003dddfc364e895"
+      },
+      {
+        "bytes": 2061320,
+        "exists": true,
+        "path": "research/cache/processed/kuairec_content.npz",
+        "sha256": "2d1db661e46c761b00b8f90ddb63129ec2752b9dc1850ab1deb9136e4dad52ce"
+      }
+    ],
+    "raw": [
+      {
+        "bytes": 431964858,
+        "exists": true,
+        "path": "research/cache/raw/KuaiRec.zip",
+        "sha256": "c23f211cf109c7a060a25a4afe9e8c681b1ccbbc816cca921d87ad37dd11c70c"
+      },
+      {
+        "bytes": 1964578,
+        "exists": true,
+        "path": "research/cache/raw/kuairec_caption_category.csv",
+        "sha256": "08f6ec40059c5a7ecdcebf615d080d9cf8f59f9497f6d66e8d5ccabdc7cab2d9"
+      }
+    ]
+  },
+  "citation": "Chongming Gao, Shijun Li, Yuan Zhang, Jiawei Chen, Biao Li, Wenqiang Lei, Peng Jiang, Xiangnan He. 2022. KuaiRec: A Fully-observed Dataset and Insights for Evaluating Recommender Systems. CIKM 2022.",
+  "commercial_claim_allowed": true,
+  "dataset_id": "kuairec-v2",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "Repository LICENSE is CC BY-SA 4.0; Zenodo API metadata lists CC BY 4.0 (discrepancy noted; treated conservatively as CC BY-SA 4.0)",
+  "license_flag": "CC BY-SA 4.0 (repository) vs CC BY 4.0 (Zenodo metadata): treated as CC BY-SA 4.0.",
+  "local_paths": {
+    "processed": [
+      "research/cache/processed/kuairec_big.npz",
+      "research/cache/processed/kuairec_small.npz",
+      "research/cache/processed/kuairec_content.npz",
+      "research/cache/processed/kuairec_meta.json"
+    ],
+    "raw": [
+      "research/cache/raw/KuaiRec.zip",
+      "research/cache/raw/kuairec_caption_category.csv"
+    ]
+  },
+  "name": "KuaiRec v2.0",
+  "official_page": "https://kuairec.com/",
+  "publisher": "Kuaishou Technology / Tsinghua University (KuaiRec authors)",
+  "raw_data_committed": false,
+  "scale": {
+    "extra": "big_matrix: 12,530,806 rows, 7,176 users, 10,728 videos (16.3% dense; natural exposure); small_matrix: 4,676,570 rows, 1,411 users, 3,327 videos (99.6% dense; near-complete exposure).",
+    "interactions": 12530806,
+    "items": 10728,
+    "users": 7176
+  }
+}

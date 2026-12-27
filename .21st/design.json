@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "project": {
+    "name": "CausalStream Studio & Ops",
+    "productType": "Enterprise SaaS web application",
+    "stack": ["React 18", "TypeScript", "Tailwind CSS 3", "Vite 5", "Recharts", "TanStack Table"]
+  },
+  "sources": {
+    "tokens": ["frontend/tailwind.config.js", "frontend-ops/tailwind.config.js", "frontend/src/index.css", "frontend-ops/src/index.css"],
+    "components": ["frontend/src/components/ui.tsx", "frontend-ops/src/components/ui.tsx"],
+    "assets": [],
+    "instructions": ["AGENTS.md", ".21st/DESIGN.md"]
+  },
+  "design": {
+    "colorMode": "dark",
+    "colors": {
+      "ink": "#0b0d10",
+      "panel": "#10141a",
+      "raised": "#151b24",
+      "accent": "#34d399",
+      "warning": "#fbbf24",
+      "danger": "#f87171",
+      "text": "#d4d4d8",
+      "muted": "#8b93a1"
+    },
+    "typography": {
+      "sans": "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif",
+      "mono": "ui-monospace, SFMono-Regular, Menlo, monospace",
+      "scale": ["text-xs 12px", "text-sm 14px", "text-lg 18px", "text-2xl 24px"],
+      "features": ["tabular numerals for metrics, digests and IDs"]
+    },
+    "spacing": { "grid": "8px", "pageMaxWidth": "80rem", "pagePadding": "16px/24px" },
+    "radius": { "panel": "6px", "control": "6px", "badge": "4px" },
+    "shadows": { "panels": "1px border, no elevation shadow", "glow": "none" },
+    "motion": "color/width transitions only; reduced-motion disables animation and smooth scroll",
+    "density": "compact data-dense desktop tables with local horizontal scroll"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": ["Card", "Stat", "Badge", "Notice", "EmptyState", "ErrorBlock", "LoadingBlock", "CopyButton", "CodeBlock", "PageHeader"],
+    "patterns": ["underline tab navigation", "ordered-list onboarding checklist", "details-disclosed write forms", "inline scope notices and disabled actions"]
+  },
+  "constraints": {
+    "must": [
+      "Show only real API state; no placeholder metrics",
+      "Use sentence case, skip link and visible :focus-visible outlines",
+      "Wrap wide tables/code in local overflow-x-auto containers",
+      "Gate mutations on caller scopes while keeping API enforcement authoritative",
+      "Keep Studio (emerald) and Ops (amber) visually distinct"
+    ],
+    "avoid": [
+      "Gradients, glow shadows, glassmorphism or gradient logos",
+      "All-caps labels and arbitrary accent colors",
+      "Truncated checklist titles or equal-card grids for sequential steps",
+      "Decorative charts or fake dashboards"
+    ]
+  },
+  "decisions": [
+    "Curated CausalStream design context from generated inventory; live 21st component fetch requires a login token and was not used.",
+    "Design-taste-frontend skill principles applied manually; its network scripts were not run.",
+    "Catalog management added to Features & Streams inside an admin-gated details form.",
+    "Vite production bundles split into react, charts, table and vendor chunks.",
+    "Accepted 21st responsive-min-width warnings where tables are inside overflow-x-auto wrappers verified at 390 px."
+  ],
+  "evidence": [
+    { "fact": "design tokens", "source": "frontend/tailwind.config.js" },
+    { "fact": "shared primitives", "source": "frontend/src/components/ui.tsx" },
+    { "fact": "browser acceptance", "source": "docs/UI_ACCEPTANCE_REPORT.md" },
+    { "fact": "screenshots", "source": "docs/acceptance/screenshots" }
+  ],
+  "generatedAt": "2026-12-24T00:00:00.000Z"
+}

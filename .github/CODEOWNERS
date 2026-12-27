@@ -1,0 +1,3 @@
+# Default code owner for every path. Enable "Require review from Code Owners"
+# in the main branch protection rule so changes need this owner's approval.
+* @SameerBharambe

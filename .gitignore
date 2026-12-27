@@ -6,8 +6,33 @@ __pycache__/
 .ruff_cache/
 dist/
 build/
+build-rel/
+build-asan/
+data/
 .env
+node_modules/
+.vite/
+*.tsbuildinfo
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.auto.tfvars
 
 .coverage
 coverage.xml
 htmlcov/
+
+# Autoresearch upstream checkout (reference only, no license file upstream)
+research/autoresearch/upstream/
+research/_inspect/
+# Research raw datasets, processed arrays, logs and per-user evaluation arrays are not committed
+research/cache/
+research/experiments/_per_user/
+research/experiments/*/_per_user/
+.agents/
+.claude/
+research/manifests/.*.lock
+
+# Local git handoff bundle and push notes (full history; never commit)
+handoff/

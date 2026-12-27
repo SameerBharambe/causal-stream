@@ -1,0 +1,62 @@
+{
+  "status": "SYNTHETIC_MICROBENCHMARK",
+  "seed": 20261224,
+  "python": "3.12.3",
+  "n_entities": 200,
+  "events_written": 2000,
+  "read_mode": "serving",
+  "n_queries": 1000,
+  "write_ms": 75.095,
+  "write_events_per_s": 26633.1,
+  "read_latency": {
+    "p50_ms": 0.0249,
+    "p95_ms": 0.0403,
+    "p99_ms": 0.0985,
+    "mean_ms": 0.0459,
+    "max_ms": 3.0781
+  },
+  "read_latency_ms": {
+    "p50": 0.0249,
+    "p95": 0.0403,
+    "p99": 0.0985
+  },
+  "correctness": {
+    "status_ok": 1000,
+    "status_missing": 0,
+    "future_leaks": 0,
+    "latest_event_mismatches": 0,
+    "as_of_mode_parity_checks": 20,
+    "as_of_mode_parity_mismatches": 0,
+    "pre_history_status": "missing",
+    "pre_history_degraded": true
+  },
+  "interface": "PlatformState.set_feature_contract/write_features/query_feature",
+  "store_stats": {
+    "entities": 200,
+    "records": 2000,
+    "online_entities": 200,
+    "contract_hash": "1ab8885d86af5fbee570492a0fc0e7b91567e86e779115768f03461053153b8e",
+    "contract_version": "v1",
+    "max_age_s": null,
+    "online_store": "memory"
+  },
+  "write_result": {
+    "written": 2000,
+    "contract_hash": "1ab8885d86af5fbee570492a0fc0e7b91567e86e779115768f03461053153b8e",
+    "stats": {
+      "entities": 200,
+      "records": 2000,
+      "online_entities": 200,
+      "contract_hash": "1ab8885d86af5fbee570492a0fc0e7b91567e86e779115768f03461053153b8e",
+      "contract_version": "v1",
+      "max_age_s": null,
+      "online_store": "memory"
+    }
+  },
+  "limitations": [
+    "Synthetic in-process events, one tenant, one process, no concurrent writers or HTTP layer.",
+    "No external online store (Redis etc.); reads hit the in-process cache/store.",
+    "Latencies exclude network, serialization and auth; not a production capacity plan."
+  ],
+  "runtime_s": 0.187
+}

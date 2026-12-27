@@ -1,0 +1,252 @@
+{
+  "code_sha256": {
+    "benchmarks/run_canonical_eval.py": "e433c080722ced451c258b63f6038ced7124be89310f8bea103e9f71819f0a1f",
+    "benchmarks/run_recommendation_bench.py": "538e6d624df5a628150984137d686abb719cdc6ee56481d6c5e6fb22ed4e575a",
+    "benchmarks/run_recsys_public_eval.py": "bae14c93cac6053b271b94b379ff0b26e556ffc815a960fb8a71ddc95a85cfd0",
+    "src/causal_stream/neural_ranker.py": "6827f3168f1db2e49ef598674f732246e6bad9afa9a7621e7c3e1573709906a8",
+    "src/causal_stream/recommendation.py": "474cf19256fc29b95b5f7714af0e279e6af13df085b4c98f19e415257904d5f5",
+    "src/causal_stream/retrieval.py": "1aa0dbb33cd9233a0103c4be248bab0c103ebaf519771cf89393f03c0a16dc82"
+  },
+  "dataset_generator": "benchmarks/run_recommendation_bench.py::_synthetic_dataset",
+  "environment": {
+    "logical_cpu_count": 2,
+    "numpy_version": "2.5.5",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3"
+  },
+  "limitations": [
+    "Synthetic latent-category data; not real customer behavior or business lift.",
+    "Global hourly-band cutoffs require every user to have at least five positives; validation has one held-out relevant item per user.",
+    "Negative/skip events occur after the early temporal cutoffs and are not in training history.",
+    "Shared-pool models exclude positively consumed recent_items to match repetition policy; engine_full_pipeline additionally uses two-stage retrieval so its candidate pool differs.",
+    "GBDT and MMoE temperature scaling uses validation predictions; test calibration applies the validation temperature.",
+    "Final-test output lock is file-based discipline (manifest hash and no-overwrite check), not an external immutable ledger.",
+    "Latency is a single-process CPU VM snapshot and varies with host load."
+  ],
+  "protocol": "causalstream-canonical-temporal-eval-v1",
+  "protocol_config": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261224,
+    "candidate_policy": {
+      "engine_full_pipeline": "engine two-stage retrieval top-k then default rerank",
+      "shared_pool": "eligible catalog items after experience hard constraints, negative exclusions, and positively consumed recent_items; identical candidates and identical ordering candidate list for every shared-pool model"
+    },
+    "categories": 6,
+    "dataset_generator": "benchmarks/run_recommendation_bench.py::_synthetic_dataset",
+    "embedding_dim": 8,
+    "final_test_policy": "validation-only by default; --evaluate-final-test required; existing final-test output is never overwritten automatically",
+    "holdout_policy": "global temporal split: train event_ts < T1; validation T1 <= event_ts < T2; test event_ts >= T2",
+    "items": 120,
+    "k": 10,
+    "leakage_invariant": "event_ts < stage cutoff for all history used by features and training",
+    "metrics": {
+      "bootstrap": "paired percentile bootstrap over user-seed rows",
+      "calibration": "ECE (10 equal-width bins), Brier, log loss over candidate rows",
+      "ndcg": "NDCG@k with full ground-truth IDCG@k (ndcg_at_k_from_truth)",
+      "other": "MRR@k, MAP@k with full truth, precision@k, recall@k, ROC AUC"
+    },
+    "model_hyperparameters": {
+      "cosine": "profile embedding cosine with catalog embedding",
+      "engine_full_pipeline": "RecommendationEngine.recommend with template config",
+      "engine_rank": "engine default objective weights with available-signal renormalization",
+      "engine_rank_relevance": "engine relevance objective only (weights relevance=1)",
+      "gbdt": "NumPy logistic GBDT 30 trees depth 2 lr 0.1 l2 1.0, 8 features",
+      "hybrid": "min-max normalized 0.40 cosine + 0.25 item_item + 0.20 popularity + 0.15 MF",
+      "item_item": "binary item co-occurrence cosine similarity, sum over history",
+      "matrix_factorization": "truncated SVD rank 8 on binary user-item history",
+      "mmoe": "TwoTowerMMoERanker 3 experts, emb_dim=16, epochs=4, max_samples=4000",
+      "popularity": "catalog popularity descending, item_id tie-break",
+      "two_tower": "TwoTowerRetriever emb_dim=16 epochs=8 batch=256 neg=4 lr=0.05 logq=0.5"
+    },
+    "models": [
+      "popularity",
+      "cosine",
+      "item_item",
+      "matrix_factorization",
+      "two_tower",
+      "hybrid",
+      "gbdt",
+      "mmoe",
+      "engine_rank",
+      "engine_rank_relevance",
+      "engine_full_pipeline"
+    ],
+    "protocol": "causalstream-canonical-temporal-eval-v1",
+    "relevance": "binary: item in held-out positive event within stage interval",
+    "retrieval_k": 50,
+    "seeds": [
+      7,
+      13,
+      42,
+      101,
+      2024
+    ],
+    "users": 60
+  },
+  "reproducibility": {
+    "command_hint": "python benchmarks/run_canonical_eval.py --evaluate-final-test",
+    "determinism": "fixed seeds for generator, TwoTower, MMoE and bootstrap; engine request ids use uuid4 and are not used in metrics"
+  },
+  "schema_version": 1,
+  "seeds": [
+    {
+      "as_of_ts": 1700000000.0,
+      "dataset_sha256": "3285694657af3bf733807680f4f33d04128d288b57d87f523adcc44c85a1770f",
+      "identity_checks": {
+        "all_event_items_in_catalog": true,
+        "all_users_have_train_validation_test": true,
+        "catalog_ids_contiguous": true,
+        "catalog_items": 120,
+        "unique_event_ids": 804,
+        "users": 60
+      },
+      "seed": 7,
+      "split_sha256": "c1063e5493aaf7178dad0e3272b4640fcefce9d3b7a73dc227dbaf2adb110d14",
+      "splits": {
+        "final_test": {
+          "cutoff": 1699581131.5,
+          "history_positive_rows": 240,
+          "holdout_positive_rows": 152,
+          "holdout_relevant_items": 152,
+          "holdout_users": 60
+        },
+        "validation": {
+          "cutoff": 1699577531.5,
+          "history_positive_rows": 180,
+          "holdout_positive_rows": 60,
+          "holdout_relevant_items": 60,
+          "holdout_users": 60
+        }
+      }
+    },
+    {
+      "as_of_ts": 1700000000.0,
+      "dataset_sha256": "17f7e8237a5e484b811c0cec43383d7cc33361772703ce92455899c40c9a1c5f",
+      "identity_checks": {
+        "all_event_items_in_catalog": true,
+        "all_users_have_train_validation_test": true,
+        "catalog_ids_contiguous": true,
+        "catalog_items": 120,
+        "unique_event_ids": 817,
+        "users": 60
+      },
+      "seed": 13,
+      "split_sha256": "2bd0579b877336196b1a31ee49d434fc810ad3b527805518c3618920ce10cc26",
+      "splits": {
+        "final_test": {
+          "cutoff": 1699581131.5,
+          "history_positive_rows": 240,
+          "holdout_positive_rows": 159,
+          "holdout_relevant_items": 159,
+          "holdout_users": 60
+        },
+        "validation": {
+          "cutoff": 1699577531.5,
+          "history_positive_rows": 180,
+          "holdout_positive_rows": 60,
+          "holdout_relevant_items": 60,
+          "holdout_users": 60
+        }
+      }
+    },
+    {
+      "as_of_ts": 1700000000.0,
+      "dataset_sha256": "a7418b913b9a6ee22c24d19387c4a5d62d3dd48741b81e24937b78e7b11138fc",
+      "identity_checks": {
+        "all_event_items_in_catalog": true,
+        "all_users_have_train_validation_test": true,
+        "catalog_ids_contiguous": true,
+        "catalog_items": 120,
+        "unique_event_ids": 825,
+        "users": 60
+      },
+      "seed": 42,
+      "split_sha256": "ac34f084a3ebb02661fb573b2a761684c662cf2f22e6d8753c40dbd5263c3ff1",
+      "splits": {
+        "final_test": {
+          "cutoff": 1699581131.5,
+          "history_positive_rows": 240,
+          "holdout_positive_rows": 163,
+          "holdout_relevant_items": 163,
+          "holdout_users": 60
+        },
+        "validation": {
+          "cutoff": 1699577531.5,
+          "history_positive_rows": 180,
+          "holdout_positive_rows": 60,
+          "holdout_relevant_items": 60,
+          "holdout_users": 60
+        }
+      }
+    },
+    {
+      "as_of_ts": 1700000000.0,
+      "dataset_sha256": "da477a7a0c38fcc6ef25d580870e726d2b97040a46b2d40fb7d945b031dcfb8f",
+      "identity_checks": {
+        "all_event_items_in_catalog": true,
+        "all_users_have_train_validation_test": true,
+        "catalog_ids_contiguous": true,
+        "catalog_items": 120,
+        "unique_event_ids": 788,
+        "users": 60
+      },
+      "seed": 101,
+      "split_sha256": "8eed038d61cadf1316aae237141bf60ec2c61e05f3a12d1264f38cc3d9e6e484",
+      "splits": {
+        "final_test": {
+          "cutoff": 1699581131.5,
+          "history_positive_rows": 240,
+          "holdout_positive_rows": 144,
+          "holdout_relevant_items": 144,
+          "holdout_users": 60
+        },
+        "validation": {
+          "cutoff": 1699577531.5,
+          "history_positive_rows": 180,
+          "holdout_positive_rows": 60,
+          "holdout_relevant_items": 60,
+          "holdout_users": 60
+        }
+      }
+    },
+    {
+      "as_of_ts": 1700000000.0,
+      "dataset_sha256": "a5c2f41230b00e22d362b6300f4f68211287d8a044d1ce297a49372e2ca23834",
+      "identity_checks": {
+        "all_event_items_in_catalog": true,
+        "all_users_have_train_validation_test": true,
+        "catalog_ids_contiguous": true,
+        "catalog_items": 120,
+        "unique_event_ids": 791,
+        "users": 60
+      },
+      "seed": 2024,
+      "split_sha256": "7ff382c3131628587e2fee6317645f2d6305a39308d84171f1d3e9ed47df4f03",
+      "splits": {
+        "final_test": {
+          "cutoff": 1699581131.5,
+          "history_positive_rows": 240,
+          "holdout_positive_rows": 146,
+          "holdout_relevant_items": 146,
+          "holdout_users": 60
+        },
+        "validation": {
+          "cutoff": 1699577531.5,
+          "history_positive_rows": 180,
+          "holdout_positive_rows": 60,
+          "holdout_relevant_items": 60,
+          "holdout_users": 60
+        }
+      }
+    }
+  ],
+  "split_protocol": {
+    "final_test": "event_ts >= T2 (validation_test)",
+    "leakage_invariant": "all histories, profiles, model parameters and features use event_ts < cutoff; truth uses held-out positive events at or after cutoff",
+    "split_unit": "positive events (click and purchase in generator)",
+    "train": "event_ts < T1 (train_validation)",
+    "type": "global temporal train/validation/test with fixed cutoffs per seed",
+    "validation": "T1 <= event_ts < T2 (validation_test)"
+  },
+  "status": "SYNTHETIC"
+}

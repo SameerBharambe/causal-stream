@@ -1,7 +1,8 @@
-"""PyTorch Two-Tower + Cross-Network (DCNv2) + Multi-Gate Mixture-of-Experts (MMoE) Ranker."""
+"""PyTorch Two-Tower + DCNv2 + MMoE ranker, temperature scaling and Stage-1 -> Stage-2 funnel."""
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -11,6 +12,7 @@ import torch.nn.functional as F
 
 from .causal_dml import uplift_auuc
 from .recsys_ranker import expected_calibration_error, ndcg_at_k
+from .retrieval import RetrievedItem, TwoTowerRetriever
 
 
 class TwoTowerMMoERanker(nn.Module):
@@ -18,10 +20,16 @@ class TwoTowerMMoERanker(nn.Module):
 
     def __init__(self, feat_dim: int = 16, emb_dim: int = 16, n_experts: int = 3) -> None:
         super().__init__()
+        self.feat_dim = int(feat_dim)
+        self.emb_dim = int(emb_dim)
+        self.n_experts = int(n_experts)
+        if self.feat_dim <= 0 or self.emb_dim <= 0 or self.n_experts <= 0:
+            raise ValueError("feat_dim, emb_dim and n_experts must be positive")
         self.user_tower = nn.Sequential(nn.Linear(feat_dim, 32), nn.SiLU(), nn.Linear(32, emb_dim))
         self.item_tower = nn.Sequential(nn.Linear(feat_dim, 32), nn.SiLU(), nn.Linear(32, emb_dim))
         # Concatenate raw features + tower embeddings + Hadamard dot for explicit cross learning.
         base_dim = feat_dim * 2 + emb_dim * 3
+        self.base_dim = base_dim
         self.cross_w = nn.Linear(base_dim, base_dim)
         self.experts = nn.ModuleList(
             [
@@ -37,6 +45,7 @@ class TwoTowerMMoERanker(nn.Module):
     def forward(
         self, user_x: torch.Tensor, item_x: torch.Tensor
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Return user embedding, item embedding and fused DCNv2-MMoE logits."""
         u_emb = F.normalize(self.user_tower(user_x), dim=-1)
         i_emb = F.normalize(self.item_tower(item_x), dim=-1)
         hadamard = u_emb * i_emb
@@ -53,13 +62,159 @@ class TwoTowerMMoERanker(nn.Module):
         return self.head_ctr(h_ctr).squeeze(-1), self.head_uplift(h_up).squeeze(-1), dot
 
 
+def fit_temperature_scaling(
+    logits: Sequence[float] | np.ndarray,
+    labels: Sequence[int] | np.ndarray,
+    *,
+    max_iter: int = 80,
+    lr: float = 0.05,
+) -> float:
+    """Guo et al. post-hoc temperature scaling: minimize NLL of sigmoid(logit / T)."""
+    z = np.asarray(logits, dtype=np.float64).reshape(-1)
+    y = np.asarray(labels, dtype=np.float64).reshape(-1)
+    if len(z) == 0 or z.shape != y.shape:
+        raise ValueError("logits and labels must be non-empty and have equal length")
+    if not np.all(np.isfinite(z)) or not np.all(np.isfinite(y)):
+        raise ValueError("logits and labels must be finite")
+    log_temp = torch.zeros(1, requires_grad=True)
+    opt = torch.optim.Adam([log_temp], lr=lr)
+    z_t = torch.from_numpy(z)
+    y_t = torch.from_numpy(y)
+    for _ in range(max_iter):
+        nll = F.binary_cross_entropy_with_logits(z_t / torch.exp(log_temp), y_t)
+        opt.zero_grad()
+        nll.backward()
+        opt.step()
+    return float(torch.exp(log_temp.detach()).clamp(min=0.05, max=20.0).item())
+
+
+def apply_temperature_scaling(
+    logits: Sequence[float] | np.ndarray, temperature: float
+) -> np.ndarray:
+    """Apply Guo temperature scaling and return calibrated probabilities."""
+    z = np.asarray(logits, dtype=np.float64)
+    t = max(float(temperature), 1e-6)
+    return 1.0 / (1.0 + np.exp(-np.clip(z / t, -60.0, 60.0)))
+
+
+@dataclass(frozen=True)
+class FunnelRankedItem:
+    """Neural reranker output with funnel probabilities and weighted score."""
+
+    item_id: int
+    retrieval_score: float
+    ctr_pred: float
+    uplift_score: float
+    combined_score: float
+    source: str
+
+
+class TwoStageFunnel:
+    """Stage 1 TwoTowerRetriever top-K -> Stage 2 TwoTowerMMoERanker rerank.
+
+    The Stage-1 candidate list (default top-100) is passed directly to the DCNv2-MMoE model.
+    Unknown users or missing user features use the retriever's deterministic cold-start fallback.
+    """
+
+    def __init__(
+        self,
+        retriever: TwoTowerRetriever,
+        ranker: TwoTowerMMoERanker,
+        item_features: np.ndarray | None = None,
+        *,
+        temperature: float = 1.0,
+    ) -> None:
+        self.retriever = retriever
+        self.ranker = ranker
+        feats = (
+            np.asarray(item_features, dtype=np.float32)
+            if item_features is not None
+            else retriever.item_embeddings.astype(np.float32)
+        )
+        if feats.ndim != 2 or feats.shape[0] != retriever.catalog_size:
+            raise ValueError("item_features must have one row per catalog item")
+        if feats.shape[1] != ranker.feat_dim:
+            raise ValueError(
+                f"item_features dimension {feats.shape[1]} != ranker feat_dim {ranker.feat_dim}"
+            )
+        if not np.all(np.isfinite(feats)):
+            raise ValueError("item_features must contain finite values")
+        if not np.isfinite(temperature) or temperature <= 0.0:
+            raise ValueError("temperature must be finite and positive")
+        self.item_features = feats
+        self.temperature = float(temperature)
+
+    def rank(
+        self,
+        user_id: int,
+        user_x: Sequence[float] | np.ndarray | None = None,
+        *,
+        item_uplifts: Sequence[float] | np.ndarray | None = None,
+        top_k_retrieve: int = 100,
+        top_n: int = 10,
+        uplift_lambda: float = 0.35,
+        exclude_item_ids: Iterable[int] | None = None,
+    ) -> list[FunnelRankedItem]:
+        """Rank catalog items through two-tower retrieval and the neural funnel model."""
+        if not 0.0 <= uplift_lambda <= 1.0:
+            raise ValueError("uplift_lambda must be in [0, 1]")
+        if not np.isfinite(self.temperature) or self.temperature <= 0.0:
+            raise ValueError("temperature must be finite and positive")
+        candidates: list[RetrievedItem] = self.retriever.retrieve_for_user(
+            int(user_id), k=max(1, int(top_k_retrieve)), exclude_item_ids=exclude_item_ids
+        )
+        if not candidates:
+            return []
+        if user_x is None:
+            u = np.zeros(self.ranker.feat_dim, dtype=np.float32)
+        else:
+            u = np.asarray(user_x, dtype=np.float32).reshape(-1)
+            if u.shape[0] != self.ranker.feat_dim:
+                raise ValueError(f"user_x must have dimension {self.ranker.feat_dim}")
+            if not np.all(np.isfinite(u)):
+                raise ValueError("user_x must contain finite values")
+        cand_idx = np.asarray(
+            [self.retriever.index_of(c.item_id) for c in candidates], dtype=np.int64
+        )
+        item_t = torch.from_numpy(self.item_features[cand_idx])
+        user_t = torch.from_numpy(np.tile(u, (len(cand_idx), 1)))
+        self.ranker.eval()
+        with torch.no_grad():
+            ctr_logits, uplift_pred, _ = self.ranker(user_t, item_t)
+            ctr_probs = torch.sigmoid(ctr_logits / self.temperature).cpu().numpy()
+            uplift_probs = uplift_pred.cpu().numpy()
+        if item_uplifts is None:
+            u_scores = np.asarray(uplift_probs, dtype=np.float64)
+        else:
+            up_all = np.asarray(item_uplifts, dtype=np.float64).reshape(-1)
+            if len(up_all) != self.retriever.catalog_size:
+                raise ValueError("item_uplifts must have one entry per catalog item")
+            u_scores = up_all[cand_idx]
+        combined = (1.0 - uplift_lambda) * ctr_probs + uplift_lambda * u_scores
+        order = np.argsort(-combined, kind="stable")[: max(0, int(top_n))]
+        return [
+            FunnelRankedItem(
+                item_id=int(candidates[int(pos)].item_id),
+                retrieval_score=float(candidates[int(pos)].score),
+                ctr_pred=float(ctr_probs[int(pos)]),
+                uplift_score=float(u_scores[int(pos)]),
+                combined_score=float(combined[int(pos)]),
+                source=candidates[int(pos)].source,
+            )
+            for pos in order
+        ]
+
+
 @dataclass(frozen=True)
 class NeuralRankerEval:
+    """Offline neural reranker evaluation metrics."""
+
     ndcg_10: float
     baseline_cosine_ndcg_10: float
     ece_uncalibrated: float
     ece: float
     auuc: float
+    temperature: float = 1.0
 
 
 def train_and_evaluate_mmoe(epochs: int = 35, seed: int = 42) -> NeuralRankerEval:
@@ -105,29 +260,22 @@ def train_and_evaluate_mmoe(epochs: int = 35, seed: int = 42) -> NeuralRankerEva
             opt.step()
 
     model.eval()
-    # Post-hoc temperature scaling (Guo et al.) on held-out calibration slice prevents logit overconfidence.
+    # Post-hoc temperature scaling (Guo et al.) on held-out calibration slice.
     with torch.no_grad():
         cal_logits, _, _ = model(
             torch.from_numpy(u_raw[split_tr:split_cal]),
             torch.from_numpy(i_raw[split_tr:split_cal]),
         )
-    y_cal = torch.from_numpy(ctr_y[split_tr:split_cal])
-    log_temp = nn.Parameter(torch.zeros(1))
-    cal_opt = torch.optim.Adam([log_temp], lr=0.05)
-    for _ in range(80):
-        scaled = cal_logits / torch.exp(log_temp)
-        nll = F.binary_cross_entropy_with_logits(scaled, y_cal)
-        cal_opt.zero_grad()
-        nll.backward()
-        cal_opt.step()
-    temp = float(torch.exp(log_temp).detach().item())
+    temp = fit_temperature_scaling(
+        cal_logits.numpy(), ctr_y[split_tr:split_cal], max_iter=80, lr=0.05
+    )
 
     with torch.no_grad():
         ux_te = torch.from_numpy(u_raw[split_cal:])
         ix_te = torch.from_numpy(i_raw[split_cal:])
         ctr_logit_te, up_pred_te, _ = model(ux_te, ix_te)
         probs_raw = torch.sigmoid(ctr_logit_te).numpy()
-        probs = torch.sigmoid(ctr_logit_te / max(0.1, temp)).numpy()
+        probs = apply_temperature_scaling(ctr_logit_te.numpy(), temp)
         preds_up = up_pred_te.numpy()
 
     rel_true = ctr_prob[split_cal:]
@@ -142,4 +290,5 @@ def train_and_evaluate_mmoe(epochs: int = 35, seed: int = 42) -> NeuralRankerEva
         ece_uncalibrated=expected_calibration_error(probs_raw, y_te_int),
         ece=expected_calibration_error(probs, y_te_int),
         auuc=uplift_auuc(treat[split_cal:], outcome_y[split_cal:], preds_up),
+        temperature=round(temp, 4),
     )

@@ -1,0 +1,111 @@
+{
+  "code_sha256": {
+    "research/benchmarks/csbench/engine_bridge.py": "5ad59e7ff5b22c6797f667cbfc078c0c59e9443760c038e1301a5eec61fcbd04",
+    "research/benchmarks/csbench/lock.py": "1239d092e1b84c0782f8874f038238b9b9c9faefb84b9a645957f5ff654023b6",
+    "research/benchmarks/csbench/metrics.py": "5352beb4da40f185de76c50b5bc03c78b3e7a62db68f6d0e5a5a6e3265b03d74",
+    "research/benchmarks/csbench/models.py": "c654033dfd0f71cab42d140f58d857a160d54b7313c074db33f771fb703d691a",
+    "research/benchmarks/csbench/stats.py": "3a7d2047c23fb469a6b7d0b60db333f6b8b93736cdc6319bb9eda9d4fc810d9b",
+    "research/benchmarks/run_kuairec.py": "3f7eea134a1e90a9df2288761e35fca77c559dc3d34971b8d3b2e1d010db4808",
+    "src/causal_stream/recommendation.py": "474cf19256fc29b95b5f7714af0e279e6af13df085b4c98f19e415257904d5f5",
+    "src/causal_stream/retrieval.py": "1aa0dbb33cd9233a0103c4be248bab0c103ebaf519771cf89393f03c0a16dc82"
+  },
+  "commands": {
+    "run": ".venv/bin/python research/benchmarks/run_kuairec.py --stage final"
+  },
+  "config": {
+    "bpr_mf": {
+      "batch_size": 4096,
+      "dim": 48,
+      "lr": 0.004,
+      "negatives": 3,
+      "steps": 700
+    },
+    "cs_engine": {
+      "full_pipeline_users": 50,
+      "k": 10,
+      "profile_half_life_days": 30,
+      "retrieval_k": 50
+    },
+    "item_knn": {
+      "binary": true,
+      "similarity": "cosine"
+    },
+    "sasrec": {
+      "batch_size": 128,
+      "dim": 48,
+      "epochs": 2,
+      "max_windows_per_user": 2,
+      "maxlen": 50,
+      "negatives": 64
+    },
+    "stage": "final",
+    "two_tower": {
+      "batch_size": 2048,
+      "emb_dim": 32,
+      "epochs": 2,
+      "logq_alpha": 0.5,
+      "lr": 0.05,
+      "negatives": 3
+    },
+    "watch_ratio_threshold": 2.0
+  },
+  "created_at": "2026-12-24T06:50:25.896094+00:00",
+  "dataset": {
+    "file": "research/cache/processed/kuairec_big.npz",
+    "id": "kuairec-v2",
+    "license": "CC BY-SA 4.0 per repository LICENSE (Zenodo lists CC BY 4.0); research/diagnostic use only; attribution required",
+    "raw_sha256": "c23f211cf109c7a060a25a4afe9e8c681b1ccbbc816cca921d87ad37dd11c70c",
+    "sha256": "7b752087df4b56d86b4ea7eec87e3cade87e9952520a7adefde015f6034f72f6",
+    "small_file": "research/cache/processed/kuairec_small.npz",
+    "small_sha256": "70a267c3cd08a526682d6488f94a92d54c8b3ac47ca13bafa003dddfc364e895"
+  },
+  "environment": {
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "memory_total_kb": 8126620,
+    "numpy": "2.5.5",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "pyarrow": "27.0.0",
+    "python": "3.12.3",
+    "torch": "2.16.0+cpu",
+    "yaml": "6.0.5"
+  },
+  "experiment_id": "kuairec-v2-final-20261224",
+  "git": {
+    "branch": "freebuff/f3a691ddde0f7b623df581ce",
+    "commit": "4eca42ebf9df555f5a1baee7d2316494de9cfc62",
+    "dirty": true
+  },
+  "manifest_version": 1,
+  "notes": [
+    "Final test is consumed once through research/manifests/final_test_ledger.json."
+  ],
+  "protocol": {
+    "candidate_policy": "all unseen test positives (watch_ratio>=2) + 199 sampled negatives per user (shared)",
+    "cohort_seed": 7,
+    "cohort_size": 600,
+    "family": "short_video_ranking",
+    "id": "kuairec-v2-big-temporal-cohort-v1",
+    "k": 10,
+    "seeds": [
+      7,
+      13,
+      42
+    ],
+    "split": "global timestamp 80/90 percentile cutoffs; labels never used for cutoff selection"
+  },
+  "seeds": [
+    7,
+    13,
+    42
+  ],
+  "split": {
+    "cutoffs": [
+      1598650255.457,
+      1598870571.464
+    ],
+    "evaluable_users": 5962,
+    "sha256": "9812225765479b6fb4037aa2c49d879ba5f0a6678e2946f03e3843dee8315be5"
+  }
+}

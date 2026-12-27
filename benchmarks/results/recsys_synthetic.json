@@ -1,0 +1,358 @@
+{
+  "dataset": "synthetic",
+  "status": "SYNTHETIC",
+  "sample_size": 1920,
+  "sample_size_unit": "synthetic user-item interactions",
+  "seed": 7,
+  "max_rows": 4000,
+  "dataset_revision": "synthetic-recrsys-v1:a6662eb90216743b",
+  "dataset_sha256": "a6662eb90216743b328a76f0c04c20ddd0e8eaab6cb27935b6d81ab420aba629",
+  "dataset_source": "deterministic generator in benchmarks/run_recsys_public_eval.py",
+  "metrics": {
+    "retrieval": {
+      "status": "SYNTHETIC",
+      "metric_scope": "held-out interactions per user",
+      "recall_at_50": 0.621875,
+      "recall_at_100": 1.0,
+      "mrr_at_100": 0.150818,
+      "users_evaluated": 80,
+      "catalog_size": 80,
+      "cold_start_fallbacks": 0
+    },
+    "ranking": {
+      "status": "SYNTHETIC",
+      "metric_scope": "Stage-2 MMoE rerank of Stage-1 top-100 (all 80 items); baseline is Stage-1 retrieval order, not a cosine or popularity model; full-corpus IDCG@10; legacy key baseline_cosine_ndcg_at_10 retained for readers",
+      "ndcg_at_10": 0.204107,
+      "baseline_stage1_retrieval_ndcg_at_10": 0.073957,
+      "baseline_cosine_ndcg_at_10": 0.073957,
+      "users_evaluated": 40
+    },
+    "calibration": {
+      "status": "SYNTHETIC",
+      "metric_scope": "held-out candidate relevance labels on test users",
+      "ece_before": 0.4376,
+      "ece_after": 0.4278,
+      "temperature": 0.565606,
+      "samples": 3200
+    },
+    "ope": {
+      "n": 2000,
+      "n_clusters": null,
+      "estimators": {
+        "ips": {
+          "value": 0.722105,
+          "std": 0.017158,
+          "ci_lower": 0.68524,
+          "ci_upper": 0.747317,
+          "ess": 1615.354
+        },
+        "snips": {
+          "value": 0.715998,
+          "std": 0.010232,
+          "ci_lower": 0.697135,
+          "ci_upper": 0.730988,
+          "ess": 1615.354
+        },
+        "dr": {
+          "value": 0.705197,
+          "std": 0.011396,
+          "ci_lower": 0.684814,
+          "ci_upper": 0.721377,
+          "ess": 1615.354
+        },
+        "dros": {
+          "value": 0.677621,
+          "std": 0.009701,
+          "ci_lower": 0.660226,
+          "ci_upper": 0.691436,
+          "ess": 1615.354
+        },
+        "switch": {
+          "value": 0.705197,
+          "std": 0.011396,
+          "ci_lower": 0.684814,
+          "ci_upper": 0.721377,
+          "ess": 1615.354
+        }
+      },
+      "paired": {},
+      "support": {
+        "support_floor": 0.01,
+        "action_coverage": 1.0,
+        "mean_action_match": 0.102779,
+        "overlap_fraction": 0.102779,
+        "support_violations": 0,
+        "support_violation_fraction": 0.0,
+        "propensity_min": 0.028009,
+        "propensity_q05": 0.052678,
+        "propensity_q50": 0.087337,
+        "propensity_q95": 0.143984,
+        "propensity_max": 0.322925,
+        "max_weight_raw": 2.304418,
+        "max_weight_clipped": 2.304418,
+        "weight_q50": 1.026679,
+        "weight_q95": 1.771882,
+        "weight_q99": 2.113356
+      },
+      "sensitivity": {
+        "direct_method": 0.605633,
+        "clipping": [
+          {
+            "clip_min": 0.01,
+            "dr": 0.704443,
+            "dros": 0.676884,
+            "switch": 0.704443,
+            "ess": 1618.7312
+          },
+          {
+            "clip_min": 0.05,
+            "dr": 0.705197,
+            "dros": 0.677621,
+            "switch": 0.705197,
+            "ess": 1615.354
+          },
+          {
+            "clip_min": 0.1,
+            "dr": 0.71997,
+            "dros": 0.69237,
+            "switch": 0.71997,
+            "ess": 1476.1882
+          },
+          {
+            "clip_min": 0.25,
+            "dr": 0.664672,
+            "dros": 0.660487,
+            "switch": 0.664672,
+            "ess": 1369.9779
+          }
+        ],
+        "shrinkage": [
+          {
+            "shrinkage": 0.0,
+            "dros": 0.605633
+          },
+          {
+            "shrinkage": 1.0,
+            "dros": 0.610806
+          },
+          {
+            "shrinkage": 10.0,
+            "dros": 0.677621
+          },
+          {
+            "shrinkage": 100.0,
+            "dros": 0.701771
+          }
+        ]
+      },
+      "influence": {
+        "ips": [
+          {
+            "index": 893,
+            "contribution": 0.001152,
+            "abs_share": 0.001596
+          },
+          {
+            "index": 521,
+            "contribution": 0.001147,
+            "abs_share": 0.001588
+          },
+          {
+            "index": 1563,
+            "contribution": 0.001138,
+            "abs_share": 0.001575
+          },
+          {
+            "index": 1269,
+            "contribution": 0.001135,
+            "abs_share": 0.001572
+          },
+          {
+            "index": 661,
+            "contribution": 0.001128,
+            "abs_share": 0.001563
+          }
+        ],
+        "snips": [
+          {
+            "index": 893,
+            "contribution": 0.001142,
+            "abs_share": 0.001596
+          },
+          {
+            "index": 521,
+            "contribution": 0.001137,
+            "abs_share": 0.001588
+          },
+          {
+            "index": 1563,
+            "contribution": 0.001128,
+            "abs_share": 0.001575
+          },
+          {
+            "index": 1269,
+            "contribution": 0.001125,
+            "abs_share": 0.001572
+          },
+          {
+            "index": 661,
+            "contribution": 0.001119,
+            "abs_share": 0.001563
+          }
+        ],
+        "dr": [
+          {
+            "index": 893,
+            "contribution": 0.000797,
+            "abs_share": 0.001072
+          },
+          {
+            "index": 914,
+            "contribution": 0.000785,
+            "abs_share": 0.001057
+          },
+          {
+            "index": 735,
+            "contribution": 0.000775,
+            "abs_share": 0.001042
+          },
+          {
+            "index": 1160,
+            "contribution": 0.000768,
+            "abs_share": 0.001033
+          },
+          {
+            "index": 620,
+            "contribution": 0.000761,
+            "abs_share": 0.001024
+          }
+        ],
+        "dros": [
+          {
+            "index": 914,
+            "contribution": 0.000623,
+            "abs_share": 0.0009
+          },
+          {
+            "index": 1160,
+            "contribution": 0.000618,
+            "abs_share": 0.000892
+          },
+          {
+            "index": 893,
+            "contribution": 0.000615,
+            "abs_share": 0.000888
+          },
+          {
+            "index": 1643,
+            "contribution": 0.000614,
+            "abs_share": 0.000886
+          },
+          {
+            "index": 1301,
+            "contribution": 0.000612,
+            "abs_share": 0.000884
+          }
+        ],
+        "switch": [
+          {
+            "index": 893,
+            "contribution": 0.000797,
+            "abs_share": 0.001072
+          },
+          {
+            "index": 914,
+            "contribution": 0.000785,
+            "abs_share": 0.001057
+          },
+          {
+            "index": 735,
+            "contribution": 0.000775,
+            "abs_share": 0.001042
+          },
+          {
+            "index": 1160,
+            "contribution": 0.000768,
+            "abs_share": 0.001033
+          },
+          {
+            "index": 620,
+            "contribution": 0.000761,
+            "abs_share": 0.001024
+          }
+        ]
+      },
+      "segments": [],
+      "ess": 1615.354,
+      "ess_fraction": 0.807677,
+      "switch_threshold": 10.0,
+      "network_interference_warning": false,
+      "off_diagonal_weight": 0.0,
+      "cluster_aggregation_applied": false,
+      "n_bootstrap": 25,
+      "confidence": 0.95,
+      "n_comparisons": 1,
+      "baseline_source": "none",
+      "seed": 7,
+      "input_contract": "legacy_single_model",
+      "warnings": [
+        "predicted_rewards is a single legacy vector reused as both the target direct value and the logged-action residual; DRos and Switch-DR can be biased because their weights do not have conditional mean one. Supply target_predicted_rewards and logged_predicted_rewards for the two-model contract."
+      ],
+      "status": "SYNTHETIC",
+      "baseline_uniform_value": 0.504088,
+      "clip_min": 0.05
+    },
+    "uplift": {
+      "status": "SYNTHETIC",
+      "n": 2000,
+      "true_ate": 1.8,
+      "ate": 1.8047,
+      "placebo_ate": 0.0213,
+      "random_common_cause_ate": 1.8026,
+      "subset_ate": 1.8003,
+      "refutation_passed": true,
+      "auuc": 1.4284,
+      "qini": 0.174
+    }
+  },
+  "notes": [
+    "All numbers in this report are computed on synthetic data (status=SYNTHETIC), not real users.",
+    "OPE log half is used to fit a per-arm reward model and the held-out half for evaluation."
+  ],
+  "manifest": {
+    "schema_version": 1,
+    "created_at": "2026-12-24T02:12:07.708803+00:00",
+    "git_commit": "a75828c2b425d838d9d832603fe02fcc8e44f879",
+    "git_dirty": false,
+    "command": "benchmarks/run_recsys_public_eval.py --dataset synthetic --max-rows 4000 --seed 7 --n-bootstrap 25 --json-out benchmarks/results/recsys_synthetic.json",
+    "dataset": "synthetic",
+    "status": "SYNTHETIC",
+    "sample_size": 1920,
+    "sample_size_unit": "synthetic user-item interactions",
+    "dataset_sha256": "a6662eb90216743b328a76f0c04c20ddd0e8eaab6cb27935b6d81ab420aba629",
+    "dataset_revision": "synthetic-recrsys-v1:a6662eb90216743b",
+    "dataset_source": "deterministic generator in benchmarks/run_recsys_public_eval.py",
+    "max_rows": 4000,
+    "seed": 7,
+    "n_bootstrap": 25,
+    "model_version": "causalstream-0.2.0",
+    "config": {
+      "max_rows": 4000,
+      "seed": 7,
+      "n_bootstrap": 25,
+      "sample_size": 1920,
+      "model_version": "causalstream-0.2.0"
+    },
+    "split_definition": "Per-user held-out synthetic positives for ranking; OPE fits a per-arm reward model on the first log half and evaluates on the held-out second half.",
+    "python_version": "3.12.3",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "logical_cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.5",
+      "torch": "2.16.0+cpu"
+    },
+    "hardware_note": "Record the physical CPU model, memory and load on the benchmark host; only logical CPU count is detected here."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "acquisition_commands": [],
+  "acquisition_status": "not_acquired_terms_and_size_not_pursued",
+  "blocked_reason": "Registration/terms and size were not pursued within the local budget.",
+  "checksums": {
+    "processed": [],
+    "raw": []
+  },
+  "citation": "Chongming Gao et al. 2022. KuaiRand: An Unbiased Sequential Recommendation Dataset with Randomly Exposed Videos. CIKM 2022.",
+  "commercial_claim_allowed": false,
+  "dataset_id": "kuairand",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "KuaiRand dataset terms (see official page; registration/agreement)",
+  "license_flag": "Download requires registration/terms acceptance; not pursued.",
+  "local_paths": {
+    "processed": [],
+    "raw": []
+  },
+  "name": "KuaiRand (short video, randomized exposure)",
+  "official_page": "https://kuairand.com/",
+  "publisher": "Kuaishou Technology / KuaiRand authors",
+  "raw_data_committed": false,
+  "scale": {
+    "interactions": "unknown",
+    "items": "unknown",
+    "users": "unknown"
+  }
+}

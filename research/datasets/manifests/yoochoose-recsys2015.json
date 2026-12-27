@@ -1,0 +1,28 @@
+{
+  "acquisition_commands": [],
+  "acquisition_status": "not_acquired_terms_not_pursued",
+  "blocked_reason": "Terms/registration and size not pursued within the local budget.",
+  "checksums": {
+    "processed": [],
+    "raw": []
+  },
+  "citation": "YOOCHOOSE RecSys 2015 Challenge dataset.",
+  "commercial_claim_allowed": false,
+  "dataset_id": "yoochoose-recsys2015",
+  "generated_at_utc": "2026-12-24T06:16:56Z",
+  "license": "Challenge terms / registration",
+  "license_flag": "Challenge terms/registration; not pursued.",
+  "local_paths": {
+    "processed": [],
+    "raw": []
+  },
+  "name": "YOOCHOOSE RecSys 2015 Challenge",
+  "official_page": "https://recsys.acm.org/recsys15/challenge/",
+  "publisher": "YOOCHOOSE GmbH / ACM RecSys 2015",
+  "raw_data_committed": false,
+  "scale": {
+    "interactions": "unknown",
+    "items": "unknown",
+    "users": "unknown"
+  }
+}
