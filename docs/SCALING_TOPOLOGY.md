@@ -16,9 +16,10 @@ CausalStream ships as a **modular monolith with explicit extraction seams**: ato
 |---|---|---|---|
 | Control plane & RLS | `src/causal_stream/postgres_store.py`, `state.py` | PgBouncer + read replicas / cell sharding | Connection saturation or multi-region active-active |
 | Vector / ANN retrieval | `src/causal_stream/pgvector.py`, `retrieval_backends.py` | `FaissEmbeddingBackend` / Qdrant / Milvus | `> 10M` vectors or tight `< 10 ms` p99 ANN |
-| Event fan-out | `src/causal_stream/outbox.py` | Redpanda / Kafka CDC relay | `> 5k` events/s or `3+` independent consumers |
+| Event fan-out | `src/causal_stream/outbox.py`, `src/causal_stream/scale_connectors.py` (`KafkaOutboxProducer`) | Redpanda / Kafka CDC relay | `> 5k` events/s or `3+` independent consumers |
 | Hot path & rate limits | `src/causal_stream/native_ring.py`, `src/causal_stream/lakehouse.py` (`RedisOnlineStore` via `CAUSALSTREAM_REDIS_URL`) | Valkey / Redis shared feature cache & token bucket | `>= 2` API replicas |
-| Analytics / OPE | `src/causal_stream/lakehouse.py` | Parquet / Iceberg + ClickHouse | `> 100M` impression / attribution rows |
+| Analytics / OPE | `src/causal_stream/lakehouse.py`, `src/causal_stream/scale_connectors.py` (`ClickHouseSink`) | Parquet / Iceberg + ClickHouse | `> 100M` impression / attribution rows |
+| Cold-start item embeddings | `src/causal_stream/cold_start_embeddings.py` (`EmbeddingContract`, `OpenAICompatibleEmbedder`, `ColdStartItemIndex`) | BYOK `/embeddings` (Qwen/OpenAI/Gemini/vLLM) → `pgvector` HNSW | Catalog with new zero-interaction items |
 
 ## Running the Stage 2 Stack Locally
 
