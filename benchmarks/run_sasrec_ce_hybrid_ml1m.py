@@ -143,7 +143,9 @@ def _zscore(arr: np.ndarray) -> np.ndarray:
     return (arr - float(arr.mean())) / std
 
 
-def _fit_ease(train_seqs: list[list[int]], n_users: int, n_items: int, l2: float) -> tuple[Any, Any]:
+def _fit_ease(
+    train_seqs: list[list[int]], n_users: int, n_items: int, l2: float
+) -> tuple[Any, Any]:
     rows, cols = [], []
     for ui, s in enumerate(train_seqs):
         for ii in set(s):
@@ -202,7 +204,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     train_seqs, val_by_u, test_by_u, seen_by_u, n_users, n_items, sha = _load_ml1m(
         args.cache_dir, min_interactions=5, max_users=args.max_users
     )
-    print(f"Device={device} | users={n_users} items={n_items} epochs={args.epochs} d={args.d_model}")
+    print(
+        f"Device={device} | users={n_users} items={n_items} epochs={args.epochs} d={args.d_model}"
+    )
 
     # Fit EASE^R on train_seqs only
     t_ease = time.perf_counter()
@@ -375,7 +379,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "delta_full_ndcg_10": round(float(diffs.mean()), 5),
         "ci_low": round(float(np.quantile(bmeans, 0.025)), 5),
         "ci_high": round(float(np.quantile(bmeans, 0.975)), 5),
-        "significant_95": bool(np.quantile(bmeans, 0.025) > 0.0 or np.quantile(bmeans, 0.975) < 0.0),
+        "significant_95": bool(
+            np.quantile(bmeans, 0.025) > 0.0 or np.quantile(bmeans, 0.975) < 0.0
+        ),
     }
 
     elapsed = round(time.perf_counter() - t0, 2)
