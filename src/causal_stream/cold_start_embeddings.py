@@ -98,9 +98,7 @@ class EmbeddingProvider(Protocol):
 def _l2_normalize_matrix(mat: np.ndarray, expected_dim: int) -> np.ndarray:
     arr = np.asarray(mat, dtype=np.float32)
     if arr.ndim != 2 or arr.shape[1] != expected_dim:
-        raise ValueError(
-            f"Expected embedding matrix of shape (N, {expected_dim}), got {arr.shape}"
-        )
+        raise ValueError(f"Expected embedding matrix of shape (N, {expected_dim}), got {arr.shape}")
     if not np.all(np.isfinite(arr)):
         raise ValueError("Embedding matrix contains NaN or Inf values")
     norms = np.linalg.norm(arr, axis=1, keepdims=True)
