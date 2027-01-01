@@ -131,10 +131,8 @@ class KafkaOutboxProducer:
         ekey = event_key.strip()
         if not tid or not ekey:
             raise ValueError("tenant_id and event_key are required")
-        key_bytes = f"{tid}:{ekey}".encode("utf-8")
-        value_bytes = json.dumps(dict(payload), sort_keys=True, separators=(",", ":")).encode(
-            "utf-8"
-        )
+        key_bytes = f"{tid}:{ekey}".encode()
+        value_bytes = json.dumps(dict(payload), sort_keys=True, separators=(",", ":")).encode()
         self._producer.send(self.config.topic, key=key_bytes, value=value_bytes)
 
     def flush(self) -> None:
@@ -175,7 +173,7 @@ class ClickHouseSink:
         """Return True if ClickHouse ``/ping`` responds HTTP 200."""
         req = urllib.request.Request(f"{self.url}/ping", method="GET")
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:  # noqa: S310
+            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:  # noqa: S310  # nosec B310
                 return bool(resp.status == 200)
         except (OSError, urllib.error.URLError):
             return False
@@ -201,7 +199,7 @@ class ClickHouseSink:
             headers={"Content-Type": "application/x-ndjson"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:  # noqa: S310  # nosec B310
             if resp.status >= 400:
                 raise RuntimeError(f"ClickHouse insert failed with HTTP {resp.status}")
         return len(rows)
