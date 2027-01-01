@@ -1,0 +1,121 @@
+# Stage 2 Polyglot Scale Topology for CausalStream (local / self-hosted demo).
+# Does NOT affect the $0/mo live Render deployment (render.yaml).
+#
+# Usage:
+#   export CAUSALSTREAM_API_KEYS="tenant_demo:replace-with-local-key"
+#   export POSTGRES_PASSWORD="replace-with-local-password"
+#   docker compose -f deploy/docker-compose.scale.yml up -d
+#   # Optional OLAP analytics sink (ClickHouse):
+#   docker compose -f deploy/docker-compose.scale.yml --profile olap up -d
+
+name: causal-stream-scale
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: causalstream
+      POSTGRES_USER: causalstream
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U causalstream -d causalstream"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    command: ["valkey-server", "--appendonly", "yes", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - valkey_data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redpanda:
+    image: redpandadata/redpanda:v24.2.15
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp=1
+      - --memory=512M
+      - --reserve-memory=0M
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092
+      - --advertise-kafka-addr=PLAINTEXT://redpanda:29092,OUTSIDE://localhost:9092
+    ports:
+      - "9092:9092"
+    volumes:
+      - redpanda_data:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    profiles: ["olap"]
+    environment:
+      CLICKHOUSE_DB: causalstream_olap
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - ch_data:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8123/ping | grep -q Ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+      redpanda:
+        condition: service_healthy
+    environment:
+      CAUSALSTREAM_API_KEYS: ${CAUSALSTREAM_API_KEYS:?set CAUSALSTREAM_API_KEYS}
+      CAUSALSTREAM_TENANT_DATA_DSN: postgresql://causalstream:${POSTGRES_PASSWORD}@postgres:5432/causalstream
+      CAUSALSTREAM_TENANT_RLS_DSN: postgresql://causalstream:${POSTGRES_PASSWORD}@postgres:5432/causalstream
+      CAUSALSTREAM_AUTO_MIGRATE: "1"
+      CAUSALSTREAM_ALLOW_OWNER_RLS_ROLE: "1"
+      CAUSALSTREAM_REDIS_URL: redis://valkey:6379/0
+      KAFKA_BOOTSTRAP_SERVERS: redpanda:29092
+      CLICKHOUSE_URL: http://clickhouse:8123/
+      PORT: "8000"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  valkey_data:
+  redpanda_data:
+  ch_data:
